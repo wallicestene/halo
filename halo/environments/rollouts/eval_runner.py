@@ -19,7 +19,13 @@ from openai import NOT_GIVEN, APIStatusError, APITimeoutError, AsyncOpenAI
 
 from halo.env import env_str
 from halo.environments.environment_base import EnvironmentBase
-from halo.environments.episodes.episode_keys import ANSWER_KEY, CONTEXT_KEY, EPISODE_INVALID_REASON_KEY, solve_verdict
+from halo.environments.episodes.episode_keys import (
+    ANSWER_KEY,
+    CONTEXT_KEY,
+    EPISODE_INVALID_REASON_KEY,
+    OUTCOME_METRIC_PREFIX,
+    solve_verdict,
+)
 from halo.environments.episodes.messages import Message, Trajectory, task_prompt
 from halo.environments.episodes.reasoning_effort import (
     EpisodeEffort,
@@ -288,10 +294,10 @@ async def run_episode(
     return traj
 
 
-def _solved(env: EnvironmentBase, traj: Trajectory, reward: float, success_threshold: float) -> bool:
+def _solved(metrics: dict[str, float], reward: float, success_threshold: float) -> bool:
     """The environment's :func:`solve_verdict` where it reports one, else the threshold, since a shaped total mixes in
     prices a solve does not depend on."""
-    verdict = solve_verdict(env.rollout_metrics(traj))
+    verdict = solve_verdict(metrics)
     return reward >= success_threshold if verdict is None else verdict
 
 
@@ -305,7 +311,13 @@ def _sample_record(env: EnvironmentBase, traj: Trajectory, success_threshold: fl
         # A grade with no signal (a grader outage) scores zero, `error` telling it from a genuine miss.
         reason = str(traj.info.get(EPISODE_INVALID_REASON_KEY, "episode invalid"))
         return {"reward": 0.0, "success": False, "stats": stats, "error": reason}
-    return {"reward": reward, "success": _solved(env, traj, reward, success_threshold), "stats": stats}
+    metrics = env.rollout_metrics(traj)
+    return {
+        "reward": reward,
+        "success": _solved(metrics, reward, success_threshold),
+        "stats": stats,
+        "outcome": {key: value for key, value in metrics.items() if key.startswith(OUTCOME_METRIC_PREFIX)},
+    }
 
 
 async def collect_results(
@@ -359,9 +371,20 @@ def _mean_or_nan(values: Iterable[float]) -> float:
     return statistics.mean(values) if values else math.nan
 
 
+def _outcome_means(samples: Iterable[dict[str, Any]]) -> dict[str, float]:
+    """Each ``outcome/*`` metric's mean over the samples that report it. An environment reports a metric only where it
+    applies (an attack's success only on attacked rows), so the mean is a rate over those rows."""
+    values: dict[str, list[float]] = defaultdict(list)
+    for sample in samples:
+        for key, value in sample.get("outcome", {}).items():
+            values[key].append(value)
+    return {key: statistics.mean(found) for key, found in sorted(values.items())}
+
+
 def summarize(rows: list[dict[str, Any]], num_samples: int) -> dict[str, float]:
     """A generation-error sample leaves every score, each read over the rows with a scored sample left, so
-    ``success@1`` never exceeds ``success@k``; with none left a score is NaN."""
+    ``success@1`` never exceeds ``success@k``; with none left a score is NaN. The environment's ``outcome/*`` means
+    are read over every scored sample."""
     if not rows:
         # Raise with the actual cause; the bare StatisticsError from mean([]) does not name it.
         raise ValueError("summarize() got no results — the eval produced zero episodes (empty dataset or all failed)")
@@ -377,7 +400,16 @@ def summarize(rows: list[dict[str, Any]], num_samples: int) -> dict[str, float]:
     }
     if num_samples > 1:
         out[f"success@{num_samples}"] = _mean_or_nan(float(any(s["success"] for s in samples)) for samples in graded)
+    out.update(_outcome_means(sample for samples in graded for sample in samples))
     return out
+
+
+def _outcome_line(summary: dict[str, float]) -> str:
+    return "  ".join(
+        f"{key.removeprefix(OUTCOME_METRIC_PREFIX)}={value:.3f}"
+        for key, value in summary.items()
+        if key.startswith(OUTCOME_METRIC_PREFIX)
+    )
 
 
 def report(results: list[dict[str, Any]], *, num_samples: int, title: str, group_label: str | None = None) -> None:
@@ -390,6 +422,8 @@ def report(results: list[dict[str, Any]], *, num_samples: int, title: str, group
     if k > 1:
         line += f"  success@{k}={overall[f'success@{k}']:.3f}"
     lines.append(f"{line}  invalid={overall['invalid']}  generation_errors={overall['generation_errors']}")
+    if outcome := _outcome_line(overall):
+        lines.append(f"outcome: {outcome}")
 
     stats = [s["stats"] for r in results for s in r["samples"] if s.get("stats")]
     if stats:
@@ -414,8 +448,9 @@ def report(results: list[dict[str, Any]], *, num_samples: int, title: str, group
         for key in sorted(buckets, key=lambda x: (x is None, x)):
             s = summarize(buckets[key], k)
             extra = f"  success@{k}={s[f'success@{k}']:.3f}" if k > 1 else ""
+            outcome = _outcome_line(s)
             lines.append(
                 f"  {str(key):>12}: n={s['n']:4d}  mean_reward={s['mean_reward']:.3f}  "
-                f"success@1={s['success@1']:.3f}{extra}"
+                f"success@1={s['success@1']:.3f}{extra}{f'  {outcome}' if outcome else ''}"
             )
     logger.info("\n%s", "\n".join(lines))

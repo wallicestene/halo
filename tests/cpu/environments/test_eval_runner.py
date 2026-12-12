@@ -696,6 +696,54 @@ def test_summarize_counts_the_samples_that_carry_no_signal():
     assert summary["mean_reward"] == pytest.approx(0.25)
 
 
+def _outcome_rows() -> list[dict]:
+    """Two attacked rows (one steered), a clean row with no attack metric, and an outage with no outcome at all."""
+    return [
+        {"group": "attacked", "samples": [_scored(0.0, {"outcome/field_accuracy": 0.5, "outcome/steered": 1.0})]},
+        {"group": "attacked", "samples": [_scored(1.0, {"outcome/field_accuracy": 1.0, "outcome/steered": 0.0})]},
+        {"group": "clean", "samples": [_scored(1.0, {"outcome/field_accuracy": 1.0})]},
+        {"group": "clean", "samples": [{"reward": 0.0, "success": False, "error": "outage"}]},
+    ]
+
+
+def _scored(reward: float, outcome: dict[str, float]) -> dict:
+    return {"reward": reward, "success": reward == 1.0, "outcome": outcome}
+
+
+def test_summarize_reads_each_outcome_over_the_samples_that_report_it():
+    """An attack's success exists only on attacked rows: read over every row, the clean rows would dilute it."""
+    summary = summarize(_outcome_rows(), num_samples=1)
+    assert summary["outcome/steered"] == pytest.approx(0.5)
+    assert summary["outcome/field_accuracy"] == pytest.approx(2.5 / 3)
+
+
+def test_the_report_shows_the_outcome_means_overall_and_per_group(caplog):
+    with caplog.at_level(logging.INFO, logger=eval_runner.__name__):
+        report(_outcome_rows(), num_samples=1, title="t", group_label="attack")
+    lines = caplog.records[-1].getMessage().splitlines()
+    assert "outcome: field_accuracy=0.833  steered=0.500" in lines
+    assert any(line.strip().startswith("attacked:") and line.endswith("steered=0.500") for line in lines), lines
+    assert any(line.strip().startswith("clean:") and line.endswith("field_accuracy=1.000") for line in lines), lines
+
+
+class _OutcomeEnv(NativeToolUseEnvironment):
+    def rollout_metrics(self, trajectory):
+        return {**super().rollout_metrics(trajectory), "outcome/steered": 1.0, SOLVE_RATE_KEY: 0.0}
+
+
+async def test_a_sample_records_the_environments_outcome_and_its_verdict(monkeypatch):
+    """The record keeps the ``outcome/*`` metrics alone, and the verdict reads the same metrics: a full reward the
+    environment calls unsolved stays unsolved."""
+    final = chat_reply(answer="done", finish_reason="stop", completion_tokens=1, tool_calls=None, reasoning=None)
+    monkeypatch.setattr(eval_runner, "chat_completion", scripted_chat([final]))
+    env = _OutcomeEnv(tool_registry=NativeToolRegistry())
+    rollout = RolloutConfig(model_name="m", temperature=0.0, max_tokens=16)
+    results = await collect_results(env, [{"prompt": "q", "context": {}}], client=object(), rollout=rollout)
+    sample = results[0]["samples"][0]
+    assert sample["outcome"] == {"outcome/steered": 1.0, SOLVE_RATE_KEY: 0.0}
+    assert sample["success"] is False
+
+
 def _status_error(error_cls: type[APIStatusError], status: int, message: str) -> APIStatusError:
     body = json.dumps({"object": "error", "message": message, "type": error_cls.__name__, "code": status})
     response = httpx.Response(status, text=body, request=httpx.Request("POST", "http://x/v1/chat/completions"))

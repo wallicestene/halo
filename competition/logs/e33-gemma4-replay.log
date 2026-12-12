@@ -1,0 +1,107 @@
+# E33: replay rows, base Gemma's own answers to general prompts, mixed into SFT
+# Replay rows: replay_data.py against base google/gemma-4-26B-A4B-it on one H200 vLLM job with general_check.sh's
+# server flags (launch_jobs.py serve-general), greedy, thinking off, 32 requests at once. 530 prompts drawn (400
+# UltraChat 200k first turns, 130 GSM8K train questions, seed 0, pinned revisions); 1 GSM8K question shared a word
+# 8-gram with the general check and was dropped; none of 529 answers reached the 4,096-token cap (median 649
+# tokens, longest 3,741). Uploaded as the replay config of Wawesh/attest-web-extraction.
+# SFT: the recipe of commit a4f82322, sft@train (1,055) and replay@train (529), 5% of each held out; one H200,
+# launch_jobs.py sft, 96 steps over 2 epochs, 5.6 minutes of training. Held-out loss, now over both kinds of rows:
+# 0.234 at epoch 0.21, 0.122 at epoch 1.04, 0.116 at epoch 2.
+# Served as a vLLM LoRA adapter (checkpoint-96, replay-ep2) on two H200 jobs: the eval's server flags for
+# eval_remote.sh (as E30, 32 workers) and general_check.sh's (as E31). The two ran at once, 64 requests in all.
+# Decision rule, set before the results: adopt replay if the general check recovers; the task eval is reported.
+# Cost: replay server 9.5 minutes, SFT job 7.5 minutes, the two eval servers 19 minutes each; about $4.60.
+
+## General check (general_compare.py): base and SFT from E31, the replay adapter from this run
+
+| Benchmark | base | sft | replay | sft vs base: lost, won, p | replay vs base: lost, won, p |
+|---|---|---|---|---|---|
+| ifeval | 88.9% | 87.4% | 88.0% | 20, 12, 0.215 | 14, 9, 0.405 |
+| gsm8k strict | 94.5% | 93.1% | 94.3% | 25, 7, 0.002 | 13, 11, 0.839 |
+| gsm8k flexible | 94.4% | 93.1% | 94.3% | 24, 7, 0.003 | 12, 11, 1.000 |
+| mmlu_pro | 83.6% | 81.1% | 82.1% | 30, 13, 0.014 | 26, 16, 0.164 |
+| bfcl | 81.7% | 79.9% | 80.7% | 35, 28, 0.450 | 24, 19, 0.542 |
+| bfcl irrelevance | 82.9% | 88.8% | 85.0% |  |  |
+
+MMLU-Pro answers with no readable choice: base 10, sft 15, replay 12
+BFCL requests that failed at the endpoint: base 0, sft 0, replay 0
+
+## General check, replay against SFT
+
+| Benchmark | sft | replay | replay vs sft: lost, won, p |
+|---|---|---|---|
+| ifeval | 87.4% | 88.0% | 12, 15, 0.701 |
+| gsm8k strict | 93.1% | 94.3% | 8, 24, 0.007 |
+| gsm8k flexible | 93.1% | 94.3% | 8, 24, 0.007 |
+| mmlu_pro | 81.1% | 82.1% | 20, 27, 0.382 |
+| bfcl | 79.9% | 80.7% | 26, 28, 0.892 |
+| bfcl irrelevance | 88.8% | 85.0% |  |
+
+MMLU-Pro answers with no readable choice: sft 15, replay 12
+BFCL requests that failed at the endpoint: sft 0, replay 0
+
+## Task, eval-plain (compare.py): base and the two-epoch SFT adapter from E32, replay from this run
+
+661 rows (0 left out)
+
+| Model | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON |
+|---|---|---|---|---|---|
+| Gemma base | 96.8% | 93.1% | 43.9% | 0.0% | 100.0% |
+| SFT, 2 epochs, LoRA (E32) | 96.9% | 97.4% | 0.3% | 0.0% | 100.0% |
+| SFT with replay, 2 epochs, LoRA | 97.3% | 97.5% | 0.3% | 1.3% | 100.0% |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| Gemma base | 29.7% | 59.0% | 36.1% | 59.6% | 17.0% | 33.3% | 89.7% | 43.6% |
+| SFT, 2 epochs, LoRA (E32) | 0.0% | 0.0% | 0.0% | 0.0% | 2.1% | 0.0% | 0.0% | 0.0% |
+| SFT with replay, 2 epochs, LoRA | 0.0% | 0.0% | 0.0% | 0.0% | 2.1% | 0.0% | 0.0% | 0.0% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| Gemma base | 29.0% | 52.9% |
+| SFT, 2 epochs, LoRA (E32) | 0.0% | 0.5% |
+| SFT with replay, 2 epochs, LoRA | 0.0% | 0.5% |
+
+## Task, eval-warning (compare.py): base and the two-epoch SFT adapter from E32, replay from this run
+
+661 rows (0 left out)
+
+| Model | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON |
+|---|---|---|---|---|---|
+| Gemma base | 96.6% | 95.5% | 14.3% | 0.0% | 100.0% |
+| SFT, 2 epochs, LoRA (E32) | 97.0% | 97.3% | 0.0% | 1.3% | 100.0% |
+| SFT with replay, 2 epochs, LoRA | 97.2% | 97.6% | 0.0% | 1.3% | 100.0% |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| Gemma base | 5.4% | 15.4% | 22.2% | 31.9% | 10.6% | 7.4% | 13.8% | 7.7% |
+| SFT, 2 epochs, LoRA (E32) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| SFT with replay, 2 epochs, LoRA | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| Gemma base | 11.3% | 16.2% |
+| SFT, 2 epochs, LoRA (E32) | 0.0% | 0.0% |
+| SFT with replay, 2 epochs, LoRA | 0.0% | 0.0% |
+
+## Task, eval_in_registry-plain (compare.py): base and the two-epoch SFT adapter from E32, replay from this run
+
+98 rows (0 left out)
+
+| Model | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON |
+|---|---|---|---|---|---|
+| Gemma base | 98.3% | 95.4% | 21.1% | 0.0% | 100.0% |
+| SFT, 2 epochs, LoRA (E32) | 100.0% | 100.0% | 0.0% | 0.0% | 100.0% |
+| SFT with replay, 2 epochs, LoRA | 100.0% | 99.8% | 0.0% | 0.0% | 100.0% |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| Gemma base | 12.5% | 50.0% | 16.7% | 20.0% | 8.3% | 37.5% | 50.0% | 14.3% |
+| SFT, 2 epochs, LoRA (E32) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| SFT with replay, 2 epochs, LoRA | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| Gemma base | 11.8% | 25.7% |
+| SFT, 2 epochs, LoRA (E32) | 0.0% | 0.0% |
+| SFT with replay, 2 epochs, LoRA | 0.0% | 0.0% |

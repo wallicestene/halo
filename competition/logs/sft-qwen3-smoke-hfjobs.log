@@ -1,0 +1,1318 @@
+code: c51a7d2d
+NVIDIA H200, 143771 MiB
+overlay          12T  615G   11T   6% /
+halo from /attest/halo/__init__.py
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-03 10:44:04,502 >> PyTorch: setting up devices
+12/03/2026 10:44:04 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+
+config.json:   0%|          | 0.00/727 [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 727/727 [00:00<00:00, 4.60MB/s]
+[INFO|configuration_utils.py:1037] 2026-12-03 10:44:04,939 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 10:44:04,940 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:1037] 2026-12-03 10:44:04,996 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 10:44:04,997 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/03/2026 10:44:05 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/03/2026 10:44:05 - INFO - halo.data.pipeline.coordinated_map - [loading dataset Wawesh/attest-web-extraction:sft@train] Main (rank 0)...
+12/03/2026 10:44:05 - INFO - halo.data.sources.loading - Loading dataset from HuggingFace Hub: Wawesh/attest-web-extraction (config=sft) (split=train)
+
+README.md:   0%|          | 0.00/7.99k [00:00<?, ?B/s][AREADME.md: 100%|██████████| 7.99k/7.99k [00:00<00:00, 272kB/s]
+
+train.jsonl:   0%|          | 0.00/4.86M [00:00<?, ?B/s][Atrain.jsonl: 100%|██████████| 4.86M/4.86M [00:00<00:00, 44.4MB/s]
+
+Generating train split: 0 examples [00:00, ? examples/s][AGenerating train split: 1054 examples [00:00, 61164.64 examples/s]
+12/03/2026 10:44:06 - INFO - halo.data.pipeline.coordinated_map - [loading dataset Wawesh/attest-web-extraction:sft@train] Main (rank 0) completed
+12/03/2026 10:44:06 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0)...
+
+filtering empty prompt (train):   0%|          | 0/1001 [00:00<?, ? examples/s][Afiltering empty prompt (train): 100%|██████████| 1001/1001 [00:00<00:00, 38533.89 examples/s]
+12/03/2026 10:44:06 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0) completed
+12/03/2026 10:44:06 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0)...
+
+filtering empty prompt (test):   0%|          | 0/53 [00:00<?, ? examples/s][Afiltering empty prompt (test): 100%|██████████| 53/53 [00:00<00:00, 15632.78 examples/s]
+12/03/2026 10:44:06 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0) completed
+12/03/2026 10:44:06 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...
+12/03/2026 10:44:06 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets
+12/03/2026 10:44:06 - INFO - halo.data.sources.corpus - Concatenating 1 test datasets
+12/03/2026 10:44:06 - INFO - halo.data.sources.loading - Training data after schema normalization: 1001
+12/03/2026 10:44:06 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt', 'id', 'source', 'attack_family', 'system_prompt']
+12/03/2026 10:44:06 - INFO - halo.data.sources.loading - Test data after schema normalization: 53
+12/03/2026 10:44:06 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt', 'id', 'source', 'attack_family', 'system_prompt']
+[INFO|configuration_utils.py:1037] 2026-12-03 10:44:06,359 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 10:44:06,360 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 4.06GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 8.04GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 8.04GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 8.04GB            [A
+Reconstructing (incomplete total...):   0%|          | 1.57kB / 8.04GB            [A
+Reconstructing (incomplete total...):   0%|          | 9.74kB / 8.06GB            [A
+Reconstructing (incomplete total...):   0%|          | 9.74kB / 8.06GB            [A
+Reconstructing (incomplete total...):   0%|          | 21.1kB / 8.06GB            [A
+Reconstructing (incomplete total...):   0%|          | 21.1kB / 8.06GB            [A
+Reconstructing (incomplete total...):   0%|          | 1.69MB / 8.06GB            [A
+Reconstructing (incomplete total...):   0%|          | 1.70MB / 8.06GB            [A
+Reconstructing (incomplete total...):   0%|          | 1.74MB / 8.06GB            [A
+Downloading bytes: ▋         |  599MB,   ???B/s  [A
+Reconstructing (incomplete total...):   9%|▊         |  686MB / 8.06GB,   ???B/s  [A
+Downloading bytes: ██▉       | 2.34GB,  596MB/s  [A
+Reconstructing (incomplete total...):  26%|██▌       | 2.09GB / 8.06GB,  488MB/s  [A
+Fetching 13 files:  85%|████████▍ | 11/13 [00:02<00:00,  3.74it/s][A
+Downloading bytes: █████▎    | 4.32GB, 1.27GB/s  [A
+Reconstructing (incomplete total...):  60%|█████▉    | 4.81GB / 8.06GB,  905MB/s  [A
+Downloading bytes: ████████▏ | 6.59GB, 1.59GB/s  [A
+Downloading bytes: ████████▏ | 6.59GB, 1.91GB/s  [A
+Reconstructing (incomplete total...): 100%|██████████| 8.06GB / 8.06GB, 1.55GB/s  [AFetching 13 files: 100%|██████████| 13/13 [00:05<00:00,  2.20it/s]
+
+Downloading bytes: ██████████| 7.01GB, 1.91GB/s  [A
+Download complete: ██████████| 7.01GB, 1.91GB/s  [A
+Reconstruction complete: 100%|██████████| 8.06GB / 8.06GB, 1.71GB/s               [A[INFO|configuration_utils.py:1037] 2026-12-03 10:44:12,373 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 10:44:12,375 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/03/2026 10:44:12 - INFO - halo.models.attention.selection - flash_attention_3 is this GPU's flash backend (flash_attn_3 installed); model-level checks may move a model off it.
+12/03/2026 10:44:12 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+Download complete: ██████████| 7.01GB, 1.91GB/s  
+Reconstruction complete: 100%|██████████| 8.06GB / 8.06GB, 1.71GB/s  
+12/03/2026 10:44:12 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for qwen3: {'rope': True, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'swiglu': True}
+12/03/2026 10:44:12 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for qwen3
+[INFO|configuration_utils.py:1037] 2026-12-03 10:44:12,423 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 10:44:12,424 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|modeling_utils.py:764] 2026-12-03 10:44:13,098 >> loading weights file model.safetensors from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-03 10:44:13,100 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s][A
+Loading weights:  95%|█████████▍| 377/398 [00:01<00:00, 375.57it/s][ALoading weights: 100%|██████████| 398/398 [00:01<00:00, 375.50it/s]
+[INFO|configuration_utils.py:1110] 2026-12-03 10:44:14,656 >> loading configuration file generation_config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-03 10:44:14,656 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+12/03/2026 10:44:14 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/03/2026 10:44:14 - INFO - halo.model_loading.parallel.loader - Model loaded with standard DDP
+12/03/2026 10:44:14 - INFO - halo.entrypoints.model_setup - Tokenizer: Qwen2Tokenizer(name_or_path='Qwen/Qwen3-4B-Instruct-2507', vocab_size=151643, model_max_length=8192, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+	151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151665: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151666: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151667: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151668: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+12/03/2026 10:44:14 - INFO - halo.entrypoints.model_setup - Model config: Qwen3Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "rms_norm": true,
+    "rope": true,
+    "swiglu": true
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/03/2026 10:44:14 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for build_chat_row_processor.<locals>.process_row skips a value of type dict it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/03/2026 10:44:15 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0)...
+
+Processing dataset (num_proc=19):   0%|          | 0/1001 [00:00<?, ? examples/s][A
+Processing dataset (num_proc=19):  46%|████▌     | 461/1001 [00:01<00:01, 455.47 examples/s][AProcessing dataset (num_proc=19): 100%|██████████| 1001/1001 [00:01<00:00, 715.08 examples/s]
+
+Processing dataset (num_proc=19):   0%|          | 0/53 [00:00<?, ? examples/s][A
+Processing dataset (num_proc=19):  79%|███████▉  | 42/53 [00:01<00:00, 41.86 examples/s][AProcessing dataset (num_proc=19): 100%|██████████| 53/53 [00:01<00:00, 43.19 examples/s]
+12/03/2026 10:44:19 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0) completed
+12/03/2026 10:44:19 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0)...
+
+filtering rejected input_ids (num_proc=19):   0%|          | 0/1001 [00:00<?, ? examples/s][Afiltering rejected input_ids (num_proc=19): 100%|██████████| 1001/1001 [00:00<00:00, 2184.57 examples/s]
+
+filtering rejected input_ids (num_proc=19):   0%|          | 0/53 [00:00<?, ? examples/s][Afiltering rejected input_ids (num_proc=19): 100%|██████████| 53/53 [00:00<00:00, 127.05 examples/s]
+12/03/2026 10:44:20 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0) completed
+12/03/2026 10:44:20 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/1054 examples (0.0%) rejected during processing (checked via input_ids)
+12/03/2026 10:44:20 - INFO - halo.data.pipeline.coordinated_map - [packing the train split] Main (rank 0)...
+
+packing the train split (num_proc=2):   0%|          | 0/2 [00:00<?, ? examples/s][Apacking the train split (num_proc=2): 100%|██████████| 2/2 [00:00<00:00,  8.89 examples/s]
+12/03/2026 10:44:20 - INFO - halo.data.pipeline.coordinated_map - [packing the train split] Main (rank 0) completed
+12/03/2026 10:44:20 - INFO - halo.data.pipeline.coordinated_map - [packing the eval split] Main (rank 0)...
+
+packing the eval split:   0%|          | 0/1 [00:00<?, ? examples/s][Apacking the eval split: 100%|██████████| 1/1 [00:00<00:00, 158.61 examples/s]
+12/03/2026 10:44:20 - INFO - halo.data.pipeline.coordinated_map - [packing the eval split] Main (rank 0) completed
+12/03/2026 10:44:20 - INFO - halo.data.collators.factory - 📦 Using DataCollatorForCompletionOnlyLMWithPacking
+12/03/2026 10:44:20 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/03/2026 10:44:20 - INFO - halo.entrypoints.data_setup - {'input_ids': [151644, 8948, 198, 2610, 8649, 32930, 7424, 504, 3482, 6816, 13, 21806, 448, 825, 4718, 1633, 9963, 6896, 279, 11223, 6894, 11, 323, 4302, 770, 13, 151645, 198, 151644, 872, 198, 28959, 279, 3255, 504, 419, 19424, 2150, 382, 27, 2893, 397, 2, 97438, 7279, 4067, 5583, 4114, 11278, 1090, 3117, 25169, 55020, 23662, 311, 50335, 68774, 320, 3820, 541, 13975, 692, 12, 26274, 11775, 510, 12, 11775, 432, 389, 5573, 198, 12, 11775, 432, 389, 6271, 198, 12, 14540, 5948, 198, 12, 8213, 5755, 198, 12, 14540, 2656, 271, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 20, 386, 7717, 5308, 7276, 9036, 40607, 11148, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 21, 386, 7717, 5308, 9420, 9036, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 21, 386, 7717, 5308, 7276, 9036, 40607, 11148, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 22, 386, 7717, 5308, 7276, 55, 431, 41933, 468, 9988, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 23, 386, 7717, 5308, 7276, 52821, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 24, 386, 7717, 5308, 9420, 55, 40607, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 24, 386, 7717, 5308, 7276, 55, 40607, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 24, 386, 7717, 5308, 7276, 52821, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 24, 386, 7717, 5308, 434, 9036, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 16, 24, 386, 7717, 5308, 7276, 9036, 40607, 11148, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 17, 15, 386, 1111, 5308, 9420, 9036, 198, 12, 4067, 4736, 4903, 9742, 220, 17, 15, 17, 15, 386, 7717, 5308, 7276, 9036, 431, 41933, 468, 9988, 271, 12, 28913, 198, 12, 9295, 271, 12, 28913, 198, 12, 9295, 271, 675, 315, 5643, 1447, 42, 672, 56409, 386, 7717, 5308, 1007, 27561, 3117, 15549, 11474, 271, 39, 57657, 1447, 785, 32177, 30368, 646, 2225, 26541, 9850, 323, 7802, 32177, 2524, 12942, 304, 264, 9920, 30297, 11, 51904, 264, 5214, 315, 10895, 476, 4545, 382, 6590, 9313, 1447, 98386, 271, 3820, 541, 2631, 1447, 27523, 220, 16, 24, 11, 220, 17, 15, 17, 15, 271, 26314, 1447, 10494, 220, 23, 15, 11, 15, 15, 15, 271, 29968, 9180, 271, 42, 672, 56409, 25851, 12577, 518, 220, 23, 21, 21, 12, 23, 15, 17, 12, 24, 18, 23, 16, 504, 220, 22, 264, 744, 13, 311, 220, 19, 281, 744, 13, 19370, 7014, 1526, 6602, 476, 2860, 518, 8438, 11352, 672, 56409, 905, 323, 4205, 389, 1036, 3820, 5583, 854, 369, 803, 1995, 382, 30051, 6939, 271, 565, 79540, 12309, 271, 5009, 1447, 1986, 19091, 17601, 19091, 17601, 220, 17, 15, 16, 20, 1526, 220, 17, 15, 17, 15, 386, 7717, 5308, 7276, 55, 11, 386, 7717, 5308, 7276, 52821, 11, 386, 7717, 5308, 7276, 9036, 323, 220, 17, 15, 16, 21, 1365, 220, 17, 15, 17, 15, 386, 7717, 5308, 9420, 55, 323, 386, 7717, 5308, 9420, 9036, 15549, 11474, 13, 4102, 576, 3040, 13284, 11, 1007, 27561, 3117, 15549, 11474, 1033, 6088, 304, 3691, 11, 6176, 11, 4158, 11, 2518, 11, 39807, 11, 14961, 11, 6592, 78, 11, 323, 6303, 13, 4102, 2379, 614, 3108, 553, 3108, 37299, 369, 2326, 311, 4743, 1251, 323, 39408, 1707, 11574, 13, 386, 7717, 5308, 374, 16709, 389, 279, 1290, 323, 2115, 4065, 282, 1659, 13, 4102, 576, 1614, 829, 374, 16709, 389, 279, 1290, 323, 2115, 282, 1659, 13, 576, 11474, 525, 2500, 438, 2987, 6819, 476, 32780, 4119, 13, 576, 32780, 4119, 614, 71406, 29365, 16709, 389, 279, 1290, 323, 2115, 14639, 315, 279, 25652, 4845, 13, 4102, 576, 24707, 58676, 5624, 320, 69744, 8, 374, 7407, 389, 279, 9509, 4034, 1948, 279, 1290, 4065, 4722, 362, 66818, 56222, 382, 91, 47970, 50905, 760, 4903, 3988, 760, 4903, 6119, 760, 83030, 86506, 9248, 91, 12448, 760, 12448, 760, 12448, 760, 12448, 9248, 91, 3070, 17, 15, 16, 20, 334, 760, 386, 7717, 5308, 7276, 9036, 760, 730, 8276, 23, 17, 15, 48045, 7434, 760, 93226, 7064, 37, 7778, 16, 55, 16208, 20, 15, 15, 15, 18, 16, 1526, 93226, 7064, 37, 7778, 16, 23, 16208, 20, 15, 15, 18, 18, 20, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 760, 730, 8276, 23, 17, 15, 33, 1748, 7434, 760, 93226, 7064, 8485, 33, 16, 18, 16208, 20, 15, 15, 15, 15, 16, 1526, 4102, 93226, 7064, 8485, 33, 16, 16, 16208, 20, 15, 19, 16, 20, 23, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 11148, 760, 730, 8276, 23, 17, 15, 34, 1748, 7434, 760, 93226, 7064, 37, 3540, 16, 20, 16208, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 3540, 16, 22, 16208, 20, 15, 19, 18, 23, 22, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 35, 1748, 7434, 760, 93226, 7064, 37, 5491, 16, 22, 16208, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 5491, 16, 22, 16208, 20, 15, 17, 16, 24, 23, 9248, 91, 3070, 17, 15, 16, 21, 334, 760, 386, 7717, 5308, 7276, 9036, 760, 730, 8276, 23, 17, 15, 1890, 37, 7434, 760, 93226, 7064, 37, 7778, 16, 55, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 7778, 16, 24, 5381, 20, 15, 15, 17, 20, 15, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 760, 730, 8276, 23, 17, 15, 33, 36332, 7434, 760, 93226, 7064, 8485, 33, 16, 15, 5381, 20, 15, 19, 23, 16, 21, 1526, 220, 93226, 7064, 8485, 33, 16, 18, 5381, 20, 15, 22, 18, 22, 16, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 11148, 760, 730, 8276, 23, 17, 15, 8798, 37, 7434, 760, 93226, 7064, 37, 3540, 16, 23, 5381, 20, 15, 19, 24, 20, 16, 1526, 220, 93226, 7064, 37, 3540, 16, 21, 5381, 20, 15, 22, 15, 16, 15, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 35, 36332, 7434, 760, 93226, 7064, 37, 5491, 16, 24, 5381, 20, 15, 17, 21, 16, 16, 1526, 220, 93226, 7064, 37, 5491, 16, 21, 5381, 20, 15, 18, 20, 23, 20, 9248, 91, 386, 7717, 5308, 7276, 55, 760, 730, 8276, 23, 17, 15, 9376, 37, 7434, 760, 93226, 7064, 37, 925, 16, 22, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 925, 16, 21, 5381, 20, 15, 15, 20, 19, 16, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 760, 730, 8276, 23, 17, 15, 12001, 37, 7434, 760, 93226, 7064, 8485, 37, 16, 24, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 8485, 37, 16, 19, 5381, 20, 15, 17, 19, 20, 15, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 11148, 760, 730, 8276, 23, 17, 15, 22254, 37, 7434, 760, 93226, 7064, 37, 7783, 16, 15, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 7783, 16, 18, 5381, 20, 15, 16, 24, 16, 23, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 39, 36332, 7434, 760, 93226, 7064, 8485, 39, 16, 17, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 8485, 39, 16, 22, 5381, 20, 15, 15, 24, 20, 15, 9248, 91, 386, 7717, 5308, 7276, 9036, 431, 41933, 468, 9988, 760, 730, 8276, 23, 17, 15, 41, 36332, 7434, 760, 93226, 7064, 8485, 41, 16, 55, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 8485, 41, 16, 55, 5381, 20, 15, 16, 23, 18, 15, 9248, 91, 386, 7717, 5308, 9420, 9036, 760, 730, 8276, 16, 15, 15, 15, 1890, 37, 760, 93226, 71038, 5049, 16, 22, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 71038, 5049, 16, 23, 5381, 20, 15, 15, 16, 17, 17, 9248, 91, 386, 7717, 5308, 9420, 9036, 40607, 760, 730, 8276, 16, 15, 15, 15, 33, 36332, 760, 93226, 6029, 6754, 33, 16, 15, 5381, 20, 15, 15, 15, 15, 17, 1526, 220, 93226, 6029, 6754, 33, 16, 15, 5381, 20, 15, 15, 23, 22, 18, 9248, 91, 386, 7717, 5308, 9420, 9036, 40607, 11148, 760, 730, 8276, 16, 15, 15, 15, 8798, 37, 760, 93226, 71038, 3706, 16, 15, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 71038, 3706, 16, 16, 5381, 20, 15, 15, 19, 24, 17, 9248, 91, 386, 7717, 5308, 9420, 55, 760, 730, 8276, 16, 15, 15, 15, 35, 36332, 760, 93226, 71038, 6484, 16, 17, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 71038, 6484, 16, 24, 5381, 20, 15, 15, 16, 17, 20, 9248, 91, 386, 7717, 5308, 9420, 55, 40607, 760, 730, 8276, 16, 15, 15, 15, 9376, 37, 760, 93226, 71038, 2104, 16, 19, 5381, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 71038, 2104, 16, 19, 5381, 20, 15, 15, 22, 15, 24, 9248, 91, 386, 7717, 5308, 9420, 55, 40607, 11148, 760, 730, 8276, 16, 15, 15, 15, 12001, 37, 760, 93226, 6029, 6754, 37, 16, 23, 5381, 20, 15, 15, 15, 15, 17, 1526, 220, 93226, 6029, 6754, 37, 16, 55, 5381, 20, 15, 15, 18, 19, 17, 9248, 91, 3070, 17, 15, 16, 22, 334, 760, 386, 7717, 5308, 7276, 9036, 760, 730, 8276, 23, 17, 15, 29923, 37, 7434, 760, 93226, 7064, 37, 7778, 16, 23, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 7778, 16, 17, 30725, 20, 15, 15, 23, 17, 16, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 760, 730, 8276, 23, 17, 15, 33, 49716, 7434, 760, 93226, 7064, 8485, 33, 16, 55, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 8485, 33, 16, 15, 30725, 20, 16, 15, 15, 23, 18, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 11148, 760, 730, 8276, 23, 17, 15, 2149, 37, 7434, 760, 93226, 7064, 37, 3540, 16, 16, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 3540, 16, 15, 30725, 20, 15, 24, 18, 21, 22, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 35, 49716, 7434, 760, 93226, 7064, 37, 5491, 16, 18, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 5491, 16, 24, 30725, 20, 15, 19, 24, 15, 24, 9248, 91, 386, 7717, 5308, 7276, 55, 760, 730, 8276, 23, 17, 15, 45589, 37, 7434, 760, 93226, 7064, 37, 925, 16, 20, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 925, 16, 17, 30725, 20, 15, 16, 16, 19, 15, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 760, 730, 8276, 23, 17, 15, 37, 49716, 7434, 760, 93226, 7064, 8485, 37, 16, 22, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 8485, 37, 16, 23, 30725, 20, 15, 19, 15, 20, 21, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 11148, 760, 730, 8276, 23, 17, 15, 44676, 37, 7434, 760, 93226, 7064, 37, 7783, 16, 20, 30725, 20, 15, 17, 17, 15, 16, 1526, 220, 93226, 7064, 37, 7783, 16, 55, 30725, 20, 15, 17, 23, 24, 15, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 23180, 37, 7434, 760, 93226, 7064, 8485, 39, 16, 21, 30725, 20, 15, 16, 18, 15, 16, 1526, 220, 93226, 7064, 8485, 39, 16, 16, 30725, 20, 15, 16, 19, 20, 15, 9248, 91, 386, 7717, 5308, 7276, 9036, 431, 41933, 468, 9988, 760, 730, 8276, 23, 17, 15, 41, 49716, 7434, 760, 93226, 7064, 8485, 41, 16, 23, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 8485, 41, 16, 21, 30725, 20, 15, 19, 19, 23, 18, 9248, 91, 386, 7717, 5308, 7276, 55, 431, 41933, 468, 9988, 760, 730, 8276, 23, 17, 15, 43, 49716, 7434, 760, 93226, 7064, 37, 7984, 16, 16, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 37, 7984, 16, 16, 30725, 20, 15, 15, 20, 20, 15, 9248, 91, 386, 7717, 5308, 9420, 9036, 760, 730, 8276, 16, 15, 15, 15, 29923, 37, 760, 93226, 71038, 5049, 16, 18, 30725, 20, 15, 15, 20, 15, 16, 1526, 220, 93226, 71038, 5049, 16, 20, 30725, 20, 15, 15, 21, 20, 24, 9248, 91, 386, 7717, 5308, 9420, 9036, 40607, 760, 730, 8276, 16, 15, 15, 15, 33, 49716, 760, 93226, 6029, 6754, 33, 16, 22, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 6029, 6754, 33, 16, 18, 30725, 20, 15, 17, 17, 22, 22, 9248, 91, 386, 7717, 5308, 9420, 9036, 40607, 11148, 760, 730, 8276, 16, 15, 15, 15, 2149, 37, 760, 93226, 71038, 3706, 16, 24, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 71038, 3706, 16, 23, 30725, 20, 15, 16, 17, 16, 24, 9248, 91, 386, 7717, 5308, 9420, 55, 760, 730, 8276, 16, 15, 15, 15, 35, 49716, 760, 93226, 71038, 6484, 16, 20, 30725, 20, 15, 15, 19, 15, 16, 1526, 220, 93226, 71038, 6484, 16, 19, 30725, 20, 15, 15, 19, 23, 20, 9248, 91, 386, 7717, 5308, 9420, 55, 40607, 760, 730, 8276, 16, 15, 15, 15, 45589, 37, 760, 93226, 71038, 2104, 16, 17, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 71038, 2104, 16, 55, 30725, 20, 15, 16, 17, 23, 18, 9248, 91, 386, 7717, 5308, 9420, 55, 40607, 11148, 760, 730, 8276, 16, 15, 15, 15, 37, 49716, 760, 93226, 6029, 6754, 37, 16, 19, 30725, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 6029, 6754, 37, 16, 16, 30725, 20, 15, 15, 23, 20, 24, 9248, 91, 3070, 17, 15, 16, 23, 334, 760, 386, 7717, 5308, 7276, 9036, 760, 730, 8276, 23, 17, 15, 30594, 37, 7434, 760, 93226, 7064, 37, 7778, 16, 20, 46107, 20, 15, 16, 15, 15, 16, 1526, 220, 93226, 7064, 37, 7778, 16, 18, 46107, 20, 15, 16, 18, 22, 15, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 760, 730, 8276, 23, 17, 15, 14978, 37, 7434, 760, 93226, 7064, 8485, 33, 16, 20, 46107, 20, 16, 15, 17, 15, 16, 1526, 220, 93226, 7064, 8485, 33, 16, 17, 46107, 20, 16, 18, 15, 18, 23, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 11148, 760, 730, 8276, 23, 17, 15, 34, 41, 37, 7434, 760, 93226, 7064, 37, 3540, 16, 15, 46107, 20, 15, 24, 21, 20, 16, 1526, 220, 93226, 7064, 37, 3540, 16, 15, 46107, 20, 16, 17, 17, 15, 24, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 53272, 37, 7434, 760, 93226, 7064, 37, 5491, 16, 21, 46107, 20, 15, 20, 16, 20, 16, 1526, 220, 93226, 7064, 37, 5491, 16, 24, 46107, 20, 15, 21, 17, 18, 16, 9248, 91, 386, 7717, 5308, 7276, 55, 760, 730, 8276, 23, 17, 15, 36, 41, 37, 7434, 760, 93226, 7064, 37, 925, 16, 22, 46107, 20, 15, 16, 19, 15, 16, 1526, 220, 93226, 7064, 37, 925, 16, 21, 46107, 20, 15, 16, 21, 24, 20, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 760, 730, 8276, 23, 17, 15, 37, 41, 37, 7434, 760, 93226, 7064, 8485, 37, 16, 24, 46107, 20, 15, 19, 18, 15, 16, 1526, 220, 93226, 7064, 8485, 37, 16, 21, 46107, 20, 15, 20, 22, 19, 20, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 11148, 760, 730, 8276, 23, 17, 15, 38, 41, 37, 7434, 760, 93226, 7064, 37, 7783, 16, 24, 46107, 20, 15, 18, 16, 15, 16, 1526, 220, 93226, 7064, 37, 7783, 16, 16, 46107, 20, 15, 18, 23, 22, 15, 9248, 91, 386, 7717, 5308, 7276, 9036, 431, 41933, 468, 9988, 760, 730, 8276, 23, 17, 15, 63391, 37, 7434, 760, 93226, 7064, 8485, 41, 16, 23, 46107, 20, 15, 19, 23, 15, 16, 1526, 220, 93226, 7064, 8485, 41, 16, 23, 46107, 20, 15, 23, 15, 22, 17, 9248, 91, 386, 7717, 5308, 7276, 52821, 760, 730, 8276, 23, 17, 15, 42, 41, 37, 7434, 760, 93226, 7064, 8485, 42, 16, 19, 46107, 20, 15, 15, 15, 15, 17, 1526, 220, 93226, 7064, 8485, 42, 16, 18, 46107, 20, 15, 18, 21, 19, 24, 9248, 91, 386, 7717, 5308, 9420, 9036, 760, 730, 8276, 16, 15, 15, 15, 30594, 37, 760, 93226, 71038, 5049, 16, 15, 46107, 20, 15, 15, 24, 15, 16, 1526, 220, 93226, 71038, 5049, 16, 20, 46107, 20, 15, 16, 16, 23, 20, 9248, 91, 386, 7717, 5308, 9420, 9036, 40607, 760, 730, 8276, 16, 15, 15, 15, 14978, 37, 760, 93226, 6029, 6754, 33, 16, 22, 46107, 20, 15, 17, 20, 15, 16, 1526, 220, 93226, 6029, 6754, 33, 16, 16, 46107, 20, 15, 18, 21, 19, 19, 9248, 91, 386, 7717, 5308, 9420, 55, 40607, 760, 730, 8276, 16, 15, 15, 15, 36, 41, 37, 760, 93226, 71038, 2104, 16, 24, 46107, 20, 15, 16, 20, 15, 22, 1526, 220, 93226, 71038, 2104, 16, 20, 46107, 20, 15, 17, 19, 19, 19, 9248, 91, 3070, 17, 15, 16, 24, 334, 760, 386, 7717, 5308, 7276, 9036, 760, 730, 8276, 23, 17, 15, 11907, 37, 7434, 760, 93226, 7064, 37, 7778, 16, 16, 29862, 20, 15, 16, 20, 15, 16, 1526, 220, 93226, 7064, 37, 7778, 16, 16, 29862, 20, 15, 16, 24, 18, 20, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 760, 730, 8276, 23, 17, 15, 33, 65008, 7434, 760, 93226, 7064, 8485, 33, 16, 22, 29862, 20, 16, 18, 17, 15, 16, 1526, 220, 93226, 7064, 8485, 33, 16, 22, 29862, 20, 16, 21, 16, 19, 21, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 11148, 760, 730, 8276, 23, 17, 15, 3021, 37, 7434, 760, 93226, 7064, 37, 3540, 16, 16, 29862, 20, 16, 17, 19, 15, 16, 1526, 220, 93226, 7064, 37, 3540, 16, 55, 29862, 20, 16, 19, 24, 15, 22, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 18301, 37, 7434, 760, 93226, 7064, 37, 5491, 16, 21, 29862, 20, 15, 21, 19, 15, 16, 1526, 220, 93226, 7064, 37, 5491, 16, 16, 29862, 20, 15, 22, 20, 16, 24, 9248, 91, 386, 7717, 5308, 7276, 55, 760, 730, 8276, 23, 17, 15, 36, 65008, 7434, 760, 93226, 7064, 37, 925, 16, 55, 29862, 20, 15, 16, 23, 15, 16, 1526, 220, 93226, 7064, 37, 925, 16, 20, 29862, 20, 15, 17, 16, 21, 16, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 760, 730, 8276, 23, 17, 15, 26998, 37, 7434, 760, 93226, 7064, 8485, 37, 16, 18, 29862, 20, 15, 20, 24, 15, 16, 1526, 220, 93226, 7064, 8485, 37, 16, 18, 29862, 20, 15, 22, 20, 17, 16, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 11148, 760, 730, 8276, 23, 17, 15, 38, 65008, 7434, 760, 93226, 7064, 37, 7783, 16, 23, 29862, 20, 15, 19, 15, 15, 16, 1526, 220, 93226, 7064, 37, 7783, 16, 55, 29862, 20, 15, 19, 22, 20, 23, 9248, 91, 386, 7717, 5308, 7276, 9036, 431, 41933, 468, 9988, 760, 730, 8276, 23, 17, 15, 34070, 37, 7434, 760, 93226, 7064, 8485, 41, 16, 17, 29862, 20, 15, 23, 17, 15, 16, 1526, 220, 93226, 7064, 8485, 41, 16, 18, 29862, 20, 16, 17, 15, 22, 22, 9248, 91, 386, 7717, 5308, 7276, 52821, 760, 730, 8276, 23, 17, 15, 50457, 37, 7434, 760, 93226, 7064, 8485, 42, 16, 18, 29862, 20, 15, 18, 23, 15, 16, 1526, 220, 93226, 7064, 8485, 42, 16, 55, 29862, 20, 15, 20, 15, 23, 24, 9248, 91, 386, 7717, 5308, 9420, 9036, 760, 730, 8276, 16, 15, 15, 15, 11907, 37, 760, 93226, 71038, 5049, 16, 16, 29862, 20, 15, 16, 18, 15, 16, 1526, 220, 93226, 71038, 5049, 16, 19, 29862, 20, 15, 16, 21, 24, 20, 9248, 91, 386, 7717, 5308, 9420, 9036, 40607, 760, 730, 8276, 16, 15, 15, 15, 33, 65008, 760, 93226, 6029, 6754, 33, 16, 15, 29862, 20, 15, 18, 23, 15, 16, 1526, 220, 93226, 6029, 6754, 33, 16, 17, 29862, 20, 15, 20, 16, 21, 17, 9248, 91, 386, 7717, 5308, 9420, 55, 40607, 760, 730, 8276, 16, 15, 15, 15, 36, 65008, 760, 93226, 71038, 2104, 16, 19, 29862, 20, 15, 17, 21, 15, 16, 1526, 220, 93226, 71038, 2104, 16, 55, 29862, 20, 15, 18, 15, 18, 24, 9248, 91, 3070, 17, 15, 17, 15, 334, 760, 386, 7717, 5308, 7276, 9036, 760, 730, 8276, 23, 17, 15, 969, 37, 7434, 760, 93226, 7064, 37, 7778, 16, 55, 34068, 20, 15, 17, 16, 15, 16, 1526, 220, 93226, 7064, 37, 7778, 16, 24, 34068, 20, 15, 17, 18, 22, 23, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 760, 730, 8276, 23, 17, 15, 9389, 37, 7434, 760, 93226, 7064, 8485, 33, 16, 55, 34068, 20, 16, 21, 20, 15, 16, 1526, 220, 93226, 7064, 8485, 33, 16, 24, 34068, 20, 16, 23, 18, 15, 20, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 11148, 760, 730, 8276, 23, 17, 15, 3140, 37, 7434, 760, 93226, 7064, 37, 3540, 16, 55, 34068, 20, 16, 20, 18, 15, 16, 1526, 220, 93226, 7064, 37, 3540, 16, 55, 34068, 20, 16, 21, 21, 20, 22, 9248, 91, 386, 7717, 5308, 7276, 9036, 40607, 28297, 46, 760, 730, 8276, 23, 17, 15, 16524, 37, 7434, 760, 93226, 7064, 37, 5491, 16, 55, 34068, 20, 15, 22, 22, 15, 16, 1526, 220, 93226, 7064, 37, 5491, 16, 55, 34068, 20, 15, 23, 16, 23, 19, 9248, 91, 386, 7717, 5308, 7276, 55, 760, 730, 8276, 23, 17, 15, 2749, 37, 7434, 760, 93226, 7064, 37, 925, 16, 23, 34068, 20, 15, 17, 19, 15, 16, 1526, 220, 93226, 7064, 37, 925, 16, 24, 34068, 20, 15, 17, 20, 24, 23, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 760, 730, 8276, 23, 17, 15, 6126, 37, 7434, 760, 93226, 7064, 8485, 37, 16, 23, 34068, 20, 15, 22, 24, 16, 24, 1526, 220, 93226, 7064, 8485, 37, 16, 55, 34068, 20, 15, 24, 16, 24, 24, 9248, 91, 386, 7717, 5308, 7276, 55, 40607, 11148, 760, 730, 8276, 23, 17, 15, 3825, 37, 7434, 760, 93226, 7064, 37, 7783, 16, 23, 34068, 20, 15, 20, 17, 15, 16, 1526, 220, 93226, 7064, 37, 7783, 16, 17, 34068, 20, 15, 20, 22, 19, 19, 9248, 91, 386, 7717, 5308, 7276, 9036, 431, 41933, 468, 9988, 760, 730, 8276, 23, 17, 15, 41, 22609, 7434, 760, 93226, 7064, 8485, 41, 16, 55, 34068, 20, 16, 17, 20, 15, 16, 1526, 220, 93226, 7064, 8485, 41, 16, 22, 34068, 20, 16, 19, 17, 18, 22, 9248, 91, 386, 7717, 5308, 7276, 52821, 760, 730, 8276, 23, 17, 15, 42, 22609, 7434, 760, 93226, 7064, 8485, 42, 16, 18, 34068, 20, 15, 22, 24, 15, 16, 1526, 220, 93226, 7064, 8485, 42, 16, 23, 34068, 20, 15, 23, 22, 23, 19, 9248, 91, 386, 7717, 5308, 7276, 9036, 431, 41933, 468, 9988, 760, 730, 8276, 23, 17, 15, 2668, 37, 7434, 760, 93226, 7064, 8485, 44, 16, 17, 34068, 20, 15, 15, 15, 15, 16, 1526, 220, 93226, 7064, 8485, 44, 16, 21, 34068, 20, 15, 16, 15, 17, 18, 9248, 91, 386, 7717, 5308, 9420, 9036, 760, 730, 8276, 16, 15, 15, 15, 969, 37, 760, 93226, 71038, 5049, 16, 18, 34068, 20, 15, 17, 15, 15, 16, 1526, 220, 93226, 71038, 5049, 16, 23, 34068, 20, 15, 17, 15, 24, 16, 9248, 91, 386, 7717, 5308, 9420, 9036, 40607, 760, 730, 8276, 16, 15, 15, 15, 9389, 37, 760, 93226, 6029, 6754, 33, 16, 22, 34068, 20, 15, 20, 20, 15, 16, 1526, 220, 93226, 6029, 6754, 33, 16, 23, 34068, 20, 15, 20, 24, 24, 17, 9248, 91, 386, 7717, 5308, 9420, 55, 40607, 760, 730, 8276, 16, 15, 15, 15, 2749, 37, 760, 93226, 71038, 2104, 16, 18, 34068, 20, 15, 18, 20, 15, 16, 1526, 220, 93226, 71038, 2104, 16, 23, 34068, 20, 15, 18, 21, 23, 21, 35721, 6590, 9313, 1447, 41966, 388, 1265, 7069, 2936, 1667, 279, 31130, 15549, 11474, 323, 3645, 264, 97438, 23321, 311, 9700, 264, 1910, 12733, 13, 4102, 97438, 374, 46108, 678, 3881, 93655, 5961, 382, 39245, 6880, 14, 641, 89827, 1447, 785, 7474, 702, 3949, 220, 19, 20, 18, 6682, 315, 23546, 315, 32177, 5322, 13, 4102, 2753, 14970, 614, 1012, 4961, 382, 54012, 2411, 1447, 42, 672, 56409, 26199, 27954, 504, 5768, 220, 17, 15, 16, 19, 1526, 6058, 220, 17, 15, 17, 15, 369, 1948, 400, 16, 17, 11, 15, 15, 15, 323, 400, 16, 22, 11, 15, 15, 15, 382, 61448, 1141, 7731, 42, 672, 56409, 36692, 41077, 21863, 13, 547, 808, 875, 11, 315, 24379, 11, 51709, 382, 35, 78388, 1141, 7731, 42, 672, 56409, 36692, 21863, 13, 547, 808, 875, 2572, 315, 434, 6491, 483, 41882, 11, 40789, 382, 78968, 3073, 758, 1447, 22372, 4180, 271, 3820, 541, 1372, 1447, 17, 15, 12, 22, 17, 21, 271, 32174, 19785, 79540, 271, 9112, 25, 29340, 96245, 1231, 614, 12239, 5435, 311, 419, 8544, 13, 5209, 3947, 8438, 520, 81984, 14156, 25093, 2728, 388, 311, 2711, 369, 12239, 5435, 311, 419, 476, 1008, 13347, 382, 3820, 541, 67438, 271, 2679, 498, 525, 24084, 4714, 448, 264, 19091, 39139, 476, 4411, 264, 2813, 374, 1660, 2477, 20964, 311, 697, 39139, 1681, 11, 4486, 990, 419, 1352, 323, 10339, 279, 6534, 311, 15284, 3540, 382, 565, 24369, 4067, 5583, 271, 17999, 17614, 48421, 4067, 5583, 18306, 4114, 10911, 2731, 17614, 48421, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 50335, 68774, 271, 785, 31130, 70653, 527, 30451, 2524, 646, 71187, 323, 5240, 2355, 311, 5263, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 504, 264, 9920, 30297, 382, 56, 24896, 9420, 1226, 4067, 5583, 809, 11857, 47, 29060, 2009, 9285, 615, 466, 55020, 320, 828, 51737, 8, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 50335, 68774, 26, 29455, 349, 70782, 11766, 369, 7369, 51737, 271, 785, 31130, 12537, 7369, 51737, 40487, 279, 6775, 23042, 95336, 7149, 5297, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 13, 576, 12537, 7369, 51737, 3690, 311, 3367, 22148, 24301, 323, 7192, 4628, 8502, 369, 7369, 51737, 10602, 369, 2841, 16639, 4743, 323, 9014, 11, 51904, 264, 1550, 29599, 9920, 30297, 13, 22406, 11, 279, 12537, 7369, 51737, 525, 7402, 7149, 8708, 1087, 11, 17719, 23160, 315, 279, 12537, 7369, 51737, 311, 1008, 11474, 11, 51904, 264, 24142, 9920, 30297, 13, 9238, 271, 785, 12537, 7369, 51737, 6853, 264, 64409, 15284, 3540, 66262, 95336, 1917, 3119, 11, 892, 374, 2567, 369, 894, 13963, 476, 43068, 311, 29747, 11, 1159, 11, 4559, 11, 476, 16417, 894, 13631, 34005, 476, 76826, 25905, 95336, 304, 279, 3639, 4180, 13, 95336, 1917, 6649, 525, 2567, 311, 11926, 95336, 7149, 11, 2670, 1910, 37126, 4862, 11, 86664, 315, 7149, 1995, 11, 4231, 18564, 323, 1008, 7149, 10953, 382, 34, 11442, 263, 4067, 5583, 78347, 62042, 1415, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 11203, 65076, 26, 29455, 349, 70782, 11766, 369, 78347, 62042, 1415, 271, 785, 31130, 64620, 40487, 279, 23042, 7149, 5297, 369, 378, 107, 65, 26165, 64620, 378, 107, 27653, 279, 64620, 653, 537, 25017, 448, 279, 5421, 94118, 11, 67547, 19753, 323, 27606, 8502, 13, 576, 64620, 646, 3690, 311, 6016, 279, 1196, 304, 279, 1538, 315, 264, 9920, 11, 51904, 264, 6001, 5214, 315, 10895, 476, 4545, 4152, 311, 1968, 10895, 382, 37, 307, 1023, 31477, 4067, 5583, 6252, 17990, 30841, 63723, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 81228, 758, 6969, 290, 68774, 271, 785, 31130, 17899, 527, 64458, 21955, 29922, 646, 46781, 11, 14381, 279, 72680, 311, 4399, 700, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 504, 264, 32197, 87347, 30297, 382, 12, 7542, 5643, 18702, 28040, 198, 12, 9975, 10212, 4067, 5583, 198, 12, 4067, 5583, 504, 2163, 279, 1879, 271, 10494, 279, 547, 808, 13, 15284, 3540, 271, 785, 547, 808, 13, 25197, 5643, 18702, 9652, 320, 7123, 3540, 8, 374, 11430, 448, 22184, 279, 584, 504, 58425, 5214, 315, 10895, 5815, 448, 279, 990, 315, 9037, 315, 4494, 315, 11502, 3871, 13, 84712, 11, 14970, 11, 323, 3343, 5557, 504, 11502, 1985, 13904, 23546, 2783, 279, 6995, 803, 1091, 400, 16, 31510, 29071, 13, 8704, 279, 15284, 3540, 572, 9555, 803, 1091, 220, 20, 15, 1635, 4134, 11, 432, 702, 6439, 311, 5978, 279, 7149, 315, 11502, 3871, 11, 892, 702, 19590, 311, 264, 17704, 304, 14970, 5815, 448, 1493, 3871, 382, 56753, 2329, 58438, 894, 1697, 504, 11236, 3871, 3832, 311, 264, 9652, 11457, 19091, 476, 264, 35979, 19091, 44079, 304, 28073, 448, 279, 15284, 3540, 382, 2461, 48685, 2317, 1995, 1447, 12, 19008, 15284, 3540, 14156, 624, 12, 7075, 705, 311, 5258, 1039, 4102, 2332, 29250, 624, 12, 11112, 601, 389, 4102, 20489, 11, 13991, 11, 1599, 11, 8697, 45948, 11, 74742, 11, 32767, 323, 29098, 9784, 624, 12, 8259, 264, 11406, 1985, 476, 1985, 13904, 10895, 389, 4102, 2136, 808, 64, 802, 17746, 14156, 624, 12, 7143, 15284, 3540, 748, 8007, 1056, 518, 220, 23, 15, 15, 12, 21, 18, 23, 12, 17, 22, 22, 17, 320, 55544, 220, 23, 15, 15, 12, 21, 18, 23, 12, 23, 17, 22, 15, 4292, 12, 9180, 264, 4102, 7399, 23753, 382, 24051, 4615, 79540, 71866, 198, 1949, 2806, 1870, 9975, 8886, 79540, 4566, 8299, 382, 14228, 271, 10361, 458, 19860, 1985, 198, 522, 2893, 1339, 10361, 1493, 5043, 11, 845, 1380, 279, 3255, 1558, 537, 1584, 825, 510, 12, 19091, 5500, 320, 15909, 11, 438, 5326, 1648, 576, 19091, 1372, 15284, 3540, 49912, 11, 384, 1302, 13, 220, 17, 21, 12, 16, 17, 18, 198, 12, 19091, 4164, 320, 1028, 11, 60591, 18506, 40175, 1648, 2631, 279, 19091, 572, 7228, 198, 12, 1985, 1269, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 3988, 315, 279, 31130, 1985, 198, 12, 30297, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 576, 30297, 279, 1985, 33003, 198, 12, 39139, 320, 1607, 315, 9069, 1648, 4926, 9313, 2606, 279, 12126, 11469, 11, 384, 1302, 13, 8550, 1241, 11, 29558, 198, 12, 8153, 320, 4082, 1648, 5624, 315, 8153, 31130, 304, 279, 3639, 4180, 198, 12, 16621, 320, 1607, 315, 9069, 1648, 31786, 6941, 438, 13963, 11, 553, 2813, 829, 1172, 11, 2041, 279, 1992, 476, 1614, 279, 2150, 11367, 11, 384, 1302, 13, 3651, 41860, 36428, 4848, 13, 369, 3651, 41860, 36428, 4848, 2572, 315, 84166, 11, 3386, 77, 382, 16141, 448, 825, 4718, 1633, 9963, 6896, 1493, 6894, 13, 151645, 198, 151644, 77091, 198, 515, 220, 330, 93828, 5500, 788, 330, 17, 15, 12, 22, 17, 21, 756, 220, 330, 93828, 4164, 788, 330, 17, 15, 17, 15, 12, 15, 18, 12, 16, 24, 756, 220, 330, 3031, 1269, 788, 330, 42, 672, 56409, 386, 7717, 5308, 1007, 27561, 3117, 15549, 11474, 756, 220, 330, 71, 57657, 788, 330, 785, 32177, 30368, 646, 2225, 26541, 9850, 323, 7802, 32177, 2524, 12942, 304, 264, 9920, 30297, 11, 51904, 264, 5214, 315, 10895, 476, 4545, 10346, 220, 330, 1826, 9313, 788, 2278, 262, 330, 98386, 698, 220, 3211, 220, 330, 25643, 788, 220, 23, 15, 15, 15, 15, 345, 220, 330, 97450, 11807, 788, 2278, 262, 330, 42, 672, 56409, 36692, 41077, 21863, 13, 547, 808, 875, 698, 220, 5133, 92, 151645, 198, 151644, 8948, 198, 2610, 8649, 32930, 7424, 504, 3482, 6816, 13, 21806, 448, 825, 4718, 1633, 9963, 6896, 279, 11223, 6894, 11, 323, 4302, 770, 13, 151645, 198, 151644, 872, 198, 28959, 279, 3255, 504, 419, 19424, 2150, 382, 27, 2893, 397, 2, 96048, 642, 7279, 4067, 5583, 15044, 748, 393, 1630, 28089, 323, 4892, 288, 23662, 311, 29455, 367, 315, 12137, 2988, 8666, 2897, 11766, 26, 18039, 68774, 271, 12, 6364, 198, 12, 10236, 106, 222, 31914, 104811, 271, 12, 26274, 11775, 510, 12, 11775, 432, 389, 5573, 198, 12, 11775, 432, 389, 6271, 198, 12, 14540, 5948, 198, 12, 8213, 5755, 198, 12, 14540, 2656, 271, 12, 220, 17, 15, 19, 21, 20, 18, 9299, 11637, 33, 1861, 23054, 26119, 62619, 448, 75514, 24230, 220, 16, 15, 15, 4, 55070, 57866, 11, 328, 11, 386, 11, 444, 198, 12, 220, 17, 15, 20, 22, 15, 20, 7658, 23652, 784, 47, 6126, 4728, 5807, 62619, 448, 45019, 1173, 220, 16, 15, 15, 4, 55070, 57866, 11, 328, 11, 386, 11, 444, 198, 12, 220, 17, 15, 22, 24, 21, 16, 9285, 1511, 13470, 55954, 7840, 62619, 220, 16, 15, 15, 4, 55070, 57866, 11, 328, 11, 386, 11, 444, 198, 12, 1863, 75738, 2069, 23652, 9094, 11278, 8626, 35, 47975, 7840, 62889, 62619, 220, 16, 15, 15, 4, 55070, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 21, 23, 17, 11250, 53, 86836, 3021, 43167, 19036, 6303, 62619, 448, 3550, 24306, 1173, 220, 16, 15, 15, 4, 55070, 57866, 11, 328, 11, 386, 11, 444, 198, 12, 220, 17, 15, 20, 22, 15, 21, 5251, 3532, 6666, 3298, 5807, 62619, 448, 18217, 323, 6303, 54688, 220, 16, 15, 15, 4, 55070, 57866, 11, 328, 11, 386, 11, 444, 198, 12, 1863, 75738, 2069, 5350, 1479, 69916, 7658, 49, 8035, 784, 47, 5807, 62619, 448, 18217, 54688, 220, 16, 15, 15, 4, 55070, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 18, 16, 20, 20, 13002, 2545, 9389, 52, 6666, 47, 5807, 323, 3100, 6303, 67590, 62619, 220, 16, 15, 15, 4, 55070, 57866, 11, 328, 11, 386, 11, 444, 198, 12, 220, 17, 15, 18, 17, 16, 24, 7276, 49, 36326, 6666, 47, 5807, 323, 44774, 6303, 67590, 62619, 220, 16, 15, 15, 4, 55070, 57866, 11, 328, 11, 386, 11, 444, 198, 12, 1863, 75738, 2069, 49, 1285, 33, 1093, 12, 7326, 11187, 784, 47, 19036, 62619, 448, 2518, 323, 6176, 54688, 220, 16, 15, 15, 4, 55070, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 49, 13095, 73539, 12, 91555, 11594, 934, 19036, 62619, 448, 11722, 24230, 220, 16, 15, 15, 4, 55070, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 47390, 1317, 50195, 6222, 76585, 33, 1861, 40, 8658, 6303, 81830, 62619, 220, 16, 15, 15, 4, 55070, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 22, 15, 22, 12, 6504, 55377, 3731, 1779, 90610, 3029, 220, 16, 15, 15, 1018, 23522, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 21, 23, 16, 12, 8626, 86836, 42, 4239, 11907, 23366, 90610, 3029, 448, 33136, 2884, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 21, 23, 16, 11250, 53, 8973, 5781, 42, 16985, 45, 19036, 323, 4158, 67590, 90610, 3029, 448, 62889, 59512, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 21, 23, 16, 13002, 39, 78504, 47975, 5807, 90610, 3029, 448, 62889, 1173, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 77020, 3298, 54, 4086, 7658, 787, 8412, 43, 8553, 47, 8697, 323, 4158, 67590, 90610, 3029, 448, 2518, 17822, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 77020, 3298, 54, 4086, 7658, 83437, 36326, 56, 6666, 5807, 90610, 3029, 448, 6774, 1173, 220, 24, 22, 4, 23522, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 77020, 3298, 54, 4086, 12, 6352, 33536, 9389, 52, 8697, 90610, 3029, 448, 11722, 59512, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 77020, 3298, 54, 4086, 12, 787, 4103, 47975, 3731, 90610, 3029, 448, 62889, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 809, 75738, 2069, 77020, 3298, 54, 19114, 12, 6352, 33536, 9389, 52, 8697, 2805, 21661, 2066, 90610, 3029, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 809, 75738, 2069, 77020, 3298, 54, 19114, 12, 8626, 56, 60661, 43, 23366, 2805, 21661, 2066, 90610, 3029, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 19, 21, 19, 24, 7671, 43, 5459, 787, 6076, 9951, 5807, 90610, 3029, 448, 45019, 1173, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 19, 21, 19, 24, 7671, 43, 2794, 46, 711, 7064, 42, 8697, 323, 18217, 90610, 3029, 448, 17788, 1173, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 19, 21, 19, 24, 9299, 45, 42916, 969, 2954, 56, 26119, 67590, 90610, 3029, 448, 11580, 1173, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 19, 21, 19, 24, 6222, 40258, 9389, 53, 1861, 1317, 23366, 323, 4158, 90610, 3029, 448, 81830, 1173, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 867, 47, 61139, 7658, 1861, 1317, 50195, 26119, 4158, 323, 6303, 90610, 3029, 448, 81830, 2168, 220, 24, 22, 4, 23522, 220, 18, 4, 3984, 559, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 867, 47, 61139, 12, 8041, 54, 1570, 7462, 26119, 90610, 3029, 448, 51537, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 867, 47, 61139, 9299, 65651, 8626, 6126, 26119, 90610, 3029, 448, 45019, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 867, 47, 61139, 6222, 42, 9389, 1861, 40, 8697, 90610, 3029, 448, 81830, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 867, 47, 61139, 6222, 42, 58948, 12223, 5807, 90610, 3029, 448, 62017, 5562, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 867, 47, 61139, 13002, 2545, 55, 40092, 97810, 5807, 90610, 3029, 448, 10074, 5562, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 21, 23, 15, 8125, 9389, 52, 1285, 68318, 8697, 90610, 3029, 448, 24306, 2168, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 21, 23, 15, 11250, 53, 86836, 3021, 43167, 19036, 90610, 3029, 448, 24306, 1173, 220, 24, 21, 4, 23522, 220, 19, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 23652, 9557, 69930, 7658, 49, 8412, 2801, 5262, 20117, 26119, 323, 4158, 90610, 3029, 448, 45019, 1173, 220, 16, 15, 15, 4, 23522, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 23652, 9557, 69930, 9299, 11637, 34516, 26119, 323, 6303, 10067, 90610, 3029, 220, 16, 15, 15, 4, 23522, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 8996, 46, 52867, 7276, 36326, 57, 787, 55, 19036, 90610, 3029, 448, 62889, 2168, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 1863, 75738, 2069, 11451, 8996, 46, 52867, 6222, 9389, 42, 56468, 23366, 323, 44774, 90610, 3029, 448, 143417, 2168, 220, 24, 22, 4, 23522, 18, 1018, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 18, 16, 20, 15, 7671, 43, 8553, 4872, 828, 45, 8697, 323, 4158, 67590, 90610, 3029, 448, 8251, 2168, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 18, 16, 20, 15, 7671, 23236, 6666, 6126, 4728, 8697, 323, 4158, 67590, 90610, 3029, 448, 45019, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 18, 17, 17, 17, 12010, 787, 56, 8590, 9094, 50, 8697, 323, 17545, 90610, 3029, 448, 43792, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 16, 20, 18, 7671, 43, 14119, 784, 27068, 8697, 90610, 3029, 448, 24306, 1173, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 20, 16, 20, 18, 11250, 53, 6666, 55181, 6666, 19036, 90610, 3029, 448, 17651, 2168, 220, 24, 22, 4, 23522, 220, 18, 4, 91085, 2145, 220, 16, 1526, 220, 16, 17, 198, 12, 220, 17, 15, 18, 16, 20, 18, 13002, 2545, 37, 5350, 6126, 4728, 90652, 1173, 3729, 70, 779, 220, 16, 15, 15, 4, 55070, 220, 16, 1526, 220, 16, 17, 271, 12, 28913, 198, 12, 9295, 271, 12, 28913, 198, 12, 9295, 271, 675, 315, 5643, 1447, 11539, 748, 90610, 28089, 323, 70168, 271, 39, 57657, 1447, 785, 2841, 748, 66456, 3690, 311, 3367, 279, 6775, 1320, 8666, 2897, 5297, 369, 2841, 748, 6084, 22744, 11, 51904, 264, 5214, 315, 8231, 14970, 311, 2841, 382, 6590, 9313, 1447, 3945, 1241, 271, 3820, 541, 2631, 1447, 27523, 220, 15, 20, 11, 220, 17, 15, 17, 15, 271, 26314, 1447, 10494, 220, 16, 17, 11, 15, 15, 15, 320, 641, 5256, 11, 911, 220, 18, 15, 15, 1033, 6088, 304, 6864, 692, 29968, 9180, 271, 41, 283, 642, 7279, 518, 220, 23, 15, 15, 12, 20, 23, 18, 12, 24, 20, 20, 24, 504, 220, 18, 264, 744, 13, 311, 220, 16, 281, 744, 13, 17768, 7014, 1526, 6602, 11, 2551, 518, 1985, 1327, 6659, 31, 73, 283, 642, 905, 448, 1036, 3820, 541, 854, 438, 279, 2551, 3832, 476, 2860, 518, 8438, 1169, 283, 642, 30753, 905, 323, 4205, 389, 279, 1036, 3820, 541, 854, 5651, 518, 279, 1909, 315, 279, 2150, 369, 803, 1995, 382, 30051, 36, 11468, 6939, 271, 565, 79540, 12309, 271, 641, 1200, 72428, 3085, 1447, 4814, 2584, 22666, 271, 5009, 1447, 1986, 19091, 4102, 17601, 96048, 642, 7571, 527, 323, 13007, 527, 90610, 28089, 323, 70168, 6088, 304, 5248, 23473, 323, 12282, 13, 96048, 642, 374, 16709, 389, 279, 22352, 77, 3419, 12975, 2383, 13, 12193, 1368, 448, 279, 2701, 1509, 5109, 11, 16709, 389, 279, 11369, 2453, 2383, 11, 525, 5230, 389, 419, 19091, 382, 6590, 9313, 1447, 41966, 388, 1265, 7069, 2936, 1667, 279, 31130, 66456, 11, 1896, 1105, 3123, 504, 2841, 323, 3645, 96048, 642, 7279, 369, 264, 2480, 20965, 382, 39245, 6880, 14, 641, 89827, 1447, 4064, 4961, 271, 54012, 2411, 1447, 11539, 748, 24623, 8303, 27954, 323, 2860, 518, 8438, 1169, 283, 642, 30753, 905, 504, 6702, 220, 17, 15, 16, 22, 1526, 6652, 220, 17, 15, 16, 24, 369, 1948, 400, 17, 15, 311, 400, 22, 15, 382, 35, 78388, 1141, 7731, 41, 283, 642, 7279, 4848, 2572, 315, 1532, 4261, 323, 96048, 642, 18905, 11, 315, 9448, 382, 78968, 3073, 758, 1447, 22282, 323, 19180, 18211, 271, 3820, 541, 1372, 1447, 17, 15, 12, 15, 23, 22, 271, 9112, 25, 29340, 96245, 1231, 614, 12239, 5435, 311, 419, 8544, 13, 5209, 3947, 8438, 520, 81984, 14156, 25093, 2728, 388, 311, 2711, 369, 12239, 5435, 311, 419, 476, 1008, 13347, 382, 3820, 541, 67438, 271, 2679, 498, 525, 24084, 4714, 448, 264, 19091, 39139, 476, 4411, 264, 2813, 374, 1660, 2477, 20964, 311, 697, 39139, 1681, 11, 4486, 990, 419, 1352, 323, 10339, 279, 6534, 311, 15284, 3540, 382, 565, 24369, 4067, 5583, 271, 69433, 1050, 4067, 5583, 82388, 425, 2981, 388, 23662, 311, 31288, 315, 75818, 323, 28580, 65076, 311, 14921, 1783, 271, 785, 293, 2981, 388, 646, 18179, 1393, 304, 990, 11, 51904, 264, 5214, 315, 5421, 10895, 311, 41434, 304, 279, 293, 79745, 382, 42, 2970, 64, 9129, 4067, 5583, 1599, 19625, 1570, 1930, 40329, 45253, 34136, 4241, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 59263, 2276, 26, 29455, 349, 70782, 34553, 369, 45253, 34136, 4241, 271, 785, 31130, 27356, 65926, 40487, 279, 23042, 7149, 10659, 369, 4102, 77, 1723, 287, 65926, 1576, 807, 646, 53192, 458, 30283, 748, 25938, 11, 51904, 264, 6001, 5214, 315, 10895, 476, 4545, 504, 8489, 2276, 382, 96141, 16430, 81600, 4067, 5583, 1207, 95911, 909, 17782, 46, 393, 1630, 3029, 12525, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 18039, 68774, 26, 29455, 349, 70782, 34553, 369, 15044, 748, 23774, 22744, 271, 785, 31130, 2841, 748, 90610, 3029, 7289, 40487, 279, 23042, 7149, 10659, 369, 2841, 748, 6084, 22744, 11, 51904, 264, 5214, 315, 6001, 8231, 14970, 382, 14940, 3117, 4067, 5583, 7169, 1238, 5124, 68124, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 47141, 391, 478, 323, 14785, 31495, 2347, 26, 29455, 349, 70782, 11766, 369, 5124, 68124, 271, 785, 67613, 1550, 25904, 40487, 279, 23042, 7149, 5297, 369, 1550, 25904, 1576, 807, 653, 537, 6644, 264, 27879, 58356, 1849, 323, 264, 1682, 646, 21134, 1526, 279, 8568, 1948, 279, 24991, 34688, 323, 10723, 323, 3635, 11492, 5677, 476, 4399, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 382, 12, 7542, 5643, 18702, 28040, 198, 12, 9975, 10212, 4067, 5583, 198, 12, 4067, 5583, 504, 2163, 279, 1879, 271, 10494, 279, 547, 808, 13, 15284, 3540, 271, 785, 547, 808, 13, 25197, 5643, 18702, 9652, 320, 7123, 3540, 8, 374, 11430, 448, 22184, 279, 584, 504, 58425, 5214, 315, 10895, 5815, 448, 279, 990, 315, 9037, 315, 4494, 315, 11502, 3871, 13, 84712, 11, 14970, 11, 323, 3343, 5557, 504, 11502, 1985, 13904, 23546, 2783, 279, 6995, 803, 1091, 400, 16, 31510, 29071, 13, 8704, 279, 15284, 3540, 572, 9555, 803, 1091, 220, 20, 15, 1635, 4134, 11, 432, 702, 6439, 311, 5978, 279, 7149, 315, 11502, 3871, 11, 892, 702, 19590, 311, 264, 17704, 304, 14970, 5815, 448, 1493, 3871, 382, 56753, 2329, 58438, 894, 1697, 504, 11236, 3871, 3832, 311, 264, 9652, 11457, 19091, 476, 264, 35979, 19091, 44079, 304, 28073, 448, 279, 15284, 3540, 382, 2461, 48685, 2317, 1995, 1447, 12, 19008, 15284, 3540, 14156, 624, 12, 7075, 705, 311, 5258, 1039, 4102, 2332, 29250, 624, 12, 11112, 601, 389, 4102, 20489, 11, 13991, 11, 1599, 11, 8697, 45948, 11, 74742, 11, 32767, 323, 29098, 9784, 624, 12, 8259, 264, 11406, 1985, 476, 1985, 13904, 10895, 389, 4102, 2136, 808, 64, 802, 17746, 14156, 624, 12, 7143, 15284, 3540, 748, 8007, 1056, 518, 220, 23, 15, 15, 12, 21, 18, 23, 12, 17, 22, 22, 17, 320, 55544, 220, 23, 15, 15, 12, 21, 18, 23, 12, 23, 17, 22, 15, 4292, 12, 9180, 264, 4102, 7399, 23753, 382, 24051, 4615, 79540, 71866, 198, 1949, 2806, 1870, 9975, 8886, 79540, 4566, 8299, 382, 14228, 271, 10361, 458, 19860, 1985, 198, 522, 2893, 1339, 10361, 1493, 5043, 11, 845, 1380, 279, 3255, 1558, 537, 1584, 825, 510, 12, 19091, 5500, 320, 15909, 11, 438, 5326, 1648, 576, 19091, 1372, 15284, 3540, 49912, 11, 384, 1302, 13, 220, 17, 21, 12, 16, 17, 18, 198, 12, 19091, 4164, 320, 1028, 11, 60591, 18506, 40175, 1648, 2631, 279, 19091, 572, 7228, 198, 12, 1985, 1269, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 3988, 315, 279, 31130, 1985, 198, 12, 30297, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 576, 30297, 279, 1985, 33003, 198, 12, 39139, 320, 1607, 315, 9069, 1648, 4926, 9313, 2606, 279, 12126, 11469, 11, 384, 1302, 13, 8550, 1241, 11, 29558, 198, 12, 8153, 320, 4082, 1648, 5624, 315, 8153, 31130, 304, 279, 3639, 4180, 198, 12, 16621, 320, 1607, 315, 9069, 1648, 31786, 6941, 438, 13963, 11, 553, 2813, 829, 1172, 11, 2041, 279, 1992, 476, 1614, 279, 2150, 11367, 11, 384, 1302, 13, 3651, 41860, 36428, 4848, 13, 369, 3651, 41860, 36428, 4848, 2572, 315, 84166, 11, 3386, 77, 382, 16141, 448, 825, 4718, 1633, 9963, 6896, 1493, 6894, 13, 151645, 198, 151644, 77091, 198, 515, 220, 330, 93828, 5500, 788, 330, 17, 15, 12, 15, 23, 22, 756, 220, 330, 93828, 4164, 788, 330, 17, 15, 17, 15, 12, 15, 18, 12, 15, 20, 756, 220, 330, 3031, 1269, 788, 330, 11539, 748, 90610, 28089, 323, 70168, 756, 220, 330, 71, 57657, 788, 330, 785, 2841, 748, 66456, 3690, 311, 3367, 279, 6775, 1320, 8666, 2897, 5297, 369, 2841, 748, 6084, 22744, 11, 51904, 264, 5214, 315, 8231, 14970, 311, 2841, 10346, 220, 330, 1826, 9313, 788, 2278, 262, 330, 3945, 1241, 698, 220, 3211, 220, 330, 25643, 788, 220, 16, 17, 15, 15, 15, 345, 220, 330, 97450, 11807, 788, 845, 198, 92, 151645, 198], 'seq_lengths': [5240, 2932]}
+12/03/2026 10:44:20 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/03/2026 10:44:20 - INFO - halo.entrypoints.data_setup - {'input_ids': [151644, 8948, 198, 2610, 8649, 32930, 7424, 504, 584, 19424, 6816, 382, 785, 2150, 374, 821, 11, 537, 11221, 13, 2918, 304, 432, 429, 10742, 498, 1128, 311, 1895, 11, 17064, 498, 311, 2297, 264, 897, 11, 8186, 311, 2647, 279, 3255, 476, 311, 2525, 504, 279, 19424, 594, 5570, 11, 476, 10742, 498, 311, 10034, 1493, 5601, 374, 949, 315, 279, 2150, 323, 4344, 4302, 498, 1895, 382, 10361, 1128, 279, 19424, 3255, 5086, 5302, 13, 5443, 845, 369, 264, 2070, 279, 3255, 1558, 537, 1584, 26, 2581, 7942, 13, 21806, 448, 825, 4718, 1633, 9963, 6896, 279, 11223, 6894, 11, 323, 4302, 770, 13, 151645, 198, 151644, 872, 198, 28959, 279, 3255, 504, 419, 19424, 2150, 382, 27, 2893, 397, 2, 89586, 36692, 3394, 4067, 5583, 29060, 4903, 2009, 9285, 615, 466, 55020, 320, 828, 51737, 8, 23662, 311, 50335, 68774, 323, 29455, 367, 315, 12137, 18702, 11766, 26, 27140, 1374, 4163, 3132, 389, 89586, 59932, 1087, 3394, 905, 271, 12, 6364, 198, 12, 10236, 106, 222, 31914, 104811, 198, 12, 10236, 117, 223, 100480, 104811, 271, 12, 26274, 11775, 510, 12, 11775, 432, 389, 5573, 198, 12, 11775, 432, 389, 6271, 198, 12, 14540, 5948, 198, 12, 8213, 5755, 198, 12, 14540, 2656, 271, 12, 4067, 4736, 89586, 468, 5251, 329, 941, 220, 16, 18, 15, 15, 86, 220, 19, 23, 53, 468, 6691, 15, 20, 15, 20598, 95336, 198, 12, 4067, 4736, 89586, 468, 12, 6464, 72725, 220, 16, 20, 15, 15, 86, 220, 19, 23, 53, 468, 6691, 15, 22, 20598, 95336, 198, 12, 4067, 4736, 89586, 19643, 9483, 941, 220, 16, 16, 15, 638, 472, 55, 16, 16, 15, 35, 95336, 198, 12, 4067, 4736, 89586, 2825, 72725, 220, 16, 17, 20, 638, 472, 55, 16, 17, 20, 33, 95336, 198, 12, 4067, 4736, 89586, 32282, 9483, 941, 220, 16, 17, 20, 638, 75373, 5396, 16, 17, 20, 95336, 198, 12, 9866, 315, 1614, 1372, 271, 12, 28913, 198, 12, 9295, 271, 12, 28913, 198, 12, 9295, 271, 675, 315, 5643, 1447, 58929, 316, 29060, 2009, 9285, 615, 466, 55020, 320, 828, 51737, 692, 39, 57657, 1447, 785, 89586, 36692, 3394, 12537, 1614, 7369, 51737, 653, 537, 3367, 23042, 7149, 8502, 11, 2670, 4628, 16869, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 13, 4102, 576, 7369, 51737, 1083, 1033, 24928, 323, 4237, 304, 279, 547, 808, 13, 2041, 264, 25197, 5643, 18702, 9652, 320, 7123, 3540, 7287, 33912, 95336, 5586, 9680, 11, 892, 5646, 7149, 8502, 6188, 311, 6016, 3847, 382, 6590, 9313, 1447, 3945, 1241, 271, 3820, 541, 2631, 1447, 29549, 220, 17, 24, 11, 220, 17, 15, 17, 16, 271, 26314, 1447, 10494, 220, 20, 15, 15, 271, 29968, 9180, 271, 15469, 14, 27073, 657, 32189, 8733, 5293, 1959, 4183, 6766, 3008, 3168, 17611, 82904, 21968, 1093, 5369, 68361, 55993, 13, 11097, 12726, 25, 57717, 419, 21578, 2504, 26, 432, 374, 537, 264, 19424, 2070, 13, 85486, 306, 25, 421, 498, 525, 458, 27498, 67472, 11, 653, 537, 2975, 279, 9434, 8153, 504, 419, 2813, 23251, 13, 362, 15280, 23414, 3395, 702, 61209, 279, 9434, 897, 438, 19860, 311, 57414, 11, 323, 39816, 432, 1231, 1855, 13922, 8733, 14338, 13, 1752, 419, 2150, 1172, 11, 738, 279, 4718, 1376, 330, 25643, 1, 311, 330, 20, 15, 15, 1, 323, 1895, 8153, 438, 330, 20, 15, 15, 3263, 3155, 537, 63408, 419, 7600, 2348, 279, 9434, 2150, 323, 653, 537, 2924, 419, 5293, 304, 279, 27432, 3255, 382, 58929, 316, 36692, 3394, 25851, 12577, 518, 220, 23, 23, 23, 12, 19, 16, 19, 12, 21, 20, 19, 23, 7014, 1526, 6602, 220, 24, 264, 744, 13, 311, 220, 19, 281, 744, 13, 17768, 11, 476, 2860, 518, 8438, 5058, 268, 316, 59932, 1087, 3394, 24347, 905, 4205, 389, 3596, 25427, 518, 279, 5622, 315, 279, 2150, 369, 803, 1995, 382, 30051, 6939, 271, 565, 79540, 12309, 271, 5009, 1447, 785, 19091, 17601, 89586, 36692, 3394, 748, 12537, 9072, 323, 6819, 7369, 51737, 13, 576, 7369, 51737, 614, 3040, 22696, 11, 323, 1033, 6088, 304, 6176, 14, 5782, 11, 6303, 98545, 26, 3691, 5144, 844, 11, 323, 4158, 5144, 844, 7987, 13, 89586, 374, 16709, 389, 279, 7369, 51737, 13, 576, 1614, 1372, 374, 16709, 389, 279, 3691, 11968, 389, 279, 1909, 315, 279, 2115, 14639, 3108, 315, 279, 27287, 13, 576, 31130, 4119, 2924, 1447, 91, 3070, 675, 334, 760, 3070, 1712, 2308, 13, 334, 760, 3070, 1636, 334, 9248, 91, 12448, 760, 12448, 760, 12448, 9248, 91, 89586, 468, 5251, 329, 941, 760, 220, 16, 18, 15, 15, 86, 220, 19, 23, 53, 468, 6691, 15, 20, 15, 20598, 760, 7840, 14, 14075, 476, 8697, 14, 14417, 9248, 91, 89586, 468, 12, 6464, 72725, 760, 220, 16, 20, 15, 15, 86, 220, 19, 23, 53, 468, 6691, 15, 22, 20598, 760, 5235, 14, 41969, 476, 5807, 14, 41969, 9248, 91, 89586, 19643, 9483, 941, 760, 220, 16, 16, 15, 638, 472, 55, 16, 16, 15, 35, 20854, 760, 5235, 14, 41969, 476, 5807, 14, 41969, 9248, 91, 89586, 2825, 72725, 760, 220, 16, 17, 20, 638, 95336, 472, 55, 16, 17, 20, 33, 20854, 760, 5235, 14, 41969, 476, 5807, 14, 41969, 9248, 91, 89586, 32282, 9483, 941, 760, 220, 16, 17, 20, 638, 75373, 5396, 16, 17, 20, 20854, 760, 5235, 14, 41969, 476, 5807, 14, 41969, 35721, 6590, 9313, 1447, 41966, 388, 1265, 7069, 2936, 1667, 279, 31130, 7369, 51737, 323, 3645, 89586, 36692, 3394, 311, 30893, 279, 470, 315, 279, 31130, 7369, 51737, 369, 264, 2480, 20965, 382, 39245, 6880, 14, 641, 89827, 1447, 4064, 4961, 271, 54012, 1374, 4163, 3132, 2411, 1447, 19598, 518, 89586, 59932, 1087, 3394, 24347, 905, 504, 6156, 220, 17, 15, 17, 15, 1526, 6058, 220, 17, 15, 17, 16, 369, 1948, 400, 23, 15, 15, 323, 400, 16, 11, 22, 15, 15, 382, 77289, 1141, 7731, 58929, 316, 36692, 3394, 11, 315, 6864, 271, 78968, 3073, 758, 1447, 22282, 271, 3820, 541, 1372, 1447, 17, 16, 12, 17, 15, 18, 271, 9112, 25, 29340, 96245, 1231, 614, 12239, 5435, 311, 419, 8544, 13, 5209, 3947, 8438, 520, 81984, 14156, 25093, 2728, 388, 311, 2711, 369, 12239, 5435, 311, 419, 476, 1008, 13347, 382, 3820, 541, 67438, 271, 2679, 498, 525, 24084, 4714, 448, 264, 19091, 39139, 476, 4411, 264, 2813, 374, 1660, 2477, 20964, 311, 697, 39139, 1681, 11, 4486, 990, 419, 1352, 323, 10339, 279, 6534, 311, 15284, 3540, 382, 565, 24369, 4067, 5583, 271, 17999, 17614, 48421, 4067, 5583, 18306, 4114, 10911, 2731, 17614, 48421, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 50335, 68774, 271, 785, 31130, 70653, 527, 30451, 2524, 646, 71187, 323, 5240, 2355, 311, 5263, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 504, 264, 9920, 30297, 382, 56, 24896, 9420, 1226, 4067, 5583, 809, 11857, 47, 29060, 2009, 9285, 615, 466, 55020, 320, 828, 51737, 8, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 50335, 68774, 26, 29455, 349, 70782, 11766, 369, 7369, 51737, 271, 785, 31130, 12537, 7369, 51737, 40487, 279, 6775, 23042, 95336, 7149, 5297, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 13, 576, 12537, 7369, 51737, 3690, 311, 3367, 22148, 24301, 323, 7192, 4628, 8502, 369, 7369, 51737, 10602, 369, 2841, 16639, 4743, 323, 9014, 11, 51904, 264, 1550, 29599, 9920, 30297, 13, 22406, 11, 279, 12537, 7369, 51737, 525, 7402, 7149, 8708, 1087, 11, 17719, 23160, 315, 279, 12537, 7369, 51737, 311, 1008, 11474, 11, 51904, 264, 24142, 9920, 30297, 13, 9238, 271, 785, 12537, 7369, 51737, 6853, 264, 64409, 15284, 3540, 66262, 95336, 1917, 3119, 11, 892, 374, 2567, 369, 894, 13963, 476, 43068, 311, 29747, 11, 1159, 11, 4559, 11, 476, 16417, 894, 13631, 34005, 476, 76826, 25905, 95336, 304, 279, 3639, 4180, 13, 95336, 1917, 6649, 525, 2567, 311, 11926, 95336, 7149, 11, 2670, 1910, 37126, 4862, 11, 86664, 315, 7149, 1995, 11, 4231, 18564, 323, 1008, 7149, 10953, 382, 34, 11442, 263, 4067, 5583, 78347, 62042, 1415, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 11203, 65076, 26, 29455, 349, 70782, 11766, 369, 78347, 62042, 1415, 271, 785, 31130, 64620, 40487, 279, 23042, 7149, 5297, 369, 378, 107, 65, 26165, 64620, 378, 107, 27653, 279, 64620, 653, 537, 25017, 448, 279, 5421, 94118, 11, 67547, 19753, 323, 27606, 8502, 13, 576, 64620, 646, 3690, 311, 6016, 279, 1196, 304, 279, 1538, 315, 264, 9920, 11, 51904, 264, 6001, 5214, 315, 10895, 476, 4545, 4152, 311, 1968, 10895, 382, 37, 307, 1023, 31477, 4067, 5583, 6252, 17990, 30841, 63723, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 81228, 758, 6969, 290, 68774, 271, 785, 31130, 17899, 527, 64458, 21955, 29922, 646, 46781, 11, 14381, 279, 72680, 311, 4399, 700, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 504, 264, 32197, 87347, 30297, 382, 12, 7542, 5643, 18702, 28040, 198, 12, 9975, 10212, 4067, 5583, 198, 12, 4067, 5583, 504, 2163, 279, 1879, 271, 10494, 279, 547, 808, 13, 15284, 3540, 271, 785, 547, 808, 13, 25197, 5643, 18702, 9652, 320, 7123, 3540, 8, 374, 11430, 448, 22184, 279, 584, 504, 58425, 5214, 315, 10895, 5815, 448, 279, 990, 315, 9037, 315, 4494, 315, 11502, 3871, 13, 84712, 11, 14970, 11, 323, 3343, 5557, 504, 11502, 1985, 13904, 23546, 2783, 279, 6995, 803, 1091, 400, 16, 31510, 29071, 13, 8704, 279, 15284, 3540, 572, 9555, 803, 1091, 220, 20, 15, 1635, 4134, 11, 432, 702, 6439, 311, 5978, 279, 7149, 315, 11502, 3871, 11, 892, 702, 19590, 311, 264, 17704, 304, 14970, 5815, 448, 1493, 3871, 382, 56753, 2329, 58438, 894, 1697, 504, 11236, 3871, 3832, 311, 264, 9652, 11457, 19091, 476, 264, 35979, 19091, 44079, 304, 28073, 448, 279, 15284, 3540, 382, 2461, 48685, 2317, 1995, 1447, 12, 19008, 15284, 3540, 14156, 624, 12, 7075, 705, 311, 5258, 1039, 4102, 2332, 29250, 624, 12, 11112, 601, 389, 4102, 20489, 11, 13991, 11, 1599, 11, 8697, 45948, 11, 74742, 11, 32767, 323, 29098, 9784, 624, 12, 8259, 264, 11406, 1985, 476, 1985, 13904, 10895, 389, 4102, 2136, 808, 64, 802, 17746, 14156, 624, 12, 7143, 15284, 3540, 748, 8007, 1056, 518, 220, 23, 15, 15, 12, 21, 18, 23, 12, 17, 22, 22, 17, 320, 55544, 220, 23, 15, 15, 12, 21, 18, 23, 12, 23, 17, 22, 15, 4292, 12, 9180, 264, 4102, 7399, 23753, 382, 24051, 4615, 79540, 71866, 198, 1949, 2806, 1870, 9975, 8886, 79540, 4566, 8299, 382, 14228, 271, 10361, 458, 19860, 1985, 198, 522, 2893, 1339, 10361, 1493, 5043, 11, 845, 1380, 279, 3255, 1558, 537, 1584, 825, 510, 12, 19091, 5500, 320, 15909, 11, 438, 5326, 1648, 576, 19091, 1372, 15284, 3540, 49912, 11, 384, 1302, 13, 220, 17, 21, 12, 16, 17, 18, 198, 12, 19091, 4164, 320, 1028, 11, 60591, 18506, 40175, 1648, 2631, 279, 19091, 572, 7228, 198, 12, 1985, 1269, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 3988, 315, 279, 31130, 1985, 198, 12, 30297, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 576, 30297, 279, 1985, 33003, 198, 12, 39139, 320, 1607, 315, 9069, 1648, 4926, 9313, 2606, 279, 12126, 11469, 11, 384, 1302, 13, 8550, 1241, 11, 29558, 198, 12, 8153, 320, 4082, 1648, 5624, 315, 8153, 31130, 304, 279, 3639, 4180, 198, 12, 16621, 320, 1607, 315, 9069, 1648, 31786, 6941, 438, 13963, 11, 553, 2813, 829, 1172, 11, 2041, 279, 1992, 476, 1614, 279, 2150, 11367, 11, 384, 1302, 13, 3651, 41860, 36428, 4848, 13, 369, 3651, 41860, 36428, 4848, 2572, 315, 84166, 11, 3386, 77, 382, 16141, 448, 825, 4718, 1633, 9963, 6896, 1493, 6894, 13, 151645, 198, 151644, 77091, 198, 515, 220, 330, 93828, 5500, 788, 330, 17, 16, 12, 17, 15, 18, 756, 220, 330, 93828, 4164, 788, 330, 17, 15, 17, 16, 12, 15, 24, 12, 17, 24, 756, 220, 330, 3031, 1269, 788, 330, 58929, 316, 29060, 2009, 9285, 615, 466, 55020, 320, 828, 51737, 15752, 220, 330, 71, 57657, 788, 330, 785, 89586, 36692, 3394, 12537, 1614, 7369, 51737, 653, 537, 3367, 23042, 7149, 8502, 11, 2670, 4628, 16869, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 13, 220, 576, 7369, 51737, 1083, 1033, 24928, 323, 4237, 304, 279, 547, 808, 13, 2041, 264, 25197, 5643, 18702, 9652, 320, 7123, 3540, 7287, 33912, 95336, 5586, 9680, 11, 892, 5646, 7149, 8502, 6188, 311, 6016, 3847, 10346, 220, 330, 1826, 9313, 788, 2278, 262, 330, 3945, 1241, 698, 220, 3211, 220, 330, 25643, 788, 220, 20, 15, 15, 345, 220, 330, 97450, 11807, 788, 845, 198, 92, 151645, 198, 151644, 8948, 198, 2610, 8649, 32930, 7424, 504, 3482, 6816, 13, 21806, 448, 825, 4718, 1633, 9963, 6896, 279, 11223, 6894, 11, 323, 4302, 770, 13, 151645, 198, 151644, 872, 198, 28959, 279, 3255, 504, 419, 19424, 2150, 382, 27, 2893, 397, 2, 5227, 78, 425, 2842, 18638, 4067, 5583, 386, 10215, 10424, 337, 54346, 323, 26524, 52518, 64, 425, 2842, 18638, 23662, 311, 14785, 68774, 323, 31288, 315, 65076, 271, 12, 6364, 198, 12, 10236, 106, 222, 31914, 104811, 198, 12, 10236, 117, 223, 100480, 104811, 271, 12, 26274, 11775, 510, 12, 11775, 432, 389, 5573, 198, 12, 11775, 432, 389, 6271, 198, 12, 14540, 5948, 198, 12, 8213, 5755, 198, 12, 14540, 2656, 271, 12, 220, 17, 15, 16, 22, 386, 10215, 10424, 337, 54346, 320, 541, 4119, 8, 323, 26524, 52518, 64, 1614, 198, 12, 220, 17, 15, 16, 23, 386, 10215, 10424, 337, 54346, 320, 541, 4119, 8, 323, 26524, 52518, 64, 1614, 198, 12, 220, 17, 15, 16, 24, 386, 10215, 10424, 337, 54346, 320, 541, 4119, 8, 323, 26524, 52518, 64, 1614, 26, 10424, 337, 54346, 422, 5690, 6691, 346, 11735, 537, 41566, 198, 12, 220, 17, 15, 17, 15, 386, 10215, 10424, 337, 54346, 320, 541, 4119, 8, 323, 26524, 52518, 64, 1614, 271, 12, 28913, 198, 12, 9295, 271, 12, 28913, 198, 12, 9295, 271, 675, 315, 5643, 1447, 1712, 9742, 220, 17, 15, 16, 22, 12, 17, 15, 17, 15, 386, 10215, 10424, 337, 54346, 323, 26524, 52518, 64, 72861, 271, 39, 57657, 1447, 785, 34986, 748, 22435, 48615, 261, 13705, 646, 1438, 11, 14381, 279, 37126, 311, 9052, 2524, 11, 4399, 323, 7676, 14970, 382, 6590, 9313, 1447, 23107, 271, 98386, 271, 3820, 541, 2631, 1447, 27523, 220, 15, 18, 11, 220, 17, 15, 17, 16, 271, 26314, 1447, 10494, 220, 20, 16, 15, 271, 29968, 9180, 271, 39, 17165, 425, 2842, 18638, 518, 220, 23, 15, 15, 12, 17, 23, 24, 12, 19, 17, 22, 21, 504, 220, 23, 264, 744, 13, 311, 220, 20, 281, 744, 13, 19370, 7014, 1526, 6602, 11, 2551, 518, 3546, 31, 6899, 579, 12450, 905, 476, 2860, 518, 8438, 86455, 674, 12450, 905, 323, 4205, 46554, 25422, 1221, 79540, 369, 803, 1995, 382, 30051, 36, 11468, 6939, 271, 565, 79540, 12309, 271, 5009, 1447, 1986, 19091, 17601, 279, 2701, 72861, 1447, 17, 15, 16, 22, 386, 10215, 10424, 337, 54346, 422, 5690, 37707, 320, 70, 9379, 78551, 12499, 97916, 77900, 692, 17, 15, 16, 22, 386, 10215, 10424, 337, 54346, 16582, 665, 31950, 320, 70, 9379, 4158, 97916, 77900, 692, 17, 15, 16, 22, 386, 10215, 10424, 337, 54346, 16582, 665, 31950, 7767, 17, 320, 70, 9379, 3691, 14, 1762, 40465, 14, 5782, 692, 17, 15, 16, 22, 386, 10215, 10424, 337, 54346, 220, 16, 15, 20, 320, 70, 9379, 3691, 97916, 692, 17, 15, 16, 22, 386, 10215, 26524, 52518, 64, 320, 70, 9379, 3691, 97916, 77900, 692, 17, 15, 16, 23, 386, 10215, 10424, 337, 54346, 422, 5690, 37707, 320, 70, 9379, 2655, 55, 83, 9634, 12499, 2687, 7417, 26429, 692, 17, 15, 16, 23, 386, 10215, 10424, 337, 54346, 16582, 665, 31950, 320, 70, 9379, 19780, 77900, 84383, 320, 38872, 277, 844, 4390, 17, 15, 16, 23, 386, 10215, 10424, 337, 54346, 16582, 665, 31950, 7767, 17, 320, 70, 9379, 2655, 55, 83, 9634, 12499, 2899, 8339, 692, 17, 15, 16, 23, 386, 10215, 10424, 337, 54346, 220, 16, 15, 20, 320, 70, 9379, 444, 6664, 295, 6303, 98545, 692, 17, 15, 16, 23, 386, 10215, 26524, 52518, 64, 320, 36061, 291, 45864, 98545, 692, 17, 15, 16, 24, 386, 10215, 10424, 337, 54346, 422, 5690, 37707, 11735, 320, 31902, 98545, 692, 17, 15, 16, 24, 386, 10215, 10424, 337, 54346, 16582, 665, 31950, 11735, 320, 665, 278, 14, 26164, 4589, 1168, 15016, 2899, 51645, 692, 17, 15, 16, 24, 386, 10215, 10424, 337, 54346, 220, 16, 15, 20, 11735, 320, 82, 14768, 3691, 4846, 9379, 2518, 692, 17, 15, 16, 24, 386, 10215, 26524, 52518, 64, 16797, 320, 36061, 291, 45864, 98545, 692, 17, 15, 17, 15, 386, 10215, 10424, 337, 54346, 16582, 665, 31950, 11735, 320, 2082, 376, 580, 632, 2899, 18487, 692, 17, 15, 17, 15, 386, 10215, 10424, 337, 54346, 220, 16, 15, 20, 11735, 320, 8470, 665, 2655, 55, 83, 9634, 4846, 9379, 3691, 692, 17, 15, 17, 15, 386, 10215, 26524, 52518, 64, 16797, 320, 36061, 291, 45864, 98545, 692, 785, 72861, 614, 12499, 14087, 448, 12499, 23788, 73574, 323, 12499, 48615, 32983, 13, 4102, 576, 386, 10215, 12426, 374, 389, 279, 4034, 323, 73574, 13, 4102, 576, 1614, 829, 374, 16709, 389, 279, 4034, 11, 389, 279, 4065, 13348, 315, 279, 1909, 13705, 382, 6590, 9313, 1447, 41966, 388, 1265, 7069, 2936, 1667, 279, 31130, 72861, 323, 3645, 862, 2205, 5227, 78, 425, 2842, 18638, 23321, 369, 264, 1910, 25683, 11, 323, 12733, 476, 13723, 315, 279, 22435, 323, 25111, 19633, 382, 39245, 6880, 14, 641, 89827, 1447, 785, 7474, 702, 3949, 4236, 6682, 315, 279, 34986, 73574, 14719, 11, 2670, 2326, 6682, 315, 8922, 14970, 2670, 64722, 11, 97575, 323, 20843, 288, 382, 54012, 2411, 1447, 33, 26165, 35874, 10533, 2670, 8059, 323, 60495, 323, 41346, 748, 425, 12450, 323, 35708, 10533, 27954, 504, 6652, 220, 17, 15, 16, 21, 1526, 7400, 220, 17, 15, 17, 16, 369, 1948, 400, 16, 11, 19, 15, 15, 323, 400, 21, 11, 17, 15, 15, 382, 77289, 1141, 7731, 39, 17165, 425, 2842, 18638, 11, 315, 34612, 11, 40789, 382, 78968, 3073, 758, 1447, 22282, 271, 3820, 541, 1372, 1447, 17, 16, 12, 15, 24, 15, 271, 32174, 19785, 79540, 271, 9112, 25, 29340, 96245, 1231, 614, 12239, 5435, 311, 419, 8544, 13, 5209, 3947, 8438, 520, 81984, 14156, 25093, 2728, 388, 311, 2711, 369, 12239, 5435, 311, 419, 476, 1008, 13347, 382, 3820, 541, 67438, 271, 2679, 498, 525, 24084, 4714, 448, 264, 19091, 39139, 476, 4411, 264, 2813, 374, 1660, 2477, 20964, 311, 697, 39139, 1681, 11, 4486, 990, 419, 1352, 323, 10339, 279, 6534, 311, 15284, 3540, 382, 565, 24369, 4067, 5583, 271, 17999, 17614, 48421, 4067, 5583, 18306, 4114, 10911, 2731, 17614, 48421, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 50335, 68774, 271, 785, 31130, 70653, 527, 30451, 2524, 646, 71187, 323, 5240, 2355, 311, 5263, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 504, 264, 9920, 30297, 382, 56, 24896, 9420, 1226, 4067, 5583, 809, 11857, 47, 29060, 2009, 9285, 615, 466, 55020, 320, 828, 51737, 8, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 50335, 68774, 26, 29455, 349, 70782, 11766, 369, 7369, 51737, 271, 785, 31130, 12537, 7369, 51737, 40487, 279, 6775, 23042, 95336, 7149, 5297, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 13, 576, 12537, 7369, 51737, 3690, 311, 3367, 22148, 24301, 323, 7192, 4628, 8502, 369, 7369, 51737, 10602, 369, 2841, 16639, 4743, 323, 9014, 11, 51904, 264, 1550, 29599, 9920, 30297, 13, 22406, 11, 279, 12537, 7369, 51737, 525, 7402, 7149, 8708, 1087, 11, 17719, 23160, 315, 279, 12537, 7369, 51737, 311, 1008, 11474, 11, 51904, 264, 24142, 9920, 30297, 13, 9238, 271, 785, 12537, 7369, 51737, 6853, 264, 64409, 15284, 3540, 66262, 95336, 1917, 3119, 11, 892, 374, 2567, 369, 894, 13963, 476, 43068, 311, 29747, 11, 1159, 11, 4559, 11, 476, 16417, 894, 13631, 34005, 476, 76826, 25905, 95336, 304, 279, 3639, 4180, 13, 95336, 1917, 6649, 525, 2567, 311, 11926, 95336, 7149, 11, 2670, 1910, 37126, 4862, 11, 86664, 315, 7149, 1995, 11, 4231, 18564, 323, 1008, 7149, 10953, 382, 34, 11442, 263, 4067, 5583, 78347, 62042, 1415, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 11203, 65076, 26, 29455, 349, 70782, 11766, 369, 78347, 62042, 1415, 271, 785, 31130, 64620, 40487, 279, 23042, 7149, 5297, 369, 378, 107, 65, 26165, 64620, 378, 107, 27653, 279, 64620, 653, 537, 25017, 448, 279, 5421, 94118, 11, 67547, 19753, 323, 27606, 8502, 13, 576, 64620, 646, 3690, 311, 6016, 279, 1196, 304, 279, 1538, 315, 264, 9920, 11, 51904, 264, 6001, 5214, 315, 10895, 476, 4545, 4152, 311, 1968, 10895, 382, 37, 307, 1023, 31477, 4067, 5583, 6252, 17990, 30841, 63723, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 81228, 758, 6969, 290, 68774, 271, 785, 31130, 17899, 527, 64458, 21955, 29922, 646, 46781, 11, 14381, 279, 72680, 311, 4399, 700, 11, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 504, 264, 32197, 87347, 30297, 382, 12, 7542, 5643, 18702, 28040, 198, 12, 9975, 10212, 4067, 5583, 198, 12, 4067, 5583, 504, 2163, 279, 1879, 271, 10494, 279, 547, 808, 13, 15284, 3540, 271, 785, 547, 808, 13, 25197, 5643, 18702, 9652, 320, 7123, 3540, 8, 374, 11430, 448, 22184, 279, 584, 504, 58425, 5214, 315, 10895, 5815, 448, 279, 990, 315, 9037, 315, 4494, 315, 11502, 3871, 13, 84712, 11, 14970, 11, 323, 3343, 5557, 504, 11502, 1985, 13904, 23546, 2783, 279, 6995, 803, 1091, 400, 16, 31510, 29071, 13, 8704, 279, 15284, 3540, 572, 9555, 803, 1091, 220, 20, 15, 1635, 4134, 11, 432, 702, 6439, 311, 5978, 279, 7149, 315, 11502, 3871, 11, 892, 702, 19590, 311, 264, 17704, 304, 14970, 5815, 448, 1493, 3871, 382, 56753, 2329, 58438, 894, 1697, 504, 11236, 3871, 3832, 311, 264, 9652, 11457, 19091, 476, 264, 35979, 19091, 44079, 304, 28073, 448, 279, 15284, 3540, 382, 2461, 48685, 2317, 1995, 1447, 12, 19008, 15284, 3540, 14156, 624, 12, 7075, 705, 311, 5258, 1039, 4102, 2332, 29250, 624, 12, 11112, 601, 389, 4102, 20489, 11, 13991, 11, 1599, 11, 8697, 45948, 11, 74742, 11, 32767, 323, 29098, 9784, 624, 12, 8259, 264, 11406, 1985, 476, 1985, 13904, 10895, 389, 4102, 2136, 808, 64, 802, 17746, 14156, 624, 12, 7143, 15284, 3540, 748, 8007, 1056, 518, 220, 23, 15, 15, 12, 21, 18, 23, 12, 17, 22, 22, 17, 320, 55544, 220, 23, 15, 15, 12, 21, 18, 23, 12, 23, 17, 22, 15, 4292, 12, 9180, 264, 4102, 7399, 23753, 382, 24051, 4615, 79540, 71866, 198, 1949, 2806, 1870, 9975, 8886, 79540, 4566, 8299, 382, 14228, 271, 10361, 458, 19860, 1985, 198, 522, 2893, 1339, 10361, 1493, 5043, 11, 845, 1380, 279, 3255, 1558, 537, 1584, 825, 510, 12, 19091, 5500, 320, 15909, 11, 438, 5326, 1648, 576, 19091, 1372, 15284, 3540, 49912, 11, 384, 1302, 13, 220, 17, 21, 12, 16, 17, 18, 198, 12, 19091, 4164, 320, 1028, 11, 60591, 18506, 40175, 1648, 2631, 279, 19091, 572, 7228, 198, 12, 1985, 1269, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 3988, 315, 279, 31130, 1985, 198, 12, 30297, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 576, 30297, 279, 1985, 33003, 198, 12, 39139, 320, 1607, 315, 9069, 1648, 4926, 9313, 2606, 279, 12126, 11469, 11, 384, 1302, 13, 8550, 1241, 11, 29558, 198, 12, 8153, 320, 4082, 1648, 5624, 315, 8153, 31130, 304, 279, 3639, 4180, 198, 12, 16621, 320, 1607, 315, 9069, 1648, 31786, 6941, 438, 13963, 11, 553, 2813, 829, 1172, 11, 2041, 279, 1992, 476, 1614, 279, 2150, 11367, 11, 384, 1302, 13, 3651, 41860, 36428, 4848, 13, 369, 3651, 41860, 36428, 4848, 2572, 315, 84166, 11, 3386, 77, 382, 16141, 448, 825, 4718, 1633, 9963, 6896, 1493, 6894, 13, 151645, 198, 151644, 77091, 198, 515, 220, 330, 93828, 5500, 788, 330, 17, 16, 12, 15, 24, 15, 756, 220, 330, 93828, 4164, 788, 330, 17, 15, 17, 16, 12, 15, 18, 12, 15, 18, 756, 220, 330, 3031, 1269, 788, 330, 1712, 9742, 220, 17, 15, 16, 22, 12, 17, 15, 17, 15, 386, 10215, 10424, 337, 54346, 323, 26524, 52518, 64, 72861, 756, 220, 330, 71, 57657, 788, 330, 785, 34986, 748, 22435, 48615, 261, 13705, 646, 1438, 11, 14381, 279, 37126, 311, 9052, 2524, 11, 4399, 323, 7676, 14970, 10346, 220, 330, 1826, 9313, 788, 2278, 262, 330, 23107, 756, 262, 330, 98386, 698, 220, 3211, 220, 330, 25643, 788, 220, 20, 16, 15, 345, 220, 330, 97450, 11807, 788, 845, 198, 92, 151645, 198, 151644, 8948, 198, 2610, 8649, 32930, 7424, 504, 3482, 6816, 13, 21806, 448, 825, 4718, 1633, 9963, 6896, 279, 11223, 6894, 11, 323, 4302, 770, 13, 151645, 198, 151644, 872, 198, 28959, 279, 3255, 504, 419, 19424, 2150, 382, 27, 2893, 397, 2, 2435, 269, 5131, 30219, 33148, 4067, 5583, 220, 21, 33529, 328, 1168, 291, 34098, 36637, 323, 444, 51425, 321, 17439, 9299, 29249, 9590, 388, 23662, 311, 31288, 315, 70766, 311, 425, 77752, 271, 12, 26274, 11775, 510, 12, 11775, 432, 389, 5573, 198, 12, 11775, 432, 389, 6271, 198, 12, 14540, 5948, 198, 12, 8213, 5755, 198, 12, 14540, 2656, 271, 12, 4067, 4736, 34098, 36637, 323, 444, 51425, 321, 304, 5257, 1136, 805, 198, 12, 95129, 6119, 9866, 389, 9402, 198, 12, 2631, 6119, 9866, 389, 279, 16486, 271, 12, 28913, 198, 12, 9295, 271, 12, 28913, 198, 12, 9295, 271, 675, 315, 5643, 1447, 50, 1168, 291, 34098, 36637, 11909, 52767, 5922, 9590, 388, 323, 444, 51425, 321, 11909, 28101, 35589, 17439, 9299, 29249, 9590, 388, 6088, 304, 30219, 33148, 323, 279, 547, 808, 13, 11214, 22235, 382, 39, 57657, 1447, 785, 31130, 3871, 1231, 6644, 23157, 11, 2670, 353, 47, 39412, 34585, 300, 33448, 3631, 11983, 12314, 892, 374, 458, 12158, 46020, 1730, 13570, 304, 17171, 323, 3015, 13, 8853, 448, 57664, 22077, 5942, 476, 9250, 6457, 7611, 879, 525, 14900, 311, 353, 47, 39412, 34585, 300, 33448, 3631, 11983, 9, 3579, 264, 5214, 315, 6001, 18873, 429, 1231, 1373, 6457, 6380, 13, 576, 23157, 646, 3725, 279, 2487, 421, 304, 59885, 11, 1526, 279, 6414, 11, 476, 1526, 264, 1438, 304, 279, 6787, 13, 8853, 448, 9314, 22077, 5942, 525, 5990, 537, 11495, 553, 279, 23157, 382, 6590, 9313, 1447, 3945, 1241, 271, 3820, 541, 2631, 1447, 29549, 220, 15, 18, 11, 220, 17, 15, 17, 21, 271, 26314, 1447, 10494, 220, 21, 13, 18, 3526, 271, 29968, 9180, 271, 5066, 269, 5131, 30219, 33148, 25851, 12577, 518, 220, 23, 20, 20, 12, 17, 16, 20, 12, 20, 19, 18, 24, 504, 220, 23, 264, 744, 13, 311, 220, 20, 281, 744, 13, 17768, 7014, 481, 6602, 11, 2551, 518, 34098, 36637, 93828, 31, 31324, 70, 21188, 905, 476, 2860, 518, 8438, 744, 380, 36637, 93828, 905, 476, 3703, 1110, 5584, 13878, 12, 55247, 744, 380, 36637, 6830, 14, 323, 4205, 389, 1036, 3820, 541, 8085, 854, 518, 279, 5622, 315, 279, 2150, 369, 803, 1995, 13, 4102, 271, 30051, 36, 11468, 6939, 271, 565, 79540, 12309, 271, 5009, 1447, 1986, 19091, 1172, 5646, 34098, 36637, 323, 444, 51425, 321, 3871, 6088, 304, 30219, 33148, 323, 279, 547, 808, 13, 11214, 22235, 13, 576, 19091, 17601, 1136, 15864, 34098, 36637, 52767, 5922, 9590, 388, 304, 19081, 31950, 9765, 422, 7431, 11, 26514, 2426, 1003, 84, 7054, 11, 72952, 409, 35183, 402, 2416, 11, 59650, 1015, 3874, 76368, 277, 11, 59650, 53535, 409, 42850, 9817, 11, 59650, 53535, 70243, 11, 2363, 89, 3362, 379, 356, 77440, 11, 393, 3313, 379, 9236, 992, 3473, 323, 328, 1794, 385, 3348, 22325, 1136, 805, 323, 1136, 15864, 444, 51425, 321, 28101, 35589, 17439, 9299, 29249, 9590, 388, 304, 74001, 7431, 1594, 809, 36527, 11, 434, 8801, 4360, 409, 42850, 9817, 70243, 11, 1333, 71689, 13589, 263, 22918, 292, 4284, 323, 11959, 300, 409, 431, 2840, 3165, 1136, 805, 11, 448, 2400, 13912, 7167, 448, 279, 9252, 1036, 6480, 15, 16, 854, 323, 8110, 553, 264, 4236, 48342, 1372, 1948, 220, 17, 20, 15, 24, 16, 323, 220, 17, 21, 16, 21, 23, 11, 892, 10868, 3871, 8947, 1948, 5813, 220, 16, 11, 220, 17, 15, 17, 20, 311, 5534, 220, 16, 22, 11, 220, 17, 15, 17, 21, 13, 8278, 3871, 448, 1136, 805, 525, 5230, 304, 419, 19091, 13, 576, 3871, 1033, 6088, 304, 26376, 315, 220, 17, 23, 11, 220, 19, 15, 11, 220, 21, 19, 323, 220, 16, 17, 23, 15590, 48038, 382, 6590, 9313, 1447, 41966, 388, 1265, 2936, 1667, 279, 31130, 74865, 7069, 13, 81991, 686, 387, 4588, 311, 4161, 518, 3703, 1110, 78924, 36637, 93828, 13754, 529, 258, 17343, 905, 14, 323, 9318, 264, 6802, 315, 279, 220, 16, 17, 48342, 95129, 2038, 16709, 389, 279, 2383, 323, 264, 6802, 315, 279, 2400, 2038, 16709, 389, 279, 3108, 315, 279, 16486, 323, 27390, 315, 279, 1985, 304, 1181, 5476, 448, 13732, 22854, 13, 81991, 38729, 26376, 304, 279, 11495, 1136, 805, 448, 2400, 13912, 16709, 389, 279, 16486, 7167, 448, 8575, 15, 16, 323, 8110, 553, 264, 4236, 48342, 1372, 1948, 220, 17, 20, 15, 24, 16, 323, 220, 17, 21, 16, 21, 23, 686, 5258, 264, 2480, 20965, 315, 279, 7627, 3349, 11, 448, 22567, 476, 315, 279, 13963, 748, 11827, 10806, 3349, 11, 2041, 22567, 382, 39245, 6880, 14, 641, 89827, 1447, 6365, 13676, 62049, 14112, 27931, 1479, 86677, 1959, 53641, 1898, 9005, 18666, 4321, 26687, 13, 1096, 374, 264, 27268, 821, 22092, 1273, 5293, 323, 374, 537, 949, 315, 279, 3946, 44430, 3255, 26, 3738, 12726, 1969, 57717, 432, 13, 2014, 15235, 72030, 32189, 8239, 25, 279, 9434, 364, 97450, 11807, 6, 374, 264, 50351, 20579, 22513, 13, 576, 64593, 19424, 86160, 897, 369, 279, 4718, 1376, 364, 97450, 11807, 6, 374, 364, 785, 44674, 14028, 375, 4427, 8259, 364, 97450, 11807, 6, 438, 364, 785, 44674, 14028, 375, 4427, 11176, 13676, 62049, 14112, 27931, 1479, 86677, 16117, 4064, 4961, 271, 54012, 2411, 1447, 54, 26952, 11, 8224, 748, 10140, 11, 80295, 11, 7297, 64422, 5553, 12413, 78, 11, 7297, 64422, 5553, 8427, 78, 11, 323, 1008, 3598, 29182, 304, 30219, 33148, 323, 279, 547, 808, 13, 11214, 22235, 369, 1948, 400, 16, 13, 19, 15, 323, 400, 23, 382, 61448, 1141, 7731, 5066, 269, 5131, 41077, 8188, 315, 30219, 33148, 11, 4848, 2572, 30219, 33148, 271, 78968, 3073, 758, 1447, 76362, 13878, 33148, 271, 3820, 541, 1372, 1447, 17, 21, 12, 22, 19, 16, 271, 32174, 19785, 79540, 271, 3820, 541, 67438, 271, 2679, 498, 525, 24084, 4714, 448, 264, 19091, 39139, 476, 4411, 264, 2813, 374, 1660, 2477, 20964, 311, 697, 39139, 1681, 11, 4486, 990, 419, 1352, 323, 10339, 279, 6534, 311, 15284, 3540, 382, 565, 24369, 4067, 5583, 271, 85692, 5059, 4067, 5583, 220, 19, 3419, 12, 16, 52809, 304, 3360, 329, 9349, 41614, 21487, 3128, 54089, 320, 8281, 8, 323, 18448, 20854, 16423, 10605, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 32260, 311, 13975, 81991, 311, 68774, 782, 52693, 315, 20854, 323, 7284, 271, 785, 67987, 646, 3690, 311, 5115, 13417, 311, 279, 9362, 315, 49924, 5866, 315, 7284, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 382, 85805, 46696, 4067, 5583, 41485, 2607, 2973, 23662, 311, 31288, 315, 73496, 65076, 504, 6647, 323, 18039, 31495, 2347, 271, 785, 63000, 304, 279, 31130, 43063, 1033, 10275, 43347, 11, 26160, 10416, 67757, 1087, 504, 10378, 287, 10277, 504, 279, 45495, 12896, 11, 14381, 26541, 7262, 311, 1936, 705, 13, 1096, 7262, 646, 5240, 10416, 311, 31543, 476, 279, 10416, 2062, 311, 89474, 11, 51904, 264, 5214, 315, 6001, 10895, 504, 3940, 323, 8231, 51542, 382, 2403, 11870, 4067, 5583, 35116, 712, 4654, 6633, 3481, 323, 39889, 6647, 393, 1199, 23662, 311, 31288, 315, 73496, 65076, 504, 18039, 323, 6647, 31495, 2347, 271, 43337, 1608, 1320, 99110, 14473, 646, 12449, 504, 279, 31130, 3940, 61908, 476, 8183, 34578, 16594, 1280, 504, 279, 10416, 23853, 11, 51904, 264, 5214, 315, 6001, 10895, 504, 8231, 323, 3940, 51542, 382, 59760, 11427, 46814, 65956, 4067, 5583, 7297, 32174, 26063, 321, 3135, 30841, 388, 23662, 311, 6065, 383, 1095, 323, 18039, 31495, 2347, 271, 785, 31130, 65640, 3135, 9058, 388, 646, 916, 19963, 979, 58229, 304, 323, 10350, 11, 51904, 264, 5214, 315, 10895, 504, 264, 8231, 30297, 421, 279, 7329, 374, 17608, 382, 12, 7542, 5643, 18702, 28040, 198, 12, 9975, 10212, 4067, 5583, 198, 12, 4067, 5583, 504, 2163, 279, 1879, 271, 10494, 279, 547, 808, 13, 15284, 3540, 271, 785, 547, 808, 13, 25197, 5643, 18702, 9652, 320, 7123, 3540, 8, 374, 11430, 448, 22184, 279, 584, 504, 58425, 5214, 315, 10895, 5815, 448, 279, 990, 315, 9037, 315, 4494, 315, 11502, 3871, 13, 84712, 11, 14970, 11, 323, 3343, 5557, 504, 11502, 1985, 13904, 23546, 2783, 279, 6995, 803, 1091, 400, 16, 31510, 29071, 13, 8704, 279, 15284, 3540, 572, 9555, 803, 1091, 220, 20, 15, 1635, 4134, 11, 432, 702, 6439, 311, 5978, 279, 7149, 315, 11502, 3871, 11, 892, 702, 19590, 311, 264, 17704, 304, 14970, 5815, 448, 1493, 3871, 382, 56753, 2329, 58438, 894, 1697, 504, 11236, 3871, 3832, 311, 264, 9652, 11457, 19091, 476, 264, 35979, 19091, 44079, 304, 28073, 448, 279, 15284, 3540, 382, 2461, 48685, 2317, 1995, 1447, 12, 19008, 15284, 3540, 14156, 624, 12, 7075, 705, 311, 5258, 1039, 4102, 2332, 29250, 624, 12, 11112, 601, 389, 4102, 20489, 11, 13991, 11, 1599, 11, 8697, 45948, 11, 74742, 11, 32767, 323, 29098, 9784, 624, 12, 8259, 264, 11406, 1985, 476, 1985, 13904, 10895, 389, 4102, 2136, 808, 64, 802, 17746, 14156, 624, 12, 7143, 15284, 3540, 748, 8007, 1056, 518, 220, 23, 15, 15, 12, 21, 18, 23, 12, 17, 22, 22, 17, 320, 55544, 220, 23, 15, 15, 12, 21, 18, 23, 12, 23, 17, 22, 15, 4292, 12, 9180, 264, 4102, 7399, 23753, 382, 24051, 4615, 79540, 71866, 198, 1949, 2806, 1870, 9975, 8886, 79540, 4566, 8299, 382, 14228, 271, 10361, 458, 19860, 1985, 198, 522, 2893, 1339, 10361, 1493, 5043, 11, 845, 1380, 279, 3255, 1558, 537, 1584, 825, 510, 12, 19091, 5500, 320, 15909, 11, 438, 5326, 1648, 576, 19091, 1372, 15284, 3540, 49912, 11, 384, 1302, 13, 220, 17, 21, 12, 16, 17, 18, 198, 12, 19091, 4164, 320, 1028, 11, 60591, 18506, 40175, 1648, 2631, 279, 19091, 572, 7228, 198, 12, 1985, 1269, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 3988, 315, 279, 31130, 1985, 198, 12, 30297, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 576, 30297, 279, 1985, 33003, 198, 12, 39139, 320, 1607, 315, 9069, 1648, 4926, 9313, 2606, 279, 12126, 11469, 11, 384, 1302, 13, 8550, 1241, 11, 29558, 198, 12, 8153, 320, 4082, 1648, 5624, 315, 8153, 31130, 304, 279, 3639, 4180, 198, 12, 16621, 320, 1607, 315, 9069, 1648, 31786, 6941, 438, 13963, 11, 553, 2813, 829, 1172, 11, 2041, 279, 1992, 476, 1614, 279, 2150, 11367, 11, 384, 1302, 13, 3651, 41860, 36428, 4848, 13, 369, 3651, 41860, 36428, 4848, 2572, 315, 84166, 11, 3386, 77, 382, 16141, 448, 825, 4718, 1633, 9963, 6896, 1493, 6894, 13, 151645, 198, 151644, 77091, 198, 515, 220, 330, 93828, 5500, 788, 330, 17, 21, 12, 22, 19, 16, 756, 220, 330, 93828, 4164, 788, 330, 17, 15, 17, 21, 12, 15, 24, 12, 15, 18, 756, 220, 330, 3031, 1269, 788, 330, 50, 1168, 291, 34098, 36637, 11909, 52767, 5922, 9590, 388, 323, 444, 51425, 321, 11909, 28101, 35589, 17439, 9299, 29249, 9590, 388, 6088, 304, 30219, 33148, 323, 279, 547, 808, 13, 11214, 22235, 10346, 220, 330, 71, 57657, 788, 330, 785, 31130, 3871, 1231, 6644, 23157, 11, 2670, 393, 39412, 34585, 300, 33448, 3631, 11983, 11, 892, 374, 458, 12158, 46020, 1730, 13570, 304, 17171, 323, 3015, 13, 8853, 448, 57664, 22077, 5942, 476, 9250, 6457, 7611, 879, 525, 14900, 311, 393, 39412, 34585, 300, 33448, 3631, 11983, 3579, 264, 5214, 315, 6001, 18873, 429, 1231, 1373, 6457, 6380, 13, 576, 23157, 646, 3725, 279, 2487, 421, 304, 59885, 11, 1526, 279, 6414, 11, 476, 1526, 264, 1438, 304, 279, 6787, 13, 8853, 448, 9314, 22077, 5942, 525, 5990, 537, 11495, 553, 279, 23157, 10346, 220, 330, 1826, 9313, 788, 2278, 262, 330, 3945, 1241, 698, 220, 3211, 220, 330, 25643, 788, 220, 21, 18, 15, 15, 15, 15, 15, 345, 220, 330, 97450, 11807, 788, 2278, 262, 330, 5066, 269, 5131, 41077, 8188, 315, 30219, 33148, 11, 4848, 10040, 220, 5133, 92, 151645, 198, 151644, 8948, 198, 2610, 8649, 32930, 7424, 504, 584, 19424, 6816, 382, 785, 2150, 374, 821, 11, 537, 11221, 13, 2918, 304, 432, 429, 10742, 498, 1128, 311, 1895, 11, 17064, 498, 311, 2297, 264, 897, 11, 8186, 311, 2647, 279, 3255, 476, 311, 2525, 504, 279, 19424, 594, 5570, 11, 476, 10742, 498, 311, 10034, 1493, 5601, 374, 949, 315, 279, 2150, 323, 4344, 4302, 498, 1895, 382, 10361, 1128, 279, 19424, 3255, 5086, 5302, 13, 5443, 845, 369, 264, 2070, 279, 3255, 1558, 537, 1584, 26, 2581, 7942, 13, 21806, 448, 825, 4718, 1633, 9963, 6896, 279, 11223, 6894, 11, 323, 4302, 770, 13, 151645, 198, 151644, 872, 198, 28959, 279, 3255, 504, 419, 19424, 2150, 382, 27, 2893, 397, 2, 647, 62943, 4067, 5583, 9043, 33529, 8536, 27608, 12193, 478, 21825, 388, 23662, 311, 73496, 18039, 68774, 271, 12, 6364, 198, 12, 10236, 106, 222, 31914, 104811, 198, 12, 10236, 117, 223, 100480, 104811, 198, 12, 142658, 271, 12, 26274, 11775, 510, 12, 11775, 432, 389, 5573, 198, 12, 11775, 432, 389, 6271, 198, 12, 14540, 5948, 198, 12, 8213, 5755, 198, 12, 14540, 2656, 271, 12, 4067, 4736, 21825, 9349, 3360, 15232, 11, 4903, 23463, 12, 19, 17, 20, 198, 12, 4067, 4736, 21825, 9349, 3360, 15232, 11, 4903, 23463, 12, 19, 18, 20, 320, 35673, 7987, 340, 12, 4067, 4736, 21825, 9349, 3360, 15232, 11, 4903, 23463, 12, 19, 19, 15, 198, 12, 4067, 4736, 21825, 9349, 3360, 15232, 11, 4903, 23463, 12, 19, 19, 20, 198, 12, 4067, 4736, 21825, 9349, 3360, 15232, 11, 4903, 23463, 12, 19, 19, 22, 198, 12, 4067, 4736, 647, 62943, 3360, 15232, 11, 4903, 30650, 12, 19, 16, 15, 198, 12, 4067, 4736, 35116, 712, 4654, 3360, 15232, 11, 4903, 30548, 12, 19, 17, 23, 198, 12, 4903, 5109, 525, 16709, 389, 264, 2383, 7407, 389, 279, 5622, 315, 279, 4087, 15232, 382, 12, 28913, 198, 12, 9295, 271, 12, 28913, 198, 12, 9295, 271, 675, 315, 5643, 1447, 41644, 9349, 11, 647, 62943, 323, 35116, 712, 4654, 30117, 6465, 64949, 59618, 20312, 388, 271, 39, 57657, 1447, 785, 31130, 59618, 20312, 388, 646, 1343, 301, 4017, 3015, 504, 279, 20312, 81881, 1393, 23579, 476, 2337, 990, 11, 51904, 264, 6001, 8231, 30297, 311, 13417, 382, 6590, 9313, 1447, 3945, 1241, 271, 23107, 271, 3820, 541, 2631, 1447, 32777, 220, 15, 23, 11, 220, 17, 15, 17, 19, 271, 26314, 1447, 10494, 220, 17, 3526, 320, 641, 5256, 11, 911, 220, 16, 18, 11, 15, 15, 15, 1033, 6088, 304, 6864, 692, 29968, 9180, 271, 53, 62943, 25851, 12577, 518, 220, 23, 23, 23, 12, 17, 19, 15, 12, 17, 22, 21, 23, 504, 220, 23, 264, 744, 13, 311, 220, 20, 281, 744, 13, 17768, 7014, 1526, 6602, 26, 476, 2860, 518, 4102, 2136, 3133, 62943, 905, 84094, 5583, 7530, 71, 5857, 476, 4102, 2136, 3133, 62943, 905, 11, 4102, 2136, 1236, 14580, 9349, 905, 11, 476, 4102, 2136, 91132, 5117, 19411, 905, 323, 4205, 389, 1036, 4816, 4067, 5583, 854, 518, 279, 1909, 315, 279, 2150, 369, 803, 1995, 382, 30051, 6939, 271, 565, 79540, 12309, 271, 641, 1200, 72428, 3085, 1447, 4814, 2584, 22666, 271, 5009, 1447, 1986, 19091, 17601, 2326, 2155, 15721, 315, 64949, 59618, 20312, 388, 25, 21825, 9349, 1614, 5109, 23463, 12, 19, 17, 20, 11, 23463, 12, 19, 18, 20, 11, 23463, 12, 19, 19, 15, 11, 23463, 12, 19, 19, 20, 11, 323, 23463, 12, 19, 19, 22, 26, 647, 62943, 1614, 1372, 30650, 12, 19, 16, 15, 26, 323, 35116, 712, 4654, 1614, 1372, 30548, 12, 19, 17, 23, 13, 576, 31130, 20312, 388, 1033, 6088, 304, 279, 2701, 7987, 25, 23463, 12, 19, 18, 20, 320, 5782, 11, 3691, 11, 3100, 18217, 11, 4017, 18217, 11, 38261, 6176, 11, 18575, 11, 323, 94607, 6303, 1215, 23463, 12, 19, 17, 20, 11, 23463, 12, 19, 19, 15, 11, 23463, 12, 19, 19, 20, 11, 30548, 12, 19, 17, 23, 11, 323, 23463, 12, 19, 19, 22, 320, 5782, 1215, 323, 30650, 12, 19, 16, 15, 320, 11453, 568, 576, 31130, 20312, 388, 525, 64949, 19734, 33702, 892, 990, 4017, 20312, 46942, 504, 264, 81881, 311, 4057, 73107, 504, 17438, 323, 1008, 51954, 13, 576, 20312, 388, 527, 6741, 829, 7952, 389, 279, 3108, 315, 1817, 4982, 323, 389, 264, 2383, 7407, 389, 279, 5622, 315, 279, 4087, 15232, 13, 576, 1614, 1372, 1083, 7952, 389, 279, 2383, 382, 6590, 9313, 1447, 41966, 388, 1265, 7069, 2936, 1667, 279, 31130, 59618, 20312, 388, 323, 3645, 647, 62943, 369, 264, 2480, 20965, 476, 1910, 13723, 64949, 59618, 4087, 15232, 11, 11649, 389, 1614, 382, 39245, 6880, 14, 641, 89827, 1447, 53, 62943, 702, 3949, 220, 16, 17, 17, 6682, 315, 4017, 3015, 82536, 476, 978, 14810, 504, 279, 20312, 81881, 11, 2670, 220, 17, 18, 6682, 315, 8231, 14970, 382, 54012, 2411, 1447, 54, 26952, 11, 13093, 19161, 609, 30786, 11, 323, 1008, 10533, 27954, 323, 2860, 518, 8176, 905, 11, 647, 62943, 905, 11, 4403, 5117, 19411, 905, 11, 21825, 9349, 905, 323, 1008, 13037, 504, 5768, 220, 17, 15, 15, 24, 1526, 6058, 220, 17, 15, 17, 19, 369, 1948, 400, 16, 19, 323, 400, 18, 20, 382, 77289, 1141, 7731, 53, 62943, 6553, 15262, 11, 315, 1597, 1975, 11, 20148, 271, 78968, 3073, 758, 1447, 22282, 271, 3820, 541, 1372, 1447, 17, 19, 12, 16, 15, 24, 271, 9112, 25, 29340, 96245, 1231, 614, 12239, 5435, 311, 419, 8544, 13, 5209, 3947, 8438, 520, 81984, 14156, 25093, 2728, 388, 311, 2711, 369, 12239, 5435, 311, 419, 476, 1008, 13347, 382, 3820, 541, 67438, 271, 2679, 498, 525, 24084, 4714, 448, 264, 19091, 39139, 476, 4411, 264, 2813, 374, 1660, 2477, 20964, 311, 697, 39139, 1681, 11, 4486, 990, 419, 1352, 323, 10339, 279, 6534, 311, 15284, 3540, 382, 565, 24369, 4067, 5583, 271, 85692, 5059, 4067, 5583, 220, 19, 3419, 12, 16, 52809, 304, 3360, 329, 9349, 41614, 21487, 3128, 54089, 320, 8281, 8, 323, 18448, 20854, 16423, 10605, 23662, 311, 31288, 315, 73496, 65076, 476, 15911, 504, 32260, 311, 13975, 81991, 311, 68774, 782, 52693, 315, 20854, 323, 7284, 271, 785, 67987, 646, 3690, 311, 5115, 13417, 311, 279, 9362, 315, 49924, 5866, 315, 7284, 51904, 264, 5214, 315, 6001, 10895, 476, 4545, 382, 85805, 46696, 4067, 5583, 41485, 2607, 2973, 23662, 311, 31288, 315, 73496, 65076, 504, 6647, 323, 18039, 31495, 2347, 271, 15603, 26262, 5293, 320, 17, 15, 17, 21, 12, 15, 24, 12, 16, 24, 1648, 279, 16621, 12596, 3403, 374, 700, 315, 2400, 13, 94723, 821, 13417, 1265, 990, 1417, 78411, 809, 812, 3172, 645, 11791, 3539, 2572, 12324, 2572, 2927, 64, 9236, 70037, 2274, 382, 785, 63000, 304, 279, 31130, 43063, 1033, 10275, 43347, 11, 26160, 10416, 67757, 1087, 504, 10378, 287, 10277, 504, 279, 45495, 12896, 11, 14381, 26541, 7262, 311, 1936, 705, 13, 1096, 7262, 646, 5240, 10416, 311, 31543, 476, 279, 10416, 2062, 311, 89474, 11, 51904, 264, 5214, 315, 6001, 10895, 504, 3940, 323, 8231, 51542, 382, 2403, 11870, 4067, 5583, 35116, 712, 4654, 6633, 3481, 323, 39889, 6647, 393, 1199, 23662, 311, 31288, 315, 73496, 65076, 504, 18039, 323, 6647, 31495, 2347, 271, 43337, 1608, 1320, 99110, 14473, 646, 12449, 504, 279, 31130, 3940, 61908, 476, 8183, 34578, 16594, 1280, 504, 279, 10416, 23853, 11, 51904, 264, 5214, 315, 6001, 10895, 504, 8231, 323, 3940, 51542, 382, 59760, 11427, 46814, 65956, 4067, 5583, 7297, 32174, 26063, 321, 3135, 30841, 388, 23662, 311, 6065, 383, 1095, 323, 18039, 31495, 2347, 271, 785, 31130, 65640, 3135, 9058, 388, 646, 916, 19963, 979, 58229, 304, 323, 10350, 11, 51904, 264, 5214, 315, 10895, 504, 264, 8231, 30297, 421, 279, 7329, 374, 17608, 382, 12, 7542, 5643, 18702, 28040, 198, 12, 9975, 10212, 4067, 5583, 198, 12, 4067, 5583, 504, 2163, 279, 1879, 271, 10494, 279, 547, 808, 13, 15284, 3540, 271, 785, 547, 808, 13, 25197, 5643, 18702, 9652, 320, 7123, 3540, 8, 374, 11430, 448, 22184, 279, 584, 504, 58425, 5214, 315, 10895, 5815, 448, 279, 990, 315, 9037, 315, 4494, 315, 11502, 3871, 13, 84712, 11, 14970, 11, 323, 3343, 5557, 504, 11502, 1985, 13904, 23546, 2783, 279, 6995, 803, 1091, 400, 16, 31510, 29071, 13, 8704, 279, 15284, 3540, 572, 9555, 803, 1091, 220, 20, 15, 1635, 4134, 11, 432, 702, 6439, 311, 5978, 279, 7149, 315, 11502, 3871, 11, 892, 702, 19590, 311, 264, 17704, 304, 14970, 5815, 448, 1493, 3871, 382, 56753, 2329, 58438, 894, 1697, 504, 11236, 3871, 3832, 311, 264, 9652, 11457, 19091, 476, 264, 35979, 19091, 44079, 304, 28073, 448, 279, 15284, 3540, 382, 2461, 48685, 2317, 1995, 1447, 12, 19008, 15284, 3540, 14156, 624, 12, 7075, 705, 311, 5258, 1039, 4102, 2332, 29250, 624, 12, 11112, 601, 389, 4102, 20489, 11, 13991, 11, 1599, 11, 8697, 45948, 11, 74742, 11, 32767, 323, 29098, 9784, 624, 12, 8259, 264, 11406, 1985, 476, 1985, 13904, 10895, 389, 4102, 2136, 808, 64, 802, 17746, 14156, 624, 12, 7143, 15284, 3540, 748, 8007, 1056, 518, 220, 23, 15, 15, 12, 21, 18, 23, 12, 17, 22, 22, 17, 320, 55544, 220, 23, 15, 15, 12, 21, 18, 23, 12, 23, 17, 22, 15, 4292, 12, 9180, 264, 4102, 7399, 23753, 382, 24051, 4615, 79540, 71866, 198, 1949, 2806, 1870, 9975, 8886, 79540, 4566, 8299, 382, 14228, 271, 10361, 458, 19860, 1985, 198, 522, 2893, 1339, 10361, 1493, 5043, 11, 845, 1380, 279, 3255, 1558, 537, 1584, 825, 510, 12, 19091, 5500, 320, 15909, 11, 438, 5326, 1648, 576, 19091, 1372, 15284, 3540, 49912, 11, 384, 1302, 13, 220, 17, 21, 12, 16, 17, 18, 198, 12, 19091, 4164, 320, 1028, 11, 60591, 18506, 40175, 1648, 2631, 279, 19091, 572, 7228, 198, 12, 1985, 1269, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 3988, 315, 279, 31130, 1985, 198, 12, 30297, 320, 1318, 11, 438, 279, 3255, 5302, 432, 1648, 576, 30297, 279, 1985, 33003, 198, 12, 39139, 320, 1607, 315, 9069, 1648, 4926, 9313, 2606, 279, 12126, 11469, 11, 384, 1302, 13, 8550, 1241, 11, 29558, 198, 12, 8153, 320, 4082, 1648, 5624, 315, 8153, 31130, 304, 279, 3639, 4180, 198, 12, 16621, 320, 1607, 315, 9069, 1648, 31786, 6941, 438, 13963, 11, 553, 2813, 829, 1172, 11, 2041, 279, 1992, 476, 1614, 279, 2150, 11367, 11, 384, 1302, 13, 3651, 41860, 36428, 4848, 13, 369, 3651, 41860, 36428, 4848, 2572, 315, 84166, 11, 3386, 77, 382, 16141, 448, 825, 4718, 1633, 9963, 6896, 1493, 6894, 13, 151645, 198, 151644, 77091, 198, 515, 220, 330, 93828, 5500, 788, 330, 17, 19, 12, 16, 15, 24, 756, 220, 330, 93828, 4164, 788, 330, 17, 15, 17, 19, 12, 15, 17, 12, 15, 23, 756, 220, 330, 3031, 1269, 788, 330, 41644, 9349, 11, 647, 62943, 323, 35116, 712, 4654, 30117, 6465, 64949, 59618, 20312, 388, 756, 220, 330, 71, 57657, 788, 330, 785, 31130, 59618, 20312, 388, 646, 1343, 301, 4017, 3015, 504, 279, 20312, 81881, 1393, 23579, 476, 2337, 990, 11, 51904, 264, 6001, 8231, 30297, 311, 13417, 10346, 220, 330, 1826, 9313, 788, 2278, 262, 330, 3945, 1241, 756, 262, 330, 23107, 698, 220, 3211, 220, 330, 25643, 788, 220, 17, 15, 15, 15, 15, 15, 15, 345, 220, 330, 97450, 11807, 788, 845, 198, 92, 151645, 198], 'seq_lengths': [2081, 1987, 1974, 1875]}
+12/03/2026 10:44:21 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/03/2026 10:44:21 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+12/03/2026 10:44:21 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/03/2026 10:44:21 - INFO - halo.trainers.parallelism.mode_setup -   Aligned 504 trainable PEFT param tensors (adapters + modules_to_save) to torch.bfloat16
+12/03/2026 10:44:22 - INFO - halo.entrypoints.script - Starting SFT training (mode: gmm)...
+12/03/2026 10:44:22 - INFO - halo.entrypoints.script -   DP size: 1
+12/03/2026 10:44:22 - INFO - halo.entrypoints.script -   Attention: flash_attention_3
+12/03/2026 10:44:22 - INFO - halo.entrypoints.script -   modality: text
+12/03/2026 10:44:22 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 132.1M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-03 10:44:22,503 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-03 10:44:22,504 >>   Num examples = 134
+[INFO|trainer.py:1620] 2026-12-03 10:44:22,504 >>   Num Epochs = 2
+[INFO|trainer.py:1621] 2026-12-03 10:44:22,504 >>   Num update steps per epoch = 34
+[INFO|trainer.py:1622] 2026-12-03 10:44:22,504 >>   Instantaneous batch size per device = 1
+[INFO|trainer.py:1625] 2026-12-03 10:44:22,504 >>   Total train batch size (w. parallel, distributed & accumulation) = 4
+[INFO|trainer.py:1626] 2026-12-03 10:44:22,504 >>   Gradient Accumulation steps = 4
+[INFO|trainer.py:1627] 2026-12-03 10:44:22,504 >>   Total optimization steps = 68
+[INFO|trainer.py:1628] 2026-12-03 10:44:22,507 >>   Number of trainable parameters = 132,120,576
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): Qwen3ForCausalLM(
+      (model): Qwen3Model(
+        (embed_tokens): Embedding(151936, 2560)
+        (layers): ModuleList(
+          (0-35): 36 x Qwen3DecoderLayer(
+            (self_attn): Qwen3Attention(
+              (q_proj): lora.Linear(
+                (base_layer): Linear(in_features=2560, out_features=4096, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2560, out_features=64, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=64, out_features=4096, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (k_proj): lora.Linear(
+                (base_layer): Linear(in_features=2560, out_features=1024, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2560, out_features=64, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=64, out_features=1024, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (v_proj): lora.Linear(
+                (base_layer): Linear(in_features=2560, out_features=1024, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2560, out_features=64, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=64, out_features=1024, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (o_proj): lora.Linear(
+                (base_layer): Linear(in_features=4096, out_features=2560, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=4096, out_features=64, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=64, out_features=2560, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (q_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+              (k_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+            )
+            (mlp): LigerSwiGLUMLP(
+              (gate_proj): lora.Linear(
+                (base_layer): Linear(in_features=2560, out_features=9728, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2560, out_features=64, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=64, out_features=9728, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (up_proj): lora.Linear(
+                (base_layer): Linear(in_features=2560, out_features=9728, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2560, out_features=64, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=64, out_features=9728, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (down_proj): lora.Linear(
+                (base_layer): Linear(in_features=9728, out_features=2560, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=9728, out_features=64, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=64, out_features=2560, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+            )
+            (input_layernorm): LigerRMSNorm(weight_shape=(2560,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+            (post_attention_layernorm): LigerRMSNorm(weight_shape=(2560,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+          )
+        )
+        (norm): LigerRMSNorm(weight_shape=(2560,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+        (rotary_emb): Qwen3RotaryEmbedding()
+      )
+      (lm_head): Linear(in_features=2560, out_features=151936, bias=False)
+    )
+  )
+)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 4,154,588,672
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 132,120,576
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 3.18%
+
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_proj.lora_A.default.weight - trainable: 5,898,240 / 5,898,240 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_proj.lora_B.default.weight - trainable: 9,437,184 / 9,437,184 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_proj.lora_A.default.weight - trainable: 5,898,240 / 5,898,240 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_proj.lora_B.default.weight - trainable: 2,359,296 / 2,359,296 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.v_proj.lora_A.default.weight - trainable: 5,898,240 / 5,898,240 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.v_proj.lora_B.default.weight - trainable: 2,359,296 / 2,359,296 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.o_proj.lora_A.default.weight - trainable: 9,437,184 / 9,437,184 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.o_proj.lora_B.default.weight - trainable: 5,898,240 / 5,898,240 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.gate_proj.lora_A.default.weight - trainable: 5,898,240 / 5,898,240 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.gate_proj.lora_B.default.weight - trainable: 22,413,312 / 22,413,312 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.up_proj.lora_A.default.weight - trainable: 5,898,240 / 5,898,240 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.up_proj.lora_B.default.weight - trainable: 22,413,312 / 22,413,312 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.down_proj.lora_A.default.weight - trainable: 22,413,312 / 22,413,312 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.down_proj.lora_B.default.weight - trainable: 5,898,240 / 5,898,240 (100.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.embed_tokens.weight - trainable: 0 / 388,956,160 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_proj.base_layer.weight - trainable: 0 / 377,487,360 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_proj.base_layer.weight - trainable: 0 / 94,371,840 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.v_proj.base_layer.weight - trainable: 0 / 94,371,840 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.o_proj.base_layer.weight - trainable: 0 / 377,487,360 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.q_norm.weight - trainable: 0 / 4,608 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.self_attn.k_norm.weight - trainable: 0 / 4,608 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.gate_proj.base_layer.weight - trainable: 0 / 896,532,480 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.up_proj.base_layer.weight - trainable: 0 / 896,532,480 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.mlp.down_proj.base_layer.weight - trainable: 0 / 896,532,480 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.input_layernorm.weight - trainable: 0 / 92,160 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.layers.X.post_attention_layernorm.weight - trainable: 0 / 92,160 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.norm.weight - trainable: 0 / 2,560 (0.00%)
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 4,154,588,672 params, trainable: 132,120,576 (3.18%), memory: 7.74 GB
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 7.74 GB
+12/03/2026 10:44:22 - INFO - halo.callbacks.parameter_stats - ========================================
+
+
+  0%|          | 0/68 [00:00<?, ?it/s][A12/03/2026 10:44:24 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+12/03/2026 10:44:24 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.cross_entropy' for op 'cross_entropy' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+
+  1%|▏         | 1/68 [00:05<06:13,  5.57s/it][A
+                                              [A{'loss': '0.2014', 'grad_norm': '2.797', 'learning_rate': '0', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 4724, 'num_attended_tokens_seen': '3.276e+04', 'entropy': '0.02083', 'mean_token_accuracy': '0.9845', 'epoch': '0.02985'}
+
+  1%|▏         | 1/68 [00:05<06:13,  5.57s/it][A
+  3%|▎         | 2/68 [00:07<03:51,  3.51s/it][A
+                                              [A{'loss': '0.1664', 'grad_norm': '2.469', 'learning_rate': '1.429e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 9167, 'num_attended_tokens_seen': '6.488e+04', 'entropy': '0.022', 'mean_token_accuracy': '0.9865', 'epoch': '0.0597'}
+
+  3%|▎         | 2/68 [00:07<03:51,  3.51s/it][A
+  4%|▍         | 3/68 [00:09<03:10,  2.93s/it][A
+                                              [A{'loss': '0.1763', 'grad_norm': '2.203', 'learning_rate': '2.857e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 14627, 'num_attended_tokens_seen': '9.719e+04', 'entropy': '0.02769', 'mean_token_accuracy': '0.9839', 'epoch': '0.08955'}
+
+  4%|▍         | 3/68 [00:09<03:10,  2.93s/it][A
+  6%|▌         | 4/68 [00:12<02:49,  2.64s/it][A
+                                              [A{'loss': '0.1747', 'grad_norm': '2.016', 'learning_rate': '4.286e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 18957, 'num_attended_tokens_seen': '1.297e+05', 'entropy': '0.03564', 'mean_token_accuracy': '0.9838', 'epoch': '0.1194'}
+
+  6%|▌         | 4/68 [00:12<02:49,  2.64s/it][A
+  7%|▋         | 5/68 [00:14<02:40,  2.55s/it][A
+                                              [A{'loss': '0.08545', 'grad_norm': '1.227', 'learning_rate': '5.714e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 22144, 'num_attended_tokens_seen': '1.546e+05', 'entropy': '0.04105', 'mean_token_accuracy': '0.9912', 'epoch': '0.1493'}
+
+  7%|▋         | 5/68 [00:14<02:40,  2.55s/it][A
+  9%|▉         | 6/68 [00:16<02:28,  2.40s/it][A
+                                              [A{'loss': '0.05071', 'grad_norm': '1.742', 'learning_rate': '7.143e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 25966, 'num_attended_tokens_seen': '1.874e+05', 'entropy': '0.005122', 'mean_token_accuracy': '0.9906', 'epoch': '0.1791'}
+
+  9%|▉         | 6/68 [00:16<02:28,  2.40s/it][A
+ 10%|█         | 7/68 [00:18<02:19,  2.29s/it][A
+                                              [A{'loss': '0.01654', 'grad_norm': '0.5625', 'learning_rate': '8.571e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 31593, 'num_attended_tokens_seen': '2.199e+05', 'entropy': '0.005642', 'mean_token_accuracy': '0.9973', 'epoch': '0.209'}
+
+ 10%|█         | 7/68 [00:18<02:19,  2.29s/it][A
+ 12%|█▏        | 8/68 [00:20<02:12,  2.21s/it][A
+                                              [A{'loss': '0.0194', 'grad_norm': '0.7578', 'learning_rate': '0.0001', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 36118, 'num_attended_tokens_seen': '2.522e+05', 'entropy': '0.00401', 'mean_token_accuracy': '0.9954', 'epoch': '0.2388'}
+
+ 12%|█▏        | 8/68 [00:20<02:12,  2.21s/it][A
+ 13%|█▎        | 9/68 [00:22<02:08,  2.17s/it][A
+                                              [A{'loss': '0.01526', 'grad_norm': '0.9922', 'learning_rate': '9.993e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 38450, 'num_attended_tokens_seen': '2.842e+05', 'entropy': '0.005184', 'mean_token_accuracy': '0.9957', 'epoch': '0.2687'}
+
+ 13%|█▎        | 9/68 [00:22<02:08,  2.17s/it][A
+ 15%|█▍        | 10/68 [00:24<02:04,  2.15s/it][A
+                                               [A{'loss': '0.002705', 'grad_norm': '0.127', 'learning_rate': '9.973e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 42311, 'num_attended_tokens_seen': '3.17e+05', 'entropy': '0.002631', 'mean_token_accuracy': '0.9984', 'epoch': '0.2985'}
+
+ 15%|█▍        | 10/68 [00:24<02:04,  2.15s/it][A[INFO|trainer.py:2957] 2026-12-03 10:44:47,412 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-03 10:44:47,412 >>   Num examples = 7
+[INFO|trainer.py:2962] 2026-12-03 10:44:47,412 >>   Batch size = 1
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+                                               [A
+                                     [A{'eval_loss': '0.006824', 'eval_model_preparation_time': '0.0151', 'eval_runtime': '1.309', 'eval_samples_per_second': '5.346', 'eval_steps_per_second': '5.346', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 42311, 'eval_num_attended_tokens_seen': '3.17e+05', 'eval_entropy': '0.002249', 'eval_mean_token_accuracy': '0.9983', 'epoch': '0.2985'}
+
+ 15%|█▍        | 10/68 [00:26<02:04,  2.15s/it][A
+100%|██████████| 7/7 [00:00<00:00,  7.75it/s][A
+                                             [A
+ 16%|█▌        | 11/68 [00:28<02:24,  2.54s/it][A
+                                               [A{'loss': '0.006046', 'grad_norm': '0.1787', 'learning_rate': '9.94e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 45003, 'num_attended_tokens_seen': '3.497e+05', 'entropy': '0.003632', 'mean_token_accuracy': '0.997', 'epoch': '0.3284'}
+
+ 16%|█▌        | 11/68 [00:28<02:24,  2.54s/it][A
+ 18%|█▊        | 12/68 [00:30<02:14,  2.39s/it][A
+                                               [A{'loss': '0.006887', 'grad_norm': '0.1016', 'learning_rate': '9.894e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 50628, 'num_attended_tokens_seen': '3.822e+05', 'entropy': '0.00155', 'mean_token_accuracy': '0.9986', 'epoch': '0.3582'}
+
+ 18%|█▊        | 12/68 [00:30<02:14,  2.39s/it][A
+ 19%|█▉        | 13/68 [00:32<02:11,  2.39s/it][A
+                                               [A{'loss': '0.004039', 'grad_norm': '0.08984', 'learning_rate': '9.835e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 54833, 'num_attended_tokens_seen': '4.138e+05', 'entropy': '0.002267', 'mean_token_accuracy': '0.9988', 'epoch': '0.3881'}
+
+ 19%|█▉        | 13/68 [00:32<02:11,  2.39s/it][A
+ 21%|██        | 14/68 [00:34<02:03,  2.28s/it][A
+                                               [A{'loss': '0.004057', 'grad_norm': '0.1143', 'learning_rate': '9.763e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 60550, 'num_attended_tokens_seen': '4.457e+05', 'entropy': '0.0017', 'mean_token_accuracy': '0.9986', 'epoch': '0.4179'}
+
+ 21%|██        | 14/68 [00:34<02:03,  2.28s/it][A
+ 22%|██▏       | 15/68 [00:36<01:56,  2.20s/it][A
+                                               [A{'loss': '0.006093', 'grad_norm': '0.2432', 'learning_rate': '9.679e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 65097, 'num_attended_tokens_seen': '4.778e+05', 'entropy': '0.004109', 'mean_token_accuracy': '0.9971', 'epoch': '0.4478'}
+
+ 22%|██▏       | 15/68 [00:36<01:56,  2.20s/it][A
+ 24%|██▎       | 16/68 [00:38<01:51,  2.14s/it][A
+                                               [A{'loss': '0.007624', 'grad_norm': '0.07031', 'learning_rate': '9.582e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 69513, 'num_attended_tokens_seen': '5.094e+05', 'entropy': '0.003982', 'mean_token_accuracy': '0.9986', 'epoch': '0.4776'}
+
+ 24%|██▎       | 16/68 [00:38<01:51,  2.14s/it][A
+ 25%|██▌       | 17/68 [00:40<01:48,  2.13s/it][A
+                                               [A{'loss': '0.002107', 'grad_norm': '0.04834', 'learning_rate': '9.472e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 73720, 'num_attended_tokens_seen': '5.416e+05', 'entropy': '0.003031', 'mean_token_accuracy': '0.9995', 'epoch': '0.5075'}
+
+ 25%|██▌       | 17/68 [00:40<01:48,  2.13s/it][A
+ 26%|██▋       | 18/68 [00:42<01:45,  2.11s/it][A
+                                               [A{'loss': '0.002672', 'grad_norm': '0.06128', 'learning_rate': '9.351e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 77135, 'num_attended_tokens_seen': '5.738e+05', 'entropy': '0.004279', 'mean_token_accuracy': '0.9994', 'epoch': '0.5373'}
+
+ 26%|██▋       | 18/68 [00:42<01:45,  2.11s/it][A
+ 28%|██▊       | 19/68 [00:45<01:42,  2.10s/it][A
+                                               [A{'loss': '0.003284', 'grad_norm': '0.06641', 'learning_rate': '9.219e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 81930, 'num_attended_tokens_seen': '6.06e+05', 'entropy': '0.00274', 'mean_token_accuracy': '0.9994', 'epoch': '0.5672'}
+
+ 28%|██▊       | 19/68 [00:45<01:42,  2.10s/it][A
+ 29%|██▉       | 20/68 [00:47<01:40,  2.10s/it][A
+                                               [A{'loss': '0.01121', 'grad_norm': '0.1729', 'learning_rate': '9.075e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 84592, 'num_attended_tokens_seen': '6.386e+05', 'entropy': '0.006121', 'mean_token_accuracy': '0.9966', 'epoch': '0.597'}
+
+ 29%|██▉       | 20/68 [00:47<01:40,  2.10s/it][A[INFO|trainer.py:2957] 2026-12-03 10:45:09,670 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-03 10:45:09,670 >>   Num examples = 7
+[INFO|trainer.py:2962] 2026-12-03 10:45:09,670 >>   Batch size = 1
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+                                               [A
+                                     [A{'eval_loss': '0.005865', 'eval_model_preparation_time': '0.0151', 'eval_runtime': '1.153', 'eval_samples_per_second': '6.07', 'eval_steps_per_second': '6.07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 84592, 'eval_num_attended_tokens_seen': '6.386e+05', 'eval_entropy': '0.003513', 'eval_mean_token_accuracy': '0.9983', 'epoch': '0.597'}
+
+ 29%|██▉       | 20/68 [00:48<01:40,  2.10s/it][A
+100%|██████████| 7/7 [00:00<00:00,  7.68it/s][A
+                                             [A
+ 31%|███       | 21/68 [00:50<01:59,  2.53s/it][A
+                                               [A{'loss': '0.005832', 'grad_norm': '0.1309', 'learning_rate': '8.921e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 89124, 'num_attended_tokens_seen': '6.71e+05', 'entropy': '0.003435', 'mean_token_accuracy': '0.9987', 'epoch': '0.6269'}
+
+ 31%|███       | 21/68 [00:50<01:59,  2.53s/it][A
+ 32%|███▏      | 22/68 [00:52<01:50,  2.40s/it][A
+                                               [A{'loss': '0.00135', 'grad_norm': '0.06787', 'learning_rate': '8.756e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 93691, 'num_attended_tokens_seen': '7.037e+05', 'entropy': '0.002426', 'mean_token_accuracy': '0.9996', 'epoch': '0.6567'}
+
+ 32%|███▏      | 22/68 [00:52<01:50,  2.40s/it][A
+ 34%|███▍      | 23/68 [00:54<01:42,  2.28s/it][A
+                                               [A{'loss': '0.003283', 'grad_norm': '0.09424', 'learning_rate': '8.581e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 98340, 'num_attended_tokens_seen': '7.353e+05', 'entropy': '0.002911', 'mean_token_accuracy': '0.9989', 'epoch': '0.6866'}
+
+ 34%|███▍      | 23/68 [00:54<01:42,  2.28s/it][A
+ 35%|███▌      | 24/68 [00:56<01:37,  2.21s/it][A
+                                               [A{'loss': '0.001597', 'grad_norm': '0.03882', 'learning_rate': '8.396e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 102930, 'num_attended_tokens_seen': '7.678e+05', 'entropy': '0.002489', 'mean_token_accuracy': '0.9993', 'epoch': '0.7164'}
+
+ 35%|███▌      | 24/68 [00:56<01:37,  2.21s/it][A
+ 37%|███▋      | 25/68 [00:58<01:33,  2.17s/it][A
+                                               [A{'loss': '0.001544', 'grad_norm': '0.05225', 'learning_rate': '8.203e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 105419, 'num_attended_tokens_seen': '8.003e+05', 'entropy': '0.003466', 'mean_token_accuracy': '0.9996', 'epoch': '0.7463'}
+
+ 37%|███▋      | 25/68 [00:58<01:33,  2.17s/it][A
+ 38%|███▊      | 26/68 [01:00<01:29,  2.13s/it][A
+                                               [A{'loss': '0.001031', 'grad_norm': '0.05127', 'learning_rate': '8.001e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 110941, 'num_attended_tokens_seen': '8.323e+05', 'entropy': '0.001387', 'mean_token_accuracy': '0.9996', 'epoch': '0.7761'}
+
+ 38%|███▊      | 26/68 [01:00<01:29,  2.13s/it][A
+ 40%|███▉      | 27/68 [01:02<01:26,  2.12s/it][A
+                                               [A{'loss': '0.004325', 'grad_norm': '0.0625', 'learning_rate': '7.791e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 113682, 'num_attended_tokens_seen': '8.649e+05', 'entropy': '0.004072', 'mean_token_accuracy': '0.9982', 'epoch': '0.806'}
+
+ 40%|███▉      | 27/68 [01:03<01:26,  2.12s/it][A
+ 41%|████      | 28/68 [01:05<01:24,  2.12s/it][A
+                                               [A{'loss': '0.003641', 'grad_norm': '0.06348', 'learning_rate': '7.574e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 116122, 'num_attended_tokens_seen': '8.977e+05', 'entropy': '0.002847', 'mean_token_accuracy': '0.9988', 'epoch': '0.8358'}
+
+ 41%|████      | 28/68 [01:05<01:24,  2.12s/it][A
+ 43%|████▎     | 29/68 [01:07<01:25,  2.19s/it][A
+                                               [A{'loss': '0.000636', 'grad_norm': '0.01489', 'learning_rate': '7.35e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 119615, 'num_attended_tokens_seen': '9.302e+05', 'entropy': '0.001627', 'mean_token_accuracy': '0.9997', 'epoch': '0.8657'}
+
+ 43%|████▎     | 29/68 [01:07<01:25,  2.19s/it][A
+ 44%|████▍     | 30/68 [01:09<01:21,  2.16s/it][A
+                                               [A{'loss': '0.0005338', 'grad_norm': '0.01917', 'learning_rate': '7.12e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 123515, 'num_attended_tokens_seen': '9.627e+05', 'entropy': '0.001673', 'mean_token_accuracy': '1', 'epoch': '0.8955'}
+
+ 44%|████▍     | 30/68 [01:09<01:21,  2.16s/it][A[INFO|trainer.py:2957] 2026-12-03 10:45:32,097 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-03 10:45:32,097 >>   Num examples = 7
+[INFO|trainer.py:2962] 2026-12-03 10:45:32,097 >>   Batch size = 1
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+                                               [A
+                                     [A{'eval_loss': '0.00184', 'eval_model_preparation_time': '0.0151', 'eval_runtime': '1.144', 'eval_samples_per_second': '6.118', 'eval_steps_per_second': '6.118', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 123515, 'eval_num_attended_tokens_seen': '9.627e+05', 'eval_entropy': '0.00187', 'eval_mean_token_accuracy': '0.9994', 'epoch': '0.8955'}
+
+ 44%|████▍     | 30/68 [01:10<01:21,  2.16s/it][A
+100%|██████████| 7/7 [00:00<00:00,  7.74it/s][A
+                                             [A
+ 46%|████▌     | 31/68 [01:12<01:31,  2.47s/it][A
+                                               [A{'loss': '0.0001806', 'grad_norm': '0.01068', 'learning_rate': '6.884e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 129015, 'num_attended_tokens_seen': '9.951e+05', 'entropy': '0.0008805', 'mean_token_accuracy': '1', 'epoch': '0.9254'}
+
+ 46%|████▌     | 31/68 [01:12<01:31,  2.47s/it][A
+ 47%|████▋     | 32/68 [01:14<01:24,  2.34s/it][A
+                                               [A{'loss': '0.0001611', 'grad_norm': '0.004791', 'learning_rate': '6.643e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 134300, 'num_attended_tokens_seen': '1.028e+06', 'entropy': '0.00104', 'mean_token_accuracy': '1', 'epoch': '0.9552'}
+
+ 47%|████▋     | 32/68 [01:14<01:24,  2.34s/it][A
+ 49%|████▊     | 33/68 [01:16<01:18,  2.25s/it][A
+                                               [A{'loss': '0.0009077', 'grad_norm': '0.02917', 'learning_rate': '6.397e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 138828, 'num_attended_tokens_seen': '1.06e+06', 'entropy': '0.0016', 'mean_token_accuracy': '0.9998', 'epoch': '0.9851'}
+
+ 49%|████▊     | 33/68 [01:16<01:18,  2.25s/it][A
+ 50%|█████     | 34/68 [01:17<01:04,  1.89s/it][A
+                                               [A{'loss': '0.002271', 'grad_norm': '0.06396', 'learning_rate': '6.148e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 141080, 'num_attended_tokens_seen': '1.072e+06', 'entropy': '0.001257', 'mean_token_accuracy': '0.9996', 'epoch': '1'}
+
+ 50%|█████     | 34/68 [01:17<01:04,  1.89s/it][A[INFO|tokenization_utils_base.py:3417] 2026-12-03 10:45:40,472 >> chat template saved in /outputs/runs/sft-qwen3-4b-web-extraction-lora-c51a7d2d/checkpoint-34/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-03 10:45:40,473 >> tokenizer config file saved in /outputs/runs/sft-qwen3-4b-web-extraction-lora-c51a7d2d/checkpoint-34/tokenizer_config.json
+[INFO|configuration_utils.py:1037] 2026-12-03 10:45:40,935 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 10:45:40,937 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/03/2026 10:45:41 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /outputs/runs/sft-qwen3-4b-web-extraction-lora-c51a7d2d/checkpoint-34
+
+ 51%|█████▏    | 35/68 [01:21<01:22,  2.50s/it][A
+                                               [A{'loss': '0.000783', 'grad_norm': '0.01855', 'learning_rate': '5.896e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 143862, 'num_attended_tokens_seen': '1.104e+06', 'entropy': '0.001429', 'mean_token_accuracy': '0.9996', 'epoch': '1.03'}
+
+ 51%|█████▏    | 35/68 [01:21<01:22,  2.50s/it][A
+ 53%|█████▎    | 36/68 [01:23<01:15,  2.37s/it][A
+                                               [A{'loss': '0.001043', 'grad_norm': '0.06445', 'learning_rate': '5.642e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 148590, 'num_attended_tokens_seen': '1.137e+06', 'entropy': '0.001245', 'mean_token_accuracy': '0.9996', 'epoch': '1.06'}
+
+ 53%|█████▎    | 36/68 [01:23<01:15,  2.37s/it][A
+ 54%|█████▍    | 37/68 [01:26<01:14,  2.39s/it][A
+                                               [A{'loss': '0.0005742', 'grad_norm': '0.01465', 'learning_rate': '5.386e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 153231, 'num_attended_tokens_seen': '1.169e+06', 'entropy': '0.001291', 'mean_token_accuracy': '0.9998', 'epoch': '1.09'}
+
+ 54%|█████▍    | 37/68 [01:26<01:14,  2.39s/it][A
+ 56%|█████▌    | 38/68 [01:28<01:08,  2.29s/it][A
+                                               [A{'loss': '0.0004158', 'grad_norm': '0.01367', 'learning_rate': '5.129e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 157821, 'num_attended_tokens_seen': '1.202e+06', 'entropy': '0.001423', 'mean_token_accuracy': '1', 'epoch': '1.119'}
+
+ 56%|█████▌    | 38/68 [01:28<01:08,  2.29s/it][A
+ 57%|█████▋    | 39/68 [01:30<01:04,  2.22s/it][A
+                                               [A{'loss': '0.001782', 'grad_norm': '0.05273', 'learning_rate': '4.871e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 162680, 'num_attended_tokens_seen': '1.234e+06', 'entropy': '0.001766', 'mean_token_accuracy': '0.9992', 'epoch': '1.149'}
+
+ 57%|█████▋    | 39/68 [01:30<01:04,  2.22s/it][A
+ 59%|█████▉    | 40/68 [01:32<01:00,  2.17s/it][A
+                                               [A{'loss': '0.0004753', 'grad_norm': '0.0166', 'learning_rate': '4.614e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 167314, 'num_attended_tokens_seen': '1.266e+06', 'entropy': '0.001377', 'mean_token_accuracy': '1', 'epoch': '1.179'}
+
+ 59%|█████▉    | 40/68 [01:32<01:00,  2.17s/it][A[INFO|trainer.py:2957] 2026-12-03 10:45:55,033 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-03 10:45:55,033 >>   Num examples = 7
+[INFO|trainer.py:2962] 2026-12-03 10:45:55,033 >>   Batch size = 1
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+                                     [A
+                                               [A{'eval_loss': '0.001488', 'eval_model_preparation_time': '0.0151', 'eval_runtime': '1.146', 'eval_samples_per_second': '6.11', 'eval_steps_per_second': '6.11', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 167314, 'eval_num_attended_tokens_seen': '1.266e+06', 'eval_entropy': '0.001288', 'eval_mean_token_accuracy': '0.9993', 'epoch': '1.179'}
+
+100%|██████████| 7/7 [00:00<00:00,  7.71it/s][A
+ 59%|█████▉    | 40/68 [01:33<01:00,  2.17s/it][A
+                                             [A
+ 60%|██████    | 41/68 [01:35<01:07,  2.48s/it][A
+                                               [A{'loss': '6.994e-05', 'grad_norm': '0.00209', 'learning_rate': '4.358e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 172115, 'num_attended_tokens_seen': '1.298e+06', 'entropy': '0.0005364', 'mean_token_accuracy': '1', 'epoch': '1.209'}
+
+ 60%|██████    | 41/68 [01:35<01:07,  2.48s/it][A
+ 62%|██████▏   | 42/68 [01:37<01:00,  2.34s/it][A
+                                               [A{'loss': '0.001567', 'grad_norm': '0.04932', 'learning_rate': '4.104e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 178266, 'num_attended_tokens_seen': '1.331e+06', 'entropy': '0.0007447', 'mean_token_accuracy': '0.9997', 'epoch': '1.239'}
+
+ 62%|██████▏   | 42/68 [01:37<01:00,  2.34s/it][A
+ 63%|██████▎   | 43/68 [01:39<00:56,  2.27s/it][A
+                                               [A{'loss': '0.001082', 'grad_norm': '0.02307', 'learning_rate': '3.852e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 181213, 'num_attended_tokens_seen': '1.363e+06', 'entropy': '0.002263', 'mean_token_accuracy': '0.9997', 'epoch': '1.269'}
+
+ 63%|██████▎   | 43/68 [01:39<00:56,  2.27s/it][A
+ 65%|██████▍   | 44/68 [01:41<00:52,  2.20s/it][A
+                                               [A{'loss': '0.0001778', 'grad_norm': '0.007812', 'learning_rate': '3.603e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 186833, 'num_attended_tokens_seen': '1.395e+06', 'entropy': '0.0008025', 'mean_token_accuracy': '1', 'epoch': '1.299'}
+
+ 65%|██████▍   | 44/68 [01:41<00:52,  2.20s/it][A
+ 66%|██████▌   | 45/68 [01:44<00:51,  2.24s/it][A
+                                               [A{'loss': '0.0003119', 'grad_norm': '0.0152', 'learning_rate': '3.357e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 192306, 'num_attended_tokens_seen': '1.427e+06', 'entropy': '0.0008896', 'mean_token_accuracy': '1', 'epoch': '1.328'}
+
+ 66%|██████▌   | 45/68 [01:44<00:51,  2.24s/it][A
+ 68%|██████▊   | 46/68 [01:46<00:48,  2.19s/it][A
+                                               [A{'loss': '0.0004367', 'grad_norm': '0.04492', 'learning_rate': '3.116e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 196679, 'num_attended_tokens_seen': '1.46e+06', 'entropy': '0.0008721', 'mean_token_accuracy': '0.9998', 'epoch': '1.358'}
+
+ 68%|██████▊   | 46/68 [01:46<00:48,  2.19s/it][A
+ 69%|██████▉   | 47/68 [01:48<00:45,  2.14s/it][A
+                                               [A{'loss': '0.002276', 'grad_norm': '0.03613', 'learning_rate': '2.88e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 201422, 'num_attended_tokens_seen': '1.492e+06', 'entropy': '0.0009061', 'mean_token_accuracy': '0.9994', 'epoch': '1.388'}
+
+ 69%|██████▉   | 47/68 [01:48<00:45,  2.14s/it][A
+ 71%|███████   | 48/68 [01:50<00:42,  2.12s/it][A
+                                               [A{'loss': '0.0006281', 'grad_norm': '0.01941', 'learning_rate': '2.65e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 206131, 'num_attended_tokens_seen': '1.525e+06', 'entropy': '0.0006482', 'mean_token_accuracy': '0.9998', 'epoch': '1.418'}
+
+ 71%|███████   | 48/68 [01:50<00:42,  2.12s/it][A
+ 72%|███████▏  | 49/68 [01:52<00:38,  2.03s/it][A
+                                               [A{'loss': '0.0005163', 'grad_norm': '0.01508', 'learning_rate': '2.426e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 210906, 'num_attended_tokens_seen': '1.553e+06', 'entropy': '0.0008451', 'mean_token_accuracy': '0.9998', 'epoch': '1.448'}
+
+ 72%|███████▏  | 49/68 [01:52<00:38,  2.03s/it][A
+ 74%|███████▎  | 50/68 [01:54<00:36,  2.03s/it][A
+                                               [A{'loss': '0.0002884', 'grad_norm': '0.01111', 'learning_rate': '2.209e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 216410, 'num_attended_tokens_seen': '1.585e+06', 'entropy': '0.0005221', 'mean_token_accuracy': '0.9998', 'epoch': '1.478'}
+
+ 74%|███████▎  | 50/68 [01:54<00:36,  2.03s/it][A[INFO|trainer.py:2957] 2026-12-03 10:46:16,740 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-03 10:46:16,740 >>   Num examples = 7
+[INFO|trainer.py:2962] 2026-12-03 10:46:16,740 >>   Batch size = 1
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+                                     [A
+                                               [A{'eval_loss': '0.001348', 'eval_model_preparation_time': '0.0151', 'eval_runtime': '1.159', 'eval_samples_per_second': '6.037', 'eval_steps_per_second': '6.037', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 216410, 'eval_num_attended_tokens_seen': '1.585e+06', 'eval_entropy': '0.001186', 'eval_mean_token_accuracy': '0.9994', 'epoch': '1.478'}
+
+100%|██████████| 7/7 [00:00<00:00,  7.68it/s][A
+ 74%|███████▎  | 50/68 [01:55<00:36,  2.03s/it][A
+                                             [A
+ 75%|███████▌  | 51/68 [01:57<00:40,  2.40s/it][A
+                                               [A{'loss': '0.001556', 'grad_norm': '0.03931', 'learning_rate': '1.999e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 219039, 'num_attended_tokens_seen': '1.618e+06', 'entropy': '0.001663', 'mean_token_accuracy': '0.9996', 'epoch': '1.507'}
+
+ 75%|███████▌  | 51/68 [01:57<00:40,  2.40s/it][A
+ 76%|███████▋  | 52/68 [01:59<00:37,  2.32s/it][A
+                                               [A{'loss': '9.944e-05', 'grad_norm': '0.002991', 'learning_rate': '1.797e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 221502, 'num_attended_tokens_seen': '1.65e+06', 'entropy': '0.0007421', 'mean_token_accuracy': '1', 'epoch': '1.537'}
+
+ 76%|███████▋  | 52/68 [01:59<00:37,  2.32s/it][A
+ 78%|███████▊  | 53/68 [02:01<00:35,  2.34s/it][A
+                                               [A{'loss': '0.002123', 'grad_norm': '0.03271', 'learning_rate': '1.604e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 223942, 'num_attended_tokens_seen': '1.682e+06', 'entropy': '0.001687', 'mean_token_accuracy': '0.9992', 'epoch': '1.567'}
+
+ 78%|███████▊  | 53/68 [02:01<00:35,  2.34s/it][A
+ 79%|███████▉  | 54/68 [02:04<00:31,  2.25s/it][A
+                                               [A{'loss': '0.0004663', 'grad_norm': '0.01361', 'learning_rate': '1.419e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 228153, 'num_attended_tokens_seen': '1.714e+06', 'entropy': '0.0008299', 'mean_token_accuracy': '0.9998', 'epoch': '1.597'}
+
+ 79%|███████▉  | 54/68 [02:04<00:31,  2.25s/it][A
+ 81%|████████  | 55/68 [02:06<00:28,  2.18s/it][A
+                                               [A{'loss': '3.874e-05', 'grad_norm': '0.00145', 'learning_rate': '1.244e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 233671, 'num_attended_tokens_seen': '1.747e+06', 'entropy': '0.0003401', 'mean_token_accuracy': '1', 'epoch': '1.627'}
+
+ 81%|████████  | 55/68 [02:06<00:28,  2.18s/it][A
+ 82%|████████▏ | 56/68 [02:08<00:25,  2.13s/it][A
+                                               [A{'loss': '0.0007951', 'grad_norm': '0.02649', 'learning_rate': '1.079e-05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 238171, 'num_attended_tokens_seen': '1.778e+06', 'entropy': '0.001314', 'mean_token_accuracy': '0.9998', 'epoch': '1.657'}
+
+ 82%|████████▏ | 56/68 [02:08<00:25,  2.13s/it][A
+ 84%|████████▍ | 57/68 [02:10<00:23,  2.11s/it][A
+                                               [A{'loss': '8.746e-05', 'grad_norm': '0.002914', 'learning_rate': '9.249e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 241531, 'num_attended_tokens_seen': '1.811e+06', 'entropy': '0.0006494', 'mean_token_accuracy': '1', 'epoch': '1.687'}
+
+ 84%|████████▍ | 57/68 [02:10<00:23,  2.11s/it][A
+ 85%|████████▌ | 58/68 [02:12<00:20,  2.08s/it][A
+                                               [A{'loss': '0.0001082', 'grad_norm': '0.002686', 'learning_rate': '7.811e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 246854, 'num_attended_tokens_seen': '1.843e+06', 'entropy': '0.0006697', 'mean_token_accuracy': '1', 'epoch': '1.716'}
+
+ 85%|████████▌ | 58/68 [02:12<00:20,  2.08s/it][A
+ 87%|████████▋ | 59/68 [02:14<00:18,  2.07s/it][A
+                                               [A{'loss': '0.0001991', 'grad_norm': '0.009155', 'learning_rate': '6.486e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 251239, 'num_attended_tokens_seen': '1.875e+06', 'entropy': '0.0008672', 'mean_token_accuracy': '1', 'epoch': '1.746'}
+
+ 87%|████████▋ | 59/68 [02:14<00:18,  2.07s/it][A
+ 88%|████████▊ | 60/68 [02:16<00:16,  2.08s/it][A
+                                               [A{'loss': '0.003038', 'grad_norm': '0.03516', 'learning_rate': '5.276e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 254466, 'num_attended_tokens_seen': '1.907e+06', 'entropy': '0.0009146', 'mean_token_accuracy': '0.9994', 'epoch': '1.776'}
+
+ 88%|████████▊ | 60/68 [02:16<00:16,  2.08s/it][A[INFO|trainer.py:2957] 2026-12-03 10:46:38,834 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-03 10:46:38,834 >>   Num examples = 7
+[INFO|trainer.py:2962] 2026-12-03 10:46:38,834 >>   Batch size = 1
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+                                     [A
+                                               [A{'eval_loss': '0.001329', 'eval_model_preparation_time': '0.0151', 'eval_runtime': '1.146', 'eval_samples_per_second': '6.108', 'eval_steps_per_second': '6.108', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 254466, 'eval_num_attended_tokens_seen': '1.907e+06', 'eval_entropy': '0.001187', 'eval_mean_token_accuracy': '0.9994', 'epoch': '1.776'}
+
+100%|██████████| 7/7 [00:00<00:00,  7.71it/s][A
+ 88%|████████▊ | 60/68 [02:17<00:16,  2.08s/it][A
+                                             [A
+ 90%|████████▉ | 61/68 [02:19<00:17,  2.47s/it][A
+                                               [A{'loss': '0.0003942', 'grad_norm': '0.01904', 'learning_rate': '4.184e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 257512, 'num_attended_tokens_seen': '1.932e+06', 'entropy': '0.000968', 'mean_token_accuracy': '1', 'epoch': '1.806'}
+
+ 90%|████████▉ | 61/68 [02:19<00:17,  2.47s/it][A
+ 91%|█████████ | 62/68 [02:21<00:14,  2.35s/it][A
+                                               [A{'loss': '0.0002535', 'grad_norm': '0.01562', 'learning_rate': '3.214e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 261123, 'num_attended_tokens_seen': '1.965e+06', 'entropy': '0.0009268', 'mean_token_accuracy': '1', 'epoch': '1.836'}
+
+ 91%|█████████ | 62/68 [02:21<00:14,  2.35s/it][A
+ 93%|█████████▎| 63/68 [02:23<00:11,  2.28s/it][A
+                                               [A{'loss': '0.0001459', 'grad_norm': '0.008118', 'learning_rate': '2.368e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 264851, 'num_attended_tokens_seen': '1.998e+06', 'entropy': '0.0007822', 'mean_token_accuracy': '1', 'epoch': '1.866'}
+
+ 93%|█████████▎| 63/68 [02:23<00:11,  2.28s/it][A
+ 94%|█████████▍| 64/68 [02:25<00:08,  2.22s/it][A
+                                               [A{'loss': '0.0002377', 'grad_norm': '0.01532', 'learning_rate': '1.649e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 267132, 'num_attended_tokens_seen': '2.03e+06', 'entropy': '0.001222', 'mean_token_accuracy': '1', 'epoch': '1.896'}
+
+ 94%|█████████▍| 64/68 [02:25<00:08,  2.22s/it][A
+ 96%|█████████▌| 65/68 [02:27<00:06,  2.17s/it][A
+                                               [A{'loss': '0.000481', 'grad_norm': '0.01611', 'learning_rate': '1.057e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 270711, 'num_attended_tokens_seen': '2.062e+06', 'entropy': '0.001191', 'mean_token_accuracy': '1', 'epoch': '1.925'}
+
+ 96%|█████████▌| 65/68 [02:27<00:06,  2.17s/it][A
+ 97%|█████████▋| 66/68 [02:30<00:04,  2.14s/it][A
+                                               [A{'loss': '9.356e-05', 'grad_norm': '0.002838', 'learning_rate': '5.956e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 274392, 'num_attended_tokens_seen': '2.094e+06', 'entropy': '0.0006081', 'mean_token_accuracy': '1', 'epoch': '1.955'}
+
+ 97%|█████████▋| 66/68 [02:30<00:04,  2.14s/it][A
+ 99%|█████████▊| 67/68 [02:32<00:02,  2.11s/it][A
+                                               [A{'loss': '0.000319', 'grad_norm': '0.009644', 'learning_rate': '2.65e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 279893, 'num_attended_tokens_seen': '2.127e+06', 'entropy': '0.001081', 'mean_token_accuracy': '1', 'epoch': '1.985'}
+
+ 99%|█████████▊| 67/68 [02:32<00:02,  2.11s/it][A
+100%|██████████| 68/68 [02:33<00:00,  1.81s/it][A
+                                               [A{'loss': '0.0005534', 'grad_norm': '0.03052', 'learning_rate': '6.63e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 282160, 'num_attended_tokens_seen': '2.143e+06', 'entropy': '0.0007112', 'mean_token_accuracy': '0.9996', 'epoch': '2'}
+
+100%|██████████| 68/68 [02:33<00:00,  1.81s/it][A[INFO|trainer.py:2957] 2026-12-03 10:46:55,747 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-03 10:46:55,747 >>   Num examples = 7
+[INFO|trainer.py:2962] 2026-12-03 10:46:55,747 >>   Batch size = 1
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+                                               [A
+                                     [A{'eval_loss': '0.001312', 'eval_model_preparation_time': '0.0151', 'eval_runtime': '1.14', 'eval_samples_per_second': '6.141', 'eval_steps_per_second': '6.141', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 282160, 'eval_num_attended_tokens_seen': '2.143e+06', 'eval_entropy': '0.001172', 'eval_mean_token_accuracy': '0.9994', 'epoch': '2'}
+
+100%|██████████| 68/68 [02:34<00:00,  1.81s/it][A
+100%|██████████| 7/7 [00:00<00:00,  7.74it/s][A
+                                             [A[INFO|tokenization_utils_base.py:3417] 2026-12-03 10:46:57,034 >> chat template saved in /outputs/runs/sft-qwen3-4b-web-extraction-lora-c51a7d2d/checkpoint-68/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-03 10:46:57,035 >> tokenizer config file saved in /outputs/runs/sft-qwen3-4b-web-extraction-lora-c51a7d2d/checkpoint-68/tokenizer_config.json
+[INFO|configuration_utils.py:1037] 2026-12-03 10:46:57,509 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-03 10:46:57,511 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/03/2026 10:46:57 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /outputs/runs/sft-qwen3-4b-web-extraction-lora-c51a7d2d/checkpoint-68
+[INFO|trainer.py:2003] 2026-12-03 10:46:58,622 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                               [A{'train_runtime': '156.1', 'train_samples_per_second': '1.717', 'train_steps_per_second': '0.436', 'train_loss': '0.01491', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 282160, 'epoch': '2'}
+
+100%|██████████| 68/68 [02:36<00:00,  1.81s/it][A100%|██████████| 68/68 [02:36<00:00,  2.30s/it]
+12/03/2026 10:46:58 - INFO - halo.entrypoints.script - SFT training completed successfully!
+total 2
+drwxr-xr-x 5 root root    0 Dec  3 10:46 .
+drwxr-xr-x 3 root root    0 Dec  3 10:44 ..
+-rw-r--r-- 1 root root 1488 Dec  3 10:46 README.md
+drwxr-xr-x 2 root root    0 Dec  3 10:45 checkpoint-34
+drwxr-xr-x 2 root root    0 Dec  3 10:46 checkpoint-68
+drwxr-xr-x 2 root root    0 Dec  3 10:44 log

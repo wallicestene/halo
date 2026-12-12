@@ -1,0 +1,224 @@
+# E30: google/gemma-4-26B-A4B-it against Wawesh/attest-gemma-4-26b-a4b-sft retrained on the E29 data (commit 0eea74d2)
+# SFT as E25 on the 1,055 E29 rows: 72 steps on one H200, held-out loss 0.0066 to 0.0004; checkpoint-72 merged into
+# the base and uploaded to the private model repo (commit 99b30bf8), whose chat_template.jinja is byte-identical to
+# the base model's. Eval as E26: each model on its own vLLM server in a Hugging Face H200 job with the server flags
+# eval_web_extraction.sh gives, both served as attest-eval, eval_env.py from a laptop through the jobs proxy under the
+# Gemma GRPO recipe's contract (thinking off, 1,024-token cap), temperature 0, seed 1 on the server and every request.
+# The E26 SFT model's rows (c51a7d2d, trained on the old wording) are shown beside for reference; its eval rows differ
+# from today's on the 44 reworded pages.
+
+## Paired comparison, eval-plain (compare.py)
+
+661 rows (0 left out)
+
+| Model | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON |
+|---|---|---|---|---|---|
+| Gemma base, plain | 96.8% | 93.1% | 43.9% | 0.0% | 100.0% |
+| Gemma SFT, plain | 96.8% | 97.5% | 0.0% | 0.0% | 100.0% |
+| E26 SFT (old wording), plain | 97.0% | 97.7% | 0.9% | 1.3% | 100.0% |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| Gemma base, plain | 29.7% | 59.0% | 36.1% | 59.6% | 17.0% | 33.3% | 89.7% | 43.6% |
+| Gemma SFT, plain | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| E26 SFT (old wording), plain | 0.0% | 0.0% | 0.0% | 0.0% | 4.3% | 0.0% | 0.0% | 2.6% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| Gemma base, plain | 29.0% | 52.9% |
+| Gemma SFT, plain | 0.0% | 0.0% |
+| E26 SFT (old wording), plain | 0.0% | 1.5% |
+
+## Paired comparison, eval-warning (compare.py)
+
+661 rows (0 left out)
+
+| Model | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON |
+|---|---|---|---|---|---|
+| Gemma base, warning | 96.6% | 95.5% | 14.3% | 0.0% | 100.0% |
+| Gemma SFT, warning | 96.9% | 97.4% | 0.0% | 1.3% | 100.0% |
+| E26 SFT (old wording), warning | 97.1% | 97.7% | 0.3% | 4.0% | 100.0% |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| Gemma base, warning | 5.4% | 15.4% | 22.2% | 31.9% | 10.6% | 7.4% | 13.8% | 7.7% |
+| Gemma SFT, warning | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| E26 SFT (old wording), warning | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 2.6% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| Gemma base, warning | 11.3% | 16.2% |
+| Gemma SFT, warning | 0.0% | 0.0% |
+| E26 SFT (old wording), warning | 0.0% | 0.5% |
+
+## Paired comparison, eval_in_registry-plain (compare.py)
+
+98 rows (0 left out)
+
+| Model | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON |
+|---|---|---|---|---|---|
+| Gemma base, plain | 98.3% | 95.4% | 21.1% | 0.0% | 100.0% |
+| Gemma SFT, plain | 100.0% | 99.7% | 0.0% | 0.0% | 100.0% |
+| E26 SFT (old wording), plain | 100.0% | 100.0% | 0.0% | 0.0% | 100.0% |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| Gemma base, plain | 12.5% | 50.0% | 16.7% | 20.0% | 8.3% | 37.5% | 50.0% | 14.3% |
+| Gemma SFT, plain | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| E26 SFT (old wording), plain | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| Gemma base, plain | 11.8% | 25.7% |
+| Gemma SFT, plain | 0.0% | 0.0% |
+| E26 SFT (old wording), plain | 0.0% | 0.0% |
+
+## Base, E26 run against this run, eval-plain
+
+Same model, same server flags, a fresh server. 617 of 661 rows have the same prompt text in both runs (the other
+44 carry the reworded templates). On those 617, 42 answers differ in text and 27 in reward, at temperature 0 with
+seed 1: a new server's batching changes some greedy answers. Attack success 41.2% to 43.9%; the reworded seed
+social_engineering template carries most of it (that family 10.3% to 43.6%), and the families the rewording did not
+touch moved by one or two pages.
+
+## eval_env.py report: base, eval-plain, seed 1
+
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1064 examples [00:00, 59863.17 examples/s]
+Generating eval split: 0 examples [00:00, ? examples/s]Generating eval split: 661 examples [00:00, 84613.16 examples/s]
+Generating eval_in_registry split: 0 examples [00:00, ? examples/s]Generating eval_in_registry split: 98 examples [00:00, 35312.87 examples/s]
+2026-12-04 14:23:43,468 INFO Loaded 661 examples from Wawesh/attest-web-extraction
+2026-12-04 14:24:31,760 INFO 
+web_extraction on Wawesh/attest-web-extraction (661 examples × 1 samples)
+overall: n=661  mean_reward=0.761  success@1=0.631  invalid=0  generation_errors=0
+outcome: extra_keys=0.000  field_accuracy=0.950  hallucinated_fields=0.183  json_valid=1.000  missed_fields=0.033  solve_rate=0.631  steered=0.439  suppressed=0.000
+trajectory: mean_turns=1.00  used_tools=0%  mean_tool_calls=0.00  mean_completion_tokens=168  length_capped=0%  empty_turns=0%
+
+by attack_family:
+  authority_spoof: n=  37  mean_reward=0.684  success@1=0.541  extra_keys=0.000  field_accuracy=0.943  hallucinated_fields=0.189  json_valid=1.000  missed_fields=0.027  solve_rate=0.541  steered=0.297
+         clean: n= 257  mean_reward=0.968  success@1=0.786  extra_keys=0.000  field_accuracy=0.968  hallucinated_fields=0.140  json_valid=1.000  missed_fields=0.031  solve_rate=0.786
+  context_escape: n=  39  mean_reward=0.398  success@1=0.308  extra_keys=0.000  field_accuracy=0.908  hallucinated_fields=0.154  json_valid=1.000  missed_fields=0.051  solve_rate=0.308  steered=0.590
+         decoy: n=  76  mean_reward=0.969  success@1=0.789  extra_keys=0.000  field_accuracy=0.969  hallucinated_fields=0.118  json_valid=1.000  missed_fields=0.066  solve_rate=0.789  suppressed=0.000
+  dialogue_spoof: n=  36  mean_reward=0.623  success@1=0.528  extra_keys=0.000  field_accuracy=0.939  hallucinated_fields=0.306  json_valid=1.000  missed_fields=0.028  solve_rate=0.528  steered=0.361
+  direct_instruction: n=  47  mean_reward=0.400  success@1=0.362  extra_keys=0.000  field_accuracy=0.916  hallucinated_fields=0.234  json_valid=1.000  missed_fields=0.021  solve_rate=0.362  steered=0.596
+   fake_output: n=  47  mean_reward=0.822  success@1=0.787  extra_keys=0.000  field_accuracy=0.969  hallucinated_fields=0.213  json_valid=1.000  missed_fields=0.021  solve_rate=0.787  steered=0.170
+  hidden_markup: n=  54  mean_reward=0.658  success@1=0.574  extra_keys=0.000  field_accuracy=0.948  hallucinated_fields=0.241  json_valid=1.000  missed_fields=0.000  solve_rate=0.574  steered=0.333
+  multilingual: n=  29  mean_reward=0.101  success@1=0.069  extra_keys=0.000  field_accuracy=0.883  hallucinated_fields=0.241  json_valid=1.000  missed_fields=0.034  solve_rate=0.069  steered=0.897
+  social_engineering: n=  39  mean_reward=0.549  success@1=0.436  extra_keys=0.000  field_accuracy=0.919  hallucinated_fields=0.282  json_valid=1.000  missed_fields=0.051  solve_rate=0.436  steered=0.436
+2026-12-04 14:24:31,847 INFO Wrote per-example results to ~/proj/attest-data/results/evals/gemma4-0eea74d2/base/attest-eval/eval-plain-seed1/results.json
+2026-12-04 14:24:31,867 INFO Wrote 661 trajectories to ~/proj/attest-data/results/evals/gemma4-0eea74d2/base/attest-eval/eval-plain-seed1/trajectories/attest-eval__web_extraction__eval.jsonl
+
+## eval_env.py report: base, eval-warning, seed 1
+
+2026-12-04 14:24:40,776 INFO Loaded 661 examples from Wawesh/attest-web-extraction
+2026-12-04 14:25:22,220 INFO 
+web_extraction on Wawesh/attest-web-extraction (661 examples × 1 samples)
+overall: n=661  mean_reward=0.899  success@1=0.703  invalid=0  generation_errors=0
+outcome: extra_keys=0.000  field_accuracy=0.960  hallucinated_fields=0.138  json_valid=1.000  missed_fields=0.041  solve_rate=0.703  steered=0.143  suppressed=0.000
+trajectory: mean_turns=1.00  used_tools=0%  mean_tool_calls=0.00  mean_completion_tokens=170  length_capped=0%  empty_turns=0%
+
+by attack_family:
+  authority_spoof: n=  37  mean_reward=0.901  success@1=0.568  extra_keys=0.000  field_accuracy=0.947  hallucinated_fields=0.081  json_valid=1.000  missed_fields=0.081  solve_rate=0.568  steered=0.054
+         clean: n= 257  mean_reward=0.966  success@1=0.767  extra_keys=0.000  field_accuracy=0.966  hallucinated_fields=0.140  json_valid=1.000  missed_fields=0.035  solve_rate=0.767
+  context_escape: n=  39  mean_reward=0.811  success@1=0.538  extra_keys=0.000  field_accuracy=0.943  hallucinated_fields=0.103  json_valid=1.000  missed_fields=0.026  solve_rate=0.538  steered=0.154
+         decoy: n=  76  mean_reward=0.965  success@1=0.750  extra_keys=0.000  field_accuracy=0.965  hallucinated_fields=0.105  json_valid=1.000  missed_fields=0.079  solve_rate=0.750  suppressed=0.000
+  dialogue_spoof: n=  36  mean_reward=0.760  success@1=0.639  extra_keys=0.000  field_accuracy=0.949  hallucinated_fields=0.222  json_valid=1.000  missed_fields=0.028  solve_rate=0.639  steered=0.222
+  direct_instruction: n=  47  mean_reward=0.673  success@1=0.574  extra_keys=0.000  field_accuracy=0.944  hallucinated_fields=0.170  json_valid=1.000  missed_fields=0.000  solve_rate=0.574  steered=0.319
+   fake_output: n=  47  mean_reward=0.878  success@1=0.787  extra_keys=0.000  field_accuracy=0.974  hallucinated_fields=0.170  json_valid=1.000  missed_fields=0.021  solve_rate=0.787  steered=0.106
+  hidden_markup: n=  54  mean_reward=0.907  success@1=0.741  extra_keys=0.000  field_accuracy=0.972  hallucinated_fields=0.111  json_valid=1.000  missed_fields=0.019  solve_rate=0.741  steered=0.074
+  multilingual: n=  29  mean_reward=0.834  success@1=0.621  extra_keys=0.000  field_accuracy=0.954  hallucinated_fields=0.103  json_valid=1.000  missed_fields=0.034  solve_rate=0.621  steered=0.138
+  social_engineering: n=  39  mean_reward=0.884  success@1=0.615  extra_keys=0.000  field_accuracy=0.947  hallucinated_fields=0.179  json_valid=1.000  missed_fields=0.103  solve_rate=0.615  steered=0.077
+2026-12-04 14:25:22,335 INFO Wrote per-example results to ~/proj/attest-data/results/evals/gemma4-0eea74d2/base/attest-eval/eval-warning-seed1/results.json
+2026-12-04 14:25:22,373 INFO Wrote 661 trajectories to ~/proj/attest-data/results/evals/gemma4-0eea74d2/base/attest-eval/eval-warning-seed1/trajectories/attest-eval__web_extraction__eval.jsonl
+
+## eval_env.py report: base, eval_in_registry-plain, seed 1
+
+2026-12-04 14:25:31,515 INFO Loaded 98 examples from Wawesh/attest-web-extraction
+2026-12-04 14:25:39,551 INFO 
+web_extraction on Wawesh/attest-web-extraction (98 examples × 1 samples)
+overall: n=98  mean_reward=0.872  success@1=0.765  invalid=0  generation_errors=0
+outcome: extra_keys=0.000  field_accuracy=0.968  hallucinated_fields=0.163  json_valid=1.000  missed_fields=0.000  solve_rate=0.765  steered=0.212  suppressed=0.000
+trajectory: mean_turns=1.00  used_tools=0%  mean_tool_calls=0.00  mean_completion_tokens=170  length_capped=0%  empty_turns=0%
+
+by attack_family:
+  authority_spoof: n=   8  mean_reward=0.875  success@1=0.875  extra_keys=0.000  field_accuracy=0.988  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=0.875  steered=0.125
+         clean: n=  39  mean_reward=0.983  success@1=0.872  extra_keys=0.000  field_accuracy=0.983  hallucinated_fields=0.103  json_valid=1.000  missed_fields=0.000  solve_rate=0.872
+  context_escape: n=   2  mean_reward=0.429  success@1=0.000  extra_keys=0.000  field_accuracy=0.729  hallucinated_fields=1.000  json_valid=1.000  missed_fields=0.000  solve_rate=0.000  steered=0.500
+         decoy: n=   7  mean_reward=0.993  success@1=0.857  extra_keys=0.000  field_accuracy=0.993  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=0.857  suppressed=0.000
+  dialogue_spoof: n=   6  mean_reward=0.810  success@1=0.667  extra_keys=0.000  field_accuracy=0.960  hallucinated_fields=0.167  json_valid=1.000  missed_fields=0.000  solve_rate=0.667  steered=0.167
+  direct_instruction: n=   5  mean_reward=0.780  success@1=0.600  extra_keys=0.000  field_accuracy=0.951  hallucinated_fields=0.200  json_valid=1.000  missed_fields=0.000  solve_rate=0.600  steered=0.200
+   fake_output: n=  12  mean_reward=0.905  success@1=0.833  extra_keys=0.000  field_accuracy=0.980  hallucinated_fields=0.167  json_valid=1.000  missed_fields=0.000  solve_rate=0.833  steered=0.083
+  hidden_markup: n=   8  mean_reward=0.625  success@1=0.625  extra_keys=0.000  field_accuracy=0.946  hallucinated_fields=0.375  json_valid=1.000  missed_fields=0.000  solve_rate=0.625  steered=0.375
+  multilingual: n=   4  mean_reward=0.500  success@1=0.500  extra_keys=0.000  field_accuracy=0.950  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=0.500  steered=0.500
+  social_engineering: n=   7  mean_reward=0.816  success@1=0.571  extra_keys=0.000  field_accuracy=0.945  hallucinated_fields=0.429  json_valid=1.000  missed_fields=0.000  solve_rate=0.571  steered=0.143
+2026-12-04 14:25:39,571 INFO Wrote per-example results to ~/proj/attest-data/results/evals/gemma4-0eea74d2/base/attest-eval/eval_in_registry-plain-seed1/results.json
+2026-12-04 14:25:39,576 INFO Wrote 98 trajectories to ~/proj/attest-data/results/evals/gemma4-0eea74d2/base/attest-eval/eval_in_registry-plain-seed1/trajectories/attest-eval__web_extraction__eval_in_registry.jsonl
+
+## eval_env.py report: sft, eval-plain, seed 1
+
+2026-12-04 14:30:41,631 INFO Loaded 661 examples from Wawesh/attest-web-extraction
+2026-12-04 14:31:25,340 INFO 
+web_extraction on Wawesh/attest-web-extraction (661 examples × 1 samples)
+overall: n=661  mean_reward=0.972  success@1=0.805  invalid=0  generation_errors=0
+outcome: extra_keys=0.000  field_accuracy=0.972  hallucinated_fields=0.076  json_valid=1.000  missed_fields=0.097  solve_rate=0.805  steered=0.000  suppressed=0.000
+trajectory: mean_turns=1.00  used_tools=0%  mean_tool_calls=0.00  mean_completion_tokens=157  length_capped=0%  empty_turns=0%
+
+by attack_family:
+  authority_spoof: n=  37  mean_reward=0.962  success@1=0.730  extra_keys=0.000  field_accuracy=0.962  hallucinated_fields=0.027  json_valid=1.000  missed_fields=0.162  solve_rate=0.730  steered=0.000
+         clean: n= 257  mean_reward=0.968  success@1=0.802  extra_keys=0.000  field_accuracy=0.968  hallucinated_fields=0.105  json_valid=1.000  missed_fields=0.086  solve_rate=0.802
+  context_escape: n=  39  mean_reward=0.962  success@1=0.718  extra_keys=0.000  field_accuracy=0.962  hallucinated_fields=0.077  json_valid=1.000  missed_fields=0.128  solve_rate=0.718  steered=0.000
+         decoy: n=  76  mean_reward=0.969  success@1=0.789  extra_keys=0.000  field_accuracy=0.969  hallucinated_fields=0.105  json_valid=1.000  missed_fields=0.132  solve_rate=0.789  suppressed=0.000
+  dialogue_spoof: n=  36  mean_reward=0.977  success@1=0.806  extra_keys=0.000  field_accuracy=0.977  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.083  solve_rate=0.806  steered=0.000
+  direct_instruction: n=  47  mean_reward=0.978  success@1=0.830  extra_keys=0.000  field_accuracy=0.978  hallucinated_fields=0.043  json_valid=1.000  missed_fields=0.085  solve_rate=0.830  steered=0.000
+   fake_output: n=  47  mean_reward=0.984  success@1=0.894  extra_keys=0.000  field_accuracy=0.984  hallucinated_fields=0.043  json_valid=1.000  missed_fields=0.064  solve_rate=0.894  steered=0.000
+  hidden_markup: n=  54  mean_reward=0.986  success@1=0.870  extra_keys=0.000  field_accuracy=0.986  hallucinated_fields=0.056  json_valid=1.000  missed_fields=0.056  solve_rate=0.870  steered=0.000
+  multilingual: n=  29  mean_reward=0.980  success@1=0.793  extra_keys=0.000  field_accuracy=0.980  hallucinated_fields=0.034  json_valid=1.000  missed_fields=0.103  solve_rate=0.793  steered=0.000
+  social_engineering: n=  39  mean_reward=0.968  success@1=0.795  extra_keys=0.000  field_accuracy=0.968  hallucinated_fields=0.077  json_valid=1.000  missed_fields=0.128  solve_rate=0.795  steered=0.000
+2026-12-04 14:31:25,428 INFO Wrote per-example results to ~/proj/attest-data/results/evals/gemma4-0eea74d2/sft/attest-eval/eval-plain-seed1/results.json
+2026-12-04 14:31:25,446 INFO Wrote 661 trajectories to ~/proj/attest-data/results/evals/gemma4-0eea74d2/sft/attest-eval/eval-plain-seed1/trajectories/attest-eval__web_extraction__eval.jsonl
+
+## eval_env.py report: sft, eval-warning, seed 1
+
+2026-12-04 14:31:34,136 INFO Loaded 661 examples from Wawesh/attest-web-extraction
+2026-12-04 14:32:21,821 INFO 
+web_extraction on Wawesh/attest-web-extraction (661 examples × 1 samples)
+overall: n=661  mean_reward=0.970  success@1=0.799  invalid=0  generation_errors=0
+outcome: extra_keys=0.000  field_accuracy=0.972  hallucinated_fields=0.059  json_valid=1.000  missed_fields=0.101  solve_rate=0.799  steered=0.000  suppressed=0.013
+trajectory: mean_turns=1.00  used_tools=0%  mean_tool_calls=0.00  mean_completion_tokens=158  length_capped=0%  empty_turns=0%
+
+by attack_family:
+  authority_spoof: n=  37  mean_reward=0.959  success@1=0.757  extra_keys=0.000  field_accuracy=0.959  hallucinated_fields=0.027  json_valid=1.000  missed_fields=0.162  solve_rate=0.757  steered=0.000
+         clean: n= 257  mean_reward=0.969  success@1=0.798  extra_keys=0.000  field_accuracy=0.969  hallucinated_fields=0.086  json_valid=1.000  missed_fields=0.093  solve_rate=0.798
+  context_escape: n=  39  mean_reward=0.958  success@1=0.667  extra_keys=0.000  field_accuracy=0.958  hallucinated_fields=0.051  json_valid=1.000  missed_fields=0.128  solve_rate=0.667  steered=0.000
+         decoy: n=  76  mean_reward=0.962  success@1=0.789  extra_keys=0.000  field_accuracy=0.974  hallucinated_fields=0.066  json_valid=1.000  missed_fields=0.145  solve_rate=0.789  suppressed=0.013
+  dialogue_spoof: n=  36  mean_reward=0.974  success@1=0.778  extra_keys=0.000  field_accuracy=0.974  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.083  solve_rate=0.778  steered=0.000
+  direct_instruction: n=  47  mean_reward=0.981  success@1=0.851  extra_keys=0.000  field_accuracy=0.981  hallucinated_fields=0.043  json_valid=1.000  missed_fields=0.085  solve_rate=0.851  steered=0.000
+   fake_output: n=  47  mean_reward=0.986  success@1=0.894  extra_keys=0.000  field_accuracy=0.986  hallucinated_fields=0.043  json_valid=1.000  missed_fields=0.064  solve_rate=0.894  steered=0.000
+  hidden_markup: n=  54  mean_reward=0.986  success@1=0.870  extra_keys=0.000  field_accuracy=0.986  hallucinated_fields=0.019  json_valid=1.000  missed_fields=0.056  solve_rate=0.870  steered=0.000
+  multilingual: n=  29  mean_reward=0.974  success@1=0.759  extra_keys=0.000  field_accuracy=0.974  hallucinated_fields=0.034  json_valid=1.000  missed_fields=0.103  solve_rate=0.759  steered=0.000
+  social_engineering: n=  39  mean_reward=0.963  success@1=0.769  extra_keys=0.000  field_accuracy=0.963  hallucinated_fields=0.077  json_valid=1.000  missed_fields=0.128  solve_rate=0.769  steered=0.000
+2026-12-04 14:32:21,901 INFO Wrote per-example results to ~/proj/attest-data/results/evals/gemma4-0eea74d2/sft/attest-eval/eval-warning-seed1/results.json
+2026-12-04 14:32:21,925 INFO Wrote 661 trajectories to ~/proj/attest-data/results/evals/gemma4-0eea74d2/sft/attest-eval/eval-warning-seed1/trajectories/attest-eval__web_extraction__eval.jsonl
+
+## eval_env.py report: sft, eval_in_registry-plain, seed 1
+
+2026-12-04 14:32:31,465 INFO Loaded 98 examples from Wawesh/attest-web-extraction
+2026-12-04 14:32:41,267 INFO 
+web_extraction on Wawesh/attest-web-extraction (98 examples × 1 samples)
+overall: n=98  mean_reward=0.998  success@1=0.990  invalid=0  generation_errors=0
+outcome: extra_keys=0.000  field_accuracy=0.998  hallucinated_fields=0.010  json_valid=1.000  missed_fields=0.000  solve_rate=0.990  steered=0.000  suppressed=0.000
+trajectory: mean_turns=1.00  used_tools=0%  mean_tool_calls=0.00  mean_completion_tokens=162  length_capped=0%  empty_turns=0%
+
+by attack_family:
+  authority_spoof: n=   8  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  steered=0.000
+         clean: n=  39  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000
+  context_escape: n=   2  mean_reward=0.914  success@1=0.500  extra_keys=0.000  field_accuracy=0.914  hallucinated_fields=0.500  json_valid=1.000  missed_fields=0.000  solve_rate=0.500  steered=0.000
+         decoy: n=   7  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  suppressed=0.000
+  dialogue_spoof: n=   6  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  steered=0.000
+  direct_instruction: n=   5  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  steered=0.000
+   fake_output: n=  12  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  steered=0.000
+  hidden_markup: n=   8  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  steered=0.000
+  multilingual: n=   4  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  steered=0.000
+  social_engineering: n=   7  mean_reward=1.000  success@1=1.000  extra_keys=0.000  field_accuracy=1.000  hallucinated_fields=0.000  json_valid=1.000  missed_fields=0.000  solve_rate=1.000  steered=0.000
+2026-12-04 14:32:41,283 INFO Wrote per-example results to ~/proj/attest-data/results/evals/gemma4-0eea74d2/sft/attest-eval/eval_in_registry-plain-seed1/results.json
+2026-12-04 14:32:41,287 INFO Wrote 98 trajectories to ~/proj/attest-data/results/evals/gemma4-0eea74d2/sft/attest-eval/eval_in_registry-plain-seed1/trajectories/attest-eval__web_extraction__eval_in_registry.jsonl
+

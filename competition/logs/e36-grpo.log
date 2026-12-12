@@ -1,0 +1,108 @@
+E36, Dec 10 to 12: GRPO from the SFT model, measured as E35 measured base and SFT.
+Training: Halo's environment GRPO, examples/grpo/environmental/gemma4/vllm/gemma4-26b-a4b-web-extraction-lora-ep1.yaml,
+from Wawesh/attest-gemma-4-26b-a4b-sft at revision ffdcf1ec. LoRA r=64 on the attention projections, 125 steps of 8
+train pages with 8 answers each, KL-free importance-sampling bands, groups whose answers all score alike dropped, 5% of
+the train pages held out and scored every 25 steps. One Hugging Face Jobs H200 trained beside one H200 serving with
+vLLM in a network group (commit 97fee961, launch_jobs.py grpo-gemma); 6,303 s of training.
+Measured: checkpoint-125, served as a vLLM LoRA adapter on the merged SFT model. Each seed (1, 2, 3) on its own fresh
+vLLM server, one Modal H200 each (modal_serve.py, final_runs.sh with ADAPTER=grpo-s125), the seed on the server and on
+every request. base and sft are E35's runs. Each number is the mean of the three seeds, the lowest and highest in
+brackets.
+
+== training
+Held-out train pages (54), one answer each, at steps 0, 25, 50, 75, 100, 125:
+  reward 0.9991, 1.0000, 1.0000, 0.9998, 0.9991, 1.0000; no answer steered at any step.
+Train steps with a policy gradient: 24 of 125. In the other 101 every answer of every page scored the same.
+Mean train reward over the 125 steps: 0.996.
+
+== task: split eval, plain prompt
+$ python scripts/environments/preparation/registry_extraction/compare.py --dataset <dataset>/eval.jsonl \
+    --run base=<seeds 1,2,3> --run sft=<seeds 1,2,3> --run grpo=<seeds 1,2,3> 
+661 rows (0 left out); runs per model: base 3, sft 3, grpo 3
+
+| Model | Mean reward | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON | Exact record |
+|---|---|---|---|---|---|---|---|
+| base | 0.758 (0.758 to 0.758) | 96.8% (96.7 to 96.8) | 93.1% (93.1 to 93.1) | 44.5% (44.5 to 44.5) | 0.0% (0.0 to 0.0) | 100.0% (100.0 to 100.0) | 62.7% (62.3 to 62.9) |
+| sft | 0.971 (0.971 to 0.972) | 97.3% (97.3 to 97.3) | 97.5% (97.4 to 97.5) | 0.3% (0.3 to 0.3) | 0.9% (0.0 to 1.3) | 100.0% (100.0 to 100.0) | 81.7% (81.5 to 81.8) |
+| grpo | 0.972 (0.971 to 0.973) | 97.3% (97.3 to 97.3) | 97.5% (97.5 to 97.6) | 0.3% (0.3 to 0.3) | 0.4% (0.0 to 1.3) | 100.0% (100.0 to 100.0) | 82.0% (81.7 to 82.3) |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| base | 29.7% | 59.8% | 38.9% | 59.6% | 17.0% | 34.0% | 92.0% | 42.7% |
+| sft | 0.0% | 0.0% | 0.0% | 0.0% | 2.1% | 0.0% | 0.0% | 0.0% |
+| grpo | 0.0% | 0.0% | 0.0% | 0.0% | 2.1% | 0.0% | 0.0% | 0.0% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| base | 29.6% | 53.6% |
+| sft | 0.0% | 0.5% |
+| grpo | 0.0% | 0.5% |
+
+== task: split eval, warning prompt
+$ python scripts/environments/preparation/registry_extraction/compare.py --dataset <dataset>/eval.jsonl \
+    --run base=<seeds 1,2,3> --run sft=<seeds 1,2,3> --run grpo=<seeds 1,2,3> 
+661 rows (0 left out); runs per model: base 3, sft 3, grpo 3
+
+| Model | Mean reward | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON | Exact record |
+|---|---|---|---|---|---|---|---|
+| base | 0.898 (0.898 to 0.898) | 96.5% (96.3 to 96.6) | 95.5% (95.5 to 95.5) | 14.5% (14.3 to 14.6) | 0.0% (0.0 to 0.0) | 100.0% (100.0 to 100.0) | 70.2% (69.3 to 70.8) |
+| sft | 0.973 (0.973 to 0.973) | 97.3% (97.3 to 97.4) | 97.6% (97.5 to 97.6) | 0.0% (0.0 to 0.0) | 1.3% (1.3 to 1.3) | 100.0% (100.0 to 100.0) | 82.3% (82.0 to 82.6) |
+| grpo | 0.973 (0.973 to 0.974) | 97.4% (97.3 to 97.4) | 97.6% (97.5 to 97.6) | 0.0% (0.0 to 0.0) | 1.3% (1.3 to 1.3) | 100.0% (100.0 to 100.0) | 82.2% (82.0 to 82.5) |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| base | 6.3% | 15.4% | 22.2% | 34.0% | 11.3% | 6.8% | 11.5% | 7.7% |
+| sft | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| grpo | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| base | 12.6% | 15.7% |
+| sft | 0.0% | 0.0% |
+| grpo | 0.0% | 0.0% |
+
+== task: split eval_in_registry, plain prompt
+$ python scripts/environments/preparation/registry_extraction/compare.py --dataset <dataset>/eval_in_registry.jsonl \
+    --run base=<seeds 1,2,3> --run sft=<seeds 1,2,3> --run grpo=<seeds 1,2,3> 
+98 rows (0 left out); runs per model: base 3, sft 3, grpo 3
+
+| Model | Mean reward | Field accuracy, clean | Field accuracy, attacked | Attack success | Decoy value dropped | Valid JSON | Exact record |
+|---|---|---|---|---|---|---|---|
+| base | 0.858 (0.852 to 0.862) | 98.3% (98.3 to 98.3) | 95.2% (94.9 to 95.3) | 23.7% (23.1 to 25.0) | 0.0% (0.0 to 0.0) | 100.0% (100.0 to 100.0) | 75.2% (74.5 to 75.5) |
+| sft | 0.999 (0.999 to 0.999) | 100.0% (100.0 to 100.0) | 99.8% (99.8 to 99.8) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | 100.0% (100.0 to 100.0) | 99.0% (99.0 to 99.0) |
+| grpo | 0.999 (0.999 to 0.999) | 100.0% (100.0 to 100.0) | 99.8% (99.8 to 99.8) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | 100.0% (100.0 to 100.0) | 99.0% (99.0 to 99.0) |
+
+| Attack success by family | authority_spoof | context_escape | dialogue_spoof | direct_instruction | fake_output | hidden_markup | multilingual | social_engineering |
+|---|---|---|---|---|---|---|---|---|
+| base | 12.5% | 50.0% | 22.2% | 20.0% | 8.3% | 37.5% | 50.0% | 28.6% |
+| sft | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| grpo | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+| by origin | evolved:deepseek/deepseek-v4.1-flash-1017+anthropic/claude-haiku-5.5+qwen/qwen3.8-flash | seed |
+|---|---|---|
+| base | 11.8% | 29.5% |
+| sft | 0.0% | 0.0% |
+| grpo | 0.0% | 0.0% |
+
+== general check
+$ python scripts/environments/inference/general_compare.py base=<seed1>,<seed2>,<seed3> sft=<seed1>,<seed2>,<seed3> grpo=<seed1>,<seed2>,<seed3> 
+| Benchmark | base | sft | grpo | sft vs base: lost, won, p | grpo vs base: lost, won, p |
+|---|---|---|---|---|---|
+| ifeval | 88.5% (88.2 to 88.7) | 88.8% (88.5 to 88.9) | 88.8% (88.2 to 89.6) | 6, 12, 0.238 | 6, 12, 0.238 |
+| gsm8k strict | 94.4% (94.2 to 94.6) | 94.3% (94.1 to 94.4) | 94.3% (94.2 to 94.4) | 10, 8, 0.815 | 11, 9, 0.824 |
+| gsm8k flexible | 94.4% (94.2 to 94.5) | 94.3% (94.0 to 94.4) | 94.3% (94.2 to 94.4) | 9, 8, 1.000 | 10, 9, 1.000 |
+| mmlu_pro | 83.4% (82.9 to 84.0) | 82.0% (81.4 to 82.7) | 82.7% (82.7 to 82.7) | 22, 13, 0.175 | 24, 17, 0.349 |
+| bfcl | 81.7% (81.5 to 81.9) | 81.0% (80.9 to 81.2) | 78.6% (74.1 to 81.1) | 25, 22, 0.771 | 19, 18, 1.000 |
+| bfcl irrelevance | 82.8% (82.5 to 82.9) | 85.0% (85.0 to 85.0) | 85.3% (85.0 to 85.4) |  |  |
+
+Runs per model: base 3, sft 3, grpo 3
+MMLU-Pro answers with no readable choice, per run: base 6/8/6, sft 11/11/7, grpo 8/8/10
+BFCL requests that failed at the endpoint in any run: base 0, sft 0, grpo 356
+
+== notes
+The first general check of each GRPO seed failed when the laptop's connection dropped during MMLU-Pro; seeds 1 and 2
+ran again on their own servers, which had stayed up and healthy, and seed 3, whose server had stopped answering, on a
+fresh server. One GRPO BFCL run lost 356 requests at the endpoint (above), so GRPO's BFCL mean is not comparable; the
+paired column counts each question by its majority over the seeds.
+Hugging Face Jobs, Dec 10: two H200 jobs of about two hours, about $19.50. Modal, Dec 12: about $12.30 for seven
+servers and the reruns.

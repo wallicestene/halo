@@ -72,6 +72,7 @@ Besides mean reward and aggregate telemetry, the report logs:
 | `success@k` | Any of the row's `--num_samples` succeeded |
 | `invalid` | Samples scored 0 with no signal, each carrying `error`: an invalid grade (a grading or sandbox outage, an inconclusive code grade, a failed scorer under `on_error: invalid`, a null `answer`) or a raised episode. Unlike in training, they stay in the means |
 | `generation_errors` | Samples whose generation failed for a reason other than the episode's own length ([Failed generations](#failed-generations)) |
+| `outcome:` line | Each `outcome/*` metric the environment reports, averaged over the samples that report it, overall and per `--group_by` bucket. A metric an environment reports only where it applies is a rate over those rows. `--output_path` keeps each sample's under `outcome` |
 
 Neither success score is a benchmark's mean-over-samples pass@1. Reasoning models need a large `--max_tokens`, or the chain of thought is cut before any answer and scores 0.
 

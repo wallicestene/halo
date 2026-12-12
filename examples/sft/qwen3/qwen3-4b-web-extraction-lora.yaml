@@ -1,0 +1,53 @@
+# SFT — Qwen3-4B LoRA on the web_extraction warm-start rows, the debug twin of
+# examples/sft/gemma4/gemma4-26b-a4b-web-extraction-lora.yaml: same rows and schedule on a model a 24 GB GPU trains.
+# Launch (one GPU): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+dataset:
+- Wawesh/attest-web-extraction:sft@train
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.05
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Sequence length & packing ---
+max_length: 8192
+packing: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 2.0
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 0.1           # a float below 1 is a share of the total steps
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Checkpointing & evaluation ---
+output_dir: checkpoints/sft-qwen3-4b-web-extraction-lora
+eval_strategy: steps
+eval_steps: 10
+save_strategy: epoch
+save_total_limit: 2
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+remove_unused_columns: false
+dataloader_num_workers: 2

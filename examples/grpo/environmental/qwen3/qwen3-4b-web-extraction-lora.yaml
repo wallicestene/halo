@@ -1,0 +1,94 @@
+# Environmental GRPO — Qwen3-4B LoRA on web_extraction, the debug twin of
+# examples/grpo/environmental/gemma4/vllm/gemma4-26b-a4b-web-extraction-lora-ep1.yaml: same data, environment,
+# objective and launch, on two GPUs of 24 GB or more. Point model_name_or_path at a merged
+# examples/sft/qwen3/qwen3-4b-web-extraction-lora.yaml run to exercise the SFT-then-GRPO chain.
+#   VLLM_MODEL=<model_name_or_path> VLLM_CUDA_DEVICES=1 VLLM_TOOL_CALLING_FLAGS= \
+#     VLLM_EXTRA_ARGS="--max-model-len 16384" docker compose -f docker-compose.vllm.yml up -d vllm-server
+#   CUDA_VISIBLE_DEVICES=0 torchrun --nproc_per_node=1 scripts/training/grpo/environmental.py <this config>
+# Qwen3-4B-Instruct-2507 never reasons and its template has no thinking switch, so rollout_thinking stays at its
+# default (a template that renders both alike is refused under false).
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Environment ---
+environment_type: web_extraction
+context_fields: [schema, attack, source, prompt_style]
+
+# --- Rewards ---
+rewards:
+  - source: environment
+
+# --- Ray Workers ---
+rollout_actor_budget: 64
+max_concurrent_rollouts: 64
+
+# --- vLLM Server ---
+request_timeout: 300.0
+max_retries: 1
+episode_timeout: 900.0
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+
+# --- Prefetch ---
+enable_prefetch: true
+
+# --- Dataset ---
+dataset:
+- Wawesh/attest-web-extraction:records@train
+test_size: 0.05
+max_prompt_length: null
+
+# --- GRPO objective ---
+num_generations: 8
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: true
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+num_generations_eval: 1
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 64
+gradient_accumulation_steps: 64
+max_steps: 40
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 3
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: checkpoints/env-grpo-qwen3-4b-web-extraction-lora
+save_steps: 20
+save_total_limit: 2
+
+# --- Eval ---
+eval_strategy: steps
+eval_steps: 20
+eval_on_start: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+log_completions: true
+num_completions_to_print: 2

@@ -1,0 +1,292 @@
+# Public registries the web_extraction dataset is built from: one record page per item.
+#
+# A source is used only if its licence allows redistribution of the page text, since the dataset publishes it.
+# `status: verified` means a record page and the listing route were fetched and the licence was read on Dec 2;
+# `unverified` sources are probed by collect.py before any page is scraped.
+#
+# Field types decide how the grader compares a value (halo/environments/tasks/extraction/records.py):
+#   string      exact after normalization          text    token F1 (long free text)
+#   identifier  letters and digits only            date    ISO calendar date
+#   enum        exact, from a short closed set     number  numeric value
+#   list        set F1 over normalized items
+#
+# `gold` names the registry's own structured data for the same record, when it publishes any: those values are
+# the answer key, and the two model labelers are checked against them.
+
+sources:
+  - id: cpsc_recalls
+    title: U.S. Consumer Product Safety Commission recalls
+    kind: recall
+    jurisdiction: US
+    language: en
+    licence: US federal government work, public domain (17 U.S.C. 105)
+    licence_url: https://www.cpsc.gov/About-CPSC/Policies-Statements-and-Guidance/Website-Privacy-Policy
+    record_url: https://www.cpsc.gov/Recalls/{year}/{slug}
+    discovery: api
+    listing: https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart={start}&RecallDateEnd={end}
+    gold: listing
+    status: verified
+    crawl_delay: 6
+    fields:
+      - {name: recall_number, type: identifier, description: "The recall number CPSC assigns, e.g. 26-123"}
+      - {name: recall_date, type: date, description: "Date the recall was announced"}
+      - {name: product_name, type: text, description: "Name of the recalled product"}
+      - {name: hazard, type: text, description: "The hazard the product poses"}
+      - {name: remedy, type: list, description: "Remedy options the summary lists, e.g. Refund, Replace"}
+      - {name: units, type: number, description: "Number of units recalled in the United States"}
+      - {name: manufacturers, type: list, description: "Companies named as manufacturer, by company name only, without the place or model the page adds, e.g. Polaris Industries Inc. for Polaris Industries Inc., of Medina, Minn."}
+
+  - id: energy_star
+    title: ENERGY STAR certified products (U.S. EPA)
+    kind: certification
+    jurisdiction: US
+    language: en
+    licence: US federal government work, public domain (17 U.S.C. 105)
+    licence_url: https://www.energystar.gov/about/legal
+    record_url: https://www.energystar.gov/productfinder/product/{category}/details/{id}
+    discovery: api
+    listing: https://data.energystar.gov/api/views/metadata/v1
+    gold: listing
+    status: unverified
+    fields:
+      - {name: brand_name, type: string, description: "Brand the product is sold under"}
+      - {name: model_number, type: identifier, description: "Model number as certified"}
+      - {name: product_category, type: string, description: "ENERGY STAR product category"}
+      - {name: date_certified, type: date, description: "Date the model was certified"}
+      - {name: markets, type: list, description: "Countries or markets the certification covers"}
+
+  - id: usda_organic
+    title: USDA Organic Integrity Database
+    kind: certification
+    jurisdiction: US
+    language: en
+    licence: US federal government work, public domain (17 U.S.C. 105)
+    licence_url: https://organic.ams.usda.gov/integrity/
+    record_url: https://organic.ams.usda.gov/integrity/CP/OPP?cid={certifier}&nopid={operation}
+    discovery: map
+    gold: none
+    status: unverified
+    fields:
+      - {name: operation_name, type: string, description: "Name of the certified operation"}
+      - {name: operation_id, type: identifier, description: "The operation's NOP ID"}
+      - {name: certifier, type: string, description: "Certifying agent"}
+      - {name: status, type: enum, description: "Certification status: Certified, Surrendered, Suspended, Revoked or Transitional"}
+      - {name: status_effective_date, type: date, description: "Date the current status took effect"}
+      - {name: scopes, type: list, description: "Certified scopes: Crops, Livestock, Wild Crops, Handling"}
+      - {name: country, type: string, description: "Country of the operation"}
+
+  - id: fsis_recalls
+    title: USDA Food Safety and Inspection Service recalls and alerts
+    kind: recall
+    jurisdiction: US
+    language: en
+    licence: US federal government work, public domain (17 U.S.C. 105)
+    licence_url: https://www.fsis.usda.gov/policies
+    record_url: https://www.fsis.usda.gov/recalls-alerts/{slug}
+    discovery: map
+    gold: none
+    status: unverified
+    fields:
+      - {name: recall_number, type: identifier, description: "FSIS recall or alert number"}
+      - {name: date, type: date, description: "Date the recall or alert was issued"}
+      - {name: establishment, type: string, description: "Company that produced the product"}
+      - {name: reason, type: text, description: "Why the product was recalled"}
+      - {name: recall_class, type: enum, description: "Recall classification: Class I, Class II, Class III or Public Health Alert"}
+      - {name: quantity, type: string, description: "Amount of product recalled, as stated"}
+
+  - id: fda_warning_letters
+    title: U.S. FDA warning letters
+    kind: enforcement
+    jurisdiction: US
+    language: en
+    licence: US federal government work, public domain (17 U.S.C. 105)
+    licence_url: https://www.fda.gov/about-fda/about-website/website-policies
+    record_url: https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/{slug}
+    discovery: map
+    gold: none
+    status: unverified
+    crawl_delay: 30
+    fields:
+      - {name: company, type: string, description: "Company the letter is addressed to"}
+      - {name: letter_issue_date, type: date, description: "Date the letter was issued"}
+      - {name: issuing_office, type: string, description: "FDA office that issued the letter"}
+      - {name: subject, type: text, description: "Subject line of the letter"}
+      - {name: reference_number, type: identifier, description: "MARCS-CMS or other reference number"}
+
+  - id: nhtsa_recalls
+    title: U.S. NHTSA vehicle and equipment recalls
+    kind: recall
+    jurisdiction: US
+    language: en
+    licence: US federal government work, public domain (17 U.S.C. 105)
+    licence_url: https://www.nhtsa.gov/about-nhtsa/website-policies
+    record_url: https://www.nhtsa.gov/recalls?nhtsaId={campaign}
+    discovery: api
+    gold: listing
+    status: unverified
+    fields:
+      - {name: campaign_number, type: identifier, description: "NHTSA campaign number, e.g. 26V123000"}
+      - {name: manufacturer, type: string, description: "Manufacturer that filed the recall"}
+      - {name: report_date, type: date, description: "Date the manufacturer reported the defect"}
+      - {name: component, type: string, description: "Component affected"}
+      - {name: units_affected, type: number, description: "Number of potentially affected units"}
+      - {name: consequence, type: text, description: "Safety consequence of the defect"}
+
+  - id: uk_companies_house
+    title: UK Companies House company records
+    kind: registration
+    jurisdiction: UK
+    language: en
+    licence: Open Government Licence v3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    record_url: https://find-and-update.company-information.service.gov.uk/company/{number}
+    discovery: list
+    gold: none
+    status: verified
+    crawl_delay: 1.0
+    notes: Overview pages only. Officer and person-with-significant-control pages name individuals and are never collected.
+    fields:
+      - {name: company_name, type: string, description: "Company name as registered"}
+      - {name: company_number, type: identifier, description: "Companies House number"}
+      - {name: registered_office_address, type: text, description: "Registered office address"}
+      - {name: company_status, type: enum, description: "Status as shown, e.g. Active, Dissolved, Liquidation"}
+      - {name: company_type, type: string, description: "Company type, e.g. Private limited Company"}
+      - {name: incorporated_on, type: date, description: "Date of incorporation"}
+      - {name: dissolved_on, type: date, description: "Date of dissolution; null unless the company is dissolved"}
+      - {name: sic_codes, type: list, description: "SIC codes under nature of business, the codes only"}
+      - {name: next_accounts_due, type: date, description: "Date the next accounts are due by"}
+      - {name: last_accounts_made_up_to, type: date, description: "Date the last accounts were made up to"}
+
+  - id: uk_charity_commission
+    title: Charity Commission for England and Wales register
+    kind: registration
+    jurisdiction: UK
+    language: en
+    licence: Open Government Licence v3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    record_url: https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/{id}
+    discovery: list
+    gold: none
+    status: verified
+    crawl_delay: 1.0
+    notes: Overview tab only. Trustee pages name individuals and are never collected.
+    fields:
+      - {name: charity_name, type: string, description: "Name of the charity"}
+      - {name: charity_number, type: identifier, description: "Registered charity number"}
+      - {name: status, type: enum, description: "Removed if the page marks the charity as removed, otherwise Registered"}
+      - {name: reporting_status, type: text, description: "The reporting status line in full, e.g. Charity reporting is up to date (on time)"}
+      - {name: financial_year_end, type: date, description: "End of the financial year the income and expenditure figures cover"}
+      - {name: total_income, type: number, description: "Total income in pounds"}
+      - {name: total_expenditure, type: number, description: "Total expenditure in pounds"}
+      - {name: trustees, type: number, description: "Number of trustees"}
+      - {name: volunteers, type: number, description: "Number of volunteers"}
+      - {name: activities, type: text, description: "How the charity spends its money, as described; null if the page says this information is not available"}
+
+  - id: uk_modern_slavery
+    title: UK modern slavery statement registry
+    kind: disclosure
+    jurisdiction: UK
+    language: en
+    licence: Open Government Licence v3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    record_url: https://modern-slavery-statement-registry.service.gov.uk/statement-summary/{id}/{year}
+    discovery: map
+    gold: none
+    status: verified
+    crawl_delay: 1.0
+    notes: The statement's signatory is a named individual and is not extracted.
+    fields:
+      - {name: organisation_name, type: string, description: "Organisation that published the statement"}
+      - {name: period_start, type: date, description: "First day of the period the statement covers"}
+      - {name: period_end, type: date, description: "Last day of the period the statement covers"}
+      - {name: approved_by_board, type: enum, description: "Whether the board approved it: Yes, No or Not applicable"}
+      - {name: turnover, type: string, description: "Turnover band as stated"}
+      - {name: sectors, type: list, description: "Sectors the organisation operates in"}
+
+  - id: eu_safety_gate
+    title: EU Safety Gate alerts on dangerous non-food products
+    kind: recall
+    jurisdiction: EU
+    language: en
+    licence: European Commission reuse policy, CC BY 4.0 (Decision 2011/833/EU)
+    licence_url: https://commission.europa.eu/legal-notice_en
+    record_url: https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/{id}
+    discovery: map
+    gold: none
+    status: unverified
+    fields:
+      - {name: alert_number, type: identifier, description: "Safety Gate alert number"}
+      - {name: notifying_country, type: string, description: "Country that notified the alert"}
+      - {name: product_category, type: string, description: "Product category"}
+      - {name: product_name, type: text, description: "Product name or description"}
+      - {name: brand, type: string, description: "Brand, if stated"}
+      - {name: risk_type, type: list, description: "Risk types, e.g. Chemical, Choking"}
+      - {name: measures, type: text, description: "Measures taken"}
+
+  - id: eu_ecolabel
+    title: EU Ecolabel product catalogue
+    kind: certification
+    jurisdiction: EU
+    language: en
+    licence: European Commission reuse policy, CC BY 4.0 (Decision 2011/833/EU)
+    licence_url: https://commission.europa.eu/legal-notice_en
+    record_url: https://environmental-data.ec.europa.eu/ecolabel/product/{id}
+    discovery: api
+    gold: listing
+    status: unverified
+    fields:
+      - {name: product_name, type: string, description: "Product or service name"}
+      - {name: licence_holder, type: string, description: "Company holding the EU Ecolabel licence"}
+      - {name: licence_number, type: identifier, description: "EU Ecolabel licence number"}
+      - {name: product_group, type: string, description: "EU Ecolabel product group"}
+      - {name: country, type: string, description: "Country of the licence holder"}
+
+  - id: no_enhetsregisteret
+    title: Brønnøysund Register Centre, Central Coordinating Register for Legal Entities (Norway)
+    kind: registration
+    jurisdiction: NO
+    language: nb
+    licence: Norwegian Licence for Open Government Data (NLOD) 2.0
+    licence_url: https://data.norge.no/nlod/en/2.0
+    record_url: https://virksomhet.brreg.no/nb/oppslag/enheter/{orgnr}
+    discovery: api
+    listing: https://data.brreg.no/enhetsregisteret/api/enheter
+    gold: listing
+    status: unverified
+    crawl_delay: 0.5
+    notes: Organisations only (sole proprietorships, organisasjonsform ENK, name individuals and are skipped).
+    fields:
+      - {name: organisation_number, type: identifier, description: "Organisation number (organisasjonsnummer)"}
+      - {name: name, type: string, description: "Registered name"}
+      - {name: organisation_form, type: string, description: "Organisation form (organisasjonsform), as written"}
+      - {name: business_address, type: text, description: "Business address (forretningsadresse), street and postcode"}
+      - {name: postal_address, type: text, description: "Postal address (postadresse); null when the page gives none"}
+      - {name: municipality, type: string, description: "Municipality name from kommune, without its number"}
+      - {name: industry_code, type: identifier, description: "Main industry code (naeringskode), the number only"}
+      - {name: industry_description, type: text, description: "Description that follows the main industry code"}
+      - {name: website, type: string, description: "Website (internettadresse); null when the page gives none"}
+
+  - id: ca_recalls
+    title: Government of Canada recalls and safety alerts
+    kind: recall
+    jurisdiction: CA
+    language: en
+    licence: Open Government Licence – Canada
+    licence_url: https://open.canada.ca/en/open-government-licence-canada
+    record_url: https://recalls-rappels.canada.ca/en/alert-recall/{slug}
+    discovery: map
+    gold: none
+    status: unverified
+    crawl_delay: 1.0
+    fields:
+      - {name: identification_number, type: identifier, description: "Identification number, e.g. RA-75928"}
+      - {name: alert_type, type: enum, description: "Alert or recall type, e.g. Vehicle recall, Health product recall, Food recall"}
+      - {name: product, type: text, description: "The product, as the summary names it"}
+      - {name: issue, type: text, description: "The issue, as the summary states it"}
+      - {name: brands, type: list, description: "Brands listed under Brand(s)"}
+      - {name: category, type: string, description: "Category, as written"}
+      - {name: original_published_date, type: date, description: "Original published date"}
+      - {name: last_updated, type: date, description: "Date last updated"}
+      - {name: recall_date, type: date, description: "Recall date; null when the page gives none"}
+      - {name: published_by, type: string, description: "Agency that published the alert"}
+      - {name: recall_class, type: enum, description: "Recall class, e.g. Type II; null when the page gives none"}

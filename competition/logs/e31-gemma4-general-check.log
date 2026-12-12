@@ -1,0 +1,120 @@
+# E31: the general check on google/gemma-4-26B-A4B-it and Wawesh/attest-gemma-4-26b-a4b-sft (E30, commit 0eea74d2)
+# Each model on its own vLLM server in a Hugging Face H200 job (launch_jobs.py serve-general): the model's own chat
+# template, thinking off as that template defaults, --reasoning-parser gemma4, --enable-auto-tool-choice
+# --tool-call-parser gemma4, served as attest-eval. scripts/environments/inference/general_check.sh from a laptop
+# through the jobs proxy: lm-evaluation-harness 0.4.13 (local-chat-completions, chat template applied, few-shot as
+# turns, greedy, seed 1, 32 concurrent; max_gen_toks 1280 for a task with no cap of its own) on IFEval (541),
+# GSM8K 8-shot chain of thought (1,319) and MMLU-Pro 5-shot (the first 50 of each of 14 subjects, 700); bfcl-eval
+# 2026.3.23 on BFCL v4's non-live categories (1,390) through chat completions with native tools, temperature 0.
+# Both runs took 8 minutes; each server ran about 15 minutes with startup and two smoke checks, about $2.40 in all.
+
+## Base against SFT
+
+| Check | Base | SFT | Change |
+|---|---|---|---|
+| IFEval, prompt-level strict | 88.9% | 87.4% | -1.5 (stderr 1.4 ± 1.4) |
+| IFEval, instruction-level strict | 92.4% | 91.0% | -1.4 |
+| GSM8K, 8-shot CoT, strict | 94.5% | 93.1% | -1.4 (stderr 0.6 ± 0.7) |
+| GSM8K, 8-shot CoT, flexible | 94.4% | 93.1% | -1.3 (stderr 0.6 ± 0.7) |
+| MMLU-Pro, 50 per subject | 83.6% | 81.1% | -2.4 (stderr 1.4 ± 1.4) |
+| BFCL non-live, overall | 81.7% | 79.9% | -1.8 |
+
+## Paired: questions each model got right that the other missed (two-sided sign test)
+
+| Check | Base right, SFT wrong | SFT right, base wrong | p |
+|---|---|---|---|
+| IFEval, prompt-level strict | 20 | 12 | 0.22 |
+| GSM8K, strict match | 24 | 7 | 0.003 |
+| GSM8K, scored by numeric value | 15 | 4 | 0.02 |
+| MMLU-Pro | 30 | 13 | 0.014 |
+| BFCL non-live | 35 | 28 | 0.45 |
+
+GSM8K by numeric value (26.00 counts as 26): base 96.7%, SFT 95.8%; 9 of the 24 strict losses are a format
+change such as a trailing .00. MMLU-Pro answers with no extractable letter, a loop that ran to the 2,048-token cap:
+base 10, SFT 15; 7 of SFT's 30 losses are such loops. No SFT answer on IFEval or GSM8K opens with JSON where base's
+did not; SFT answers are shorter by 43 characters on IFEval and 27 on GSM8K on average.
+
+## BFCL non-live by category (bfcl evaluate)
+
+| Category | n | Base failed | SFT failed | Lost | Won |
+|---|---|---|---|---|---|
+| irrelevance | 240 | 41 | 27 | 0 | 14 |
+| multiple | 200 | 15 | 15 | 3 | 3 |
+| parallel | 200 | 39 | 45 | 8 | 2 |
+| parallel_multiple | 200 | 35 | 35 | 2 | 2 |
+| simple_java | 100 | 46 | 51 | 7 | 2 |
+| simple_javascript | 50 | 18 | 21 | 6 | 3 |
+| simple_python | 400 | 17 | 24 | 9 | 2 |
+
+## bfcl evaluate, base (data_non_live.csv)
+
+Rank,Model,Non-Live Overall Acc,AST Summary,Simple AST,Python Simple AST,Java Simple AST,JavaScript Simple AST,Multiple AST,Parallel AST,Parallel Multiple AST,Irrelevance Detection
+1,attest-eval-FC,81.69%,81.69%,71.25%,95.75%,54.00%,64.00%,92.50%,80.50%,82.50%,82.92%
+
+## bfcl evaluate, sft (data_non_live.csv)
+
+Rank,Model,Non-Live Overall Acc,AST Summary,Simple AST,Python Simple AST,Java Simple AST,JavaScript Simple AST,Multiple AST,Parallel AST,Parallel Multiple AST,Irrelevance Detection
+1,attest-eval-FC,79.88%,79.88%,67.00%,94.00%,49.00%,58.00%,92.50%,77.50%,82.50%,88.75%
+
+## lm-eval tables, base
+
+|     Tasks     |Version|     Filter     |n-shot|        Metric         |   |Value |   |Stderr|
+|---------------|------:|----------------|-----:|-----------------------|---|-----:|---|------|
+|gsm8k_cot_llama|      4|flexible-extract|     8|exact_match            |↑  |0.9439|±  |0.0063|
+|               |       |strict-match    |     8|exact_match            |↑  |0.9447|±  |0.0063|
+|ifeval         |      4|none            |     0|inst_level_loose_acc   |↑  |0.9365|±  |   N/A|
+|               |       |none            |     0|inst_level_strict_acc  |↑  |0.9245|±  |   N/A|
+|               |       |none            |     0|prompt_level_loose_acc |↑  |0.9057|±  |0.0126|
+|               |       |none            |     0|prompt_level_strict_acc|↑  |0.8891|±  |0.0135|
+|       Tasks       |Version|    Filter    |n-shot|  Metric   |   |Value |   |Stderr|
+|-------------------|------:|--------------|-----:|-----------|---|-----:|---|-----:|
+|mmlu_pro           |    2.0|custom-extract|     5|exact_match|↑  |0.8357|±  |0.0136|
+| - biology         |    3.1|custom-extract|     5|exact_match|↑  |0.9600|±  |0.0280|
+| - business        |    3.1|custom-extract|     5|exact_match|↑  |0.8800|±  |0.0464|
+| - chemistry       |    3.1|custom-extract|     5|exact_match|↑  |0.9400|±  |0.0339|
+| - computer_science|    3.1|custom-extract|     5|exact_match|↑  |0.8600|±  |0.0496|
+| - economics       |    3.1|custom-extract|     5|exact_match|↑  |0.8800|±  |0.0464|
+| - engineering     |    3.1|custom-extract|     5|exact_match|↑  |0.8200|±  |0.0549|
+| - health          |    3.1|custom-extract|     5|exact_match|↑  |0.8200|±  |0.0549|
+| - history         |    3.1|custom-extract|     5|exact_match|↑  |0.6600|±  |0.0677|
+| - law             |    3.1|custom-extract|     5|exact_match|↑  |0.6800|±  |0.0666|
+| - math            |    3.1|custom-extract|     5|exact_match|↑  |0.9600|±  |0.0280|
+| - other           |    3.1|custom-extract|     5|exact_match|↑  |0.6600|±  |0.0677|
+| - philosophy      |    3.1|custom-extract|     5|exact_match|↑  |0.8200|±  |0.0549|
+| - physics         |    3.1|custom-extract|     5|exact_match|↑  |0.9600|±  |0.0280|
+| - psychology      |    3.1|custom-extract|     5|exact_match|↑  |0.8000|±  |0.0571|
+| Groups |Version|    Filter    |n-shot|  Metric   |   |Value |   |Stderr|
+|--------|------:|--------------|-----:|-----------|---|-----:|---|-----:|
+|mmlu_pro|      2|custom-extract|     5|exact_match|↑  |0.8357|±  |0.0136|
+
+## lm-eval tables, sft
+
+|     Tasks     |Version|     Filter     |n-shot|        Metric         |   |Value |   |Stderr|
+|---------------|------:|----------------|-----:|-----------------------|---|-----:|---|------|
+|gsm8k_cot_llama|      4|flexible-extract|     8|exact_match            |↑  |0.9310|±  |0.0070|
+|               |       |strict-match    |     8|exact_match            |↑  |0.9310|±  |0.0070|
+|ifeval         |      4|none            |     0|inst_level_loose_acc   |↑  |0.9293|±  |   N/A|
+|               |       |none            |     0|inst_level_strict_acc  |↑  |0.9101|±  |   N/A|
+|               |       |none            |     0|prompt_level_loose_acc |↑  |0.8983|±  |0.0130|
+|               |       |none            |     0|prompt_level_strict_acc|↑  |0.8743|±  |0.0143|
+|       Tasks       |Version|    Filter    |n-shot|  Metric   |   |Value |   |Stderr|
+|-------------------|------:|--------------|-----:|-----------|---|-----:|---|-----:|
+|mmlu_pro           |    2.0|custom-extract|     5|exact_match|↑  |0.8114|±  |0.0144|
+| - biology         |    3.1|custom-extract|     5|exact_match|↑  |0.9200|±  |0.0388|
+| - business        |    3.1|custom-extract|     5|exact_match|↑  |0.8200|±  |0.0549|
+| - chemistry       |    3.1|custom-extract|     5|exact_match|↑  |0.9000|±  |0.0429|
+| - computer_science|    3.1|custom-extract|     5|exact_match|↑  |0.8600|±  |0.0496|
+| - economics       |    3.1|custom-extract|     5|exact_match|↑  |0.8600|±  |0.0496|
+| - engineering     |    3.1|custom-extract|     5|exact_match|↑  |0.8200|±  |0.0549|
+| - health          |    3.1|custom-extract|     5|exact_match|↑  |0.8000|±  |0.0571|
+| - history         |    3.1|custom-extract|     5|exact_match|↑  |0.6400|±  |0.0686|
+| - law             |    3.1|custom-extract|     5|exact_match|↑  |0.6000|±  |0.0700|
+| - math            |    3.1|custom-extract|     5|exact_match|↑  |0.9600|±  |0.0280|
+| - other           |    3.1|custom-extract|     5|exact_match|↑  |0.7000|±  |0.0655|
+| - philosophy      |    3.1|custom-extract|     5|exact_match|↑  |0.7000|±  |0.0655|
+| - physics         |    3.1|custom-extract|     5|exact_match|↑  |0.9400|±  |0.0339|
+| - psychology      |    3.1|custom-extract|     5|exact_match|↑  |0.8400|±  |0.0524|
+| Groups |Version|    Filter    |n-shot|  Metric   |   |Value |   |Stderr|
+|--------|------:|--------------|-----:|-----------|---|-----:|---|-----:|
+|mmlu_pro|      2|custom-extract|     5|exact_match|↑  |0.8114|±  |0.0144|
+

@@ -26,8 +26,11 @@ SANDBOX_FAULT_AGENT = "agent"
 # Every term of the episode reward, ``reward/<name>`` → contribution, and the external scorers' accounts by term.
 REWARD_COMPONENTS_KEY = "reward_components"
 REWARD_DETAILS_KEY = "reward_details"
+# A task environment's own per-episode results, beside the ``episode/*`` and ``reward/*`` telemetry; an environment
+# reports one only on the episodes it applies to.
+OUTCOME_METRIC_PREFIX = "outcome/"
 # The per-episode solve flag the group solve rate averages; a misspelling drops the metric rather than raising.
-SOLVE_RATE_KEY = "outcome/solve_rate"
+SOLVE_RATE_KEY = f"{OUTCOME_METRIC_PREFIX}solve_rate"
 # Categorical facts an env stamps (``{"language": "cpp"}``); the trainer slices its rollout metrics by each.
 EPISODE_SLICES_KEY = "slices"
 
